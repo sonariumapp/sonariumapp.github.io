@@ -1,0 +1,23 @@
+# sonarium site
+
+static landing page for github pages.
+
+## publish
+
+org pages (recommended): create a repo named `sonariumapp.github.io` in the
+sonariumapp org, push these files to its `main` branch. site goes live at
+https://sonariumapp.github.io
+
+want https://sonarium.github.io instead? that needs a user or org literally
+named `sonarium` — then push this same content to their `sonarium.github.io`
+repo.
+
+## files
+
+- index.html — the whole page, no frameworks, no build step
+- sonarium.svg — the bat mark (copy from the app repo assets/)
+
+## update rule
+
+when the app changes in a way users can see (f-droid live, new flavor,
+new feature), update the bullets here in the same commit.

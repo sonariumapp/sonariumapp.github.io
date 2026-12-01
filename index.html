@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sonarium</title>
+<meta name="description" content="sonarium: nuclear music player, but actually made for mobile. foss, no telemetry, android." />
+<link rel="icon" href="sonarium.svg" type="image/svg+xml" />
+<style>
+  :root {
+    --bg: #0e1626;
+    --panel: #131c2e;
+    --ink: #e8eef7;
+    --muted: #9fb0c7;
+    --accent: #c0122f;
+    --scan: #7de3ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { text-align: center; margin-bottom: 40px; }
+  header img { width: 120px; height: 120px; border-radius: 26px; }
+  h1 { font-size: 2.6rem; margin: 16px 0 4px; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); margin: 0; }
+  h2 { font-size: 1.05rem; color: var(--scan); margin: 40px 0 8px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: var(--scan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .card {
+    background: var(--panel);
+    border: 1px solid #1e2a40;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 12px 0;
+  }
+  code {
+    background: #0a1220;
+    border: 1px solid #1e2a40;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.9em;
+  }
+  pre {
+    background: #0a1220;
+    border: 1px solid #1e2a40;
+    border-radius: 10px;
+    padding: 14px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 56px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 12px;
+    margin-top: 18px;
+  }
+  .cta:hover { text-decoration: none; filter: brightness(1.1); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="sonarium.svg" alt="sonarium logo: a blood-red bat with cyan scan eyes inside sonar rings" />
+    <h1>sonarium</h1>
+    <p class="tagline">nuclear music player, but actually made for mobile.</p>
+    <a class="cta" href="https://github.com/sonariumapp/sonarium/releases">get the apk</a>
+  </header>
+
+  <h2>what it is</h2>
+  <ul>
+    <li>android only, a rebranded fork of nuclear with its own identity</li>
+    <li>streams from nuclear-related sources, plays local files, downloads, playlists, lyrics</li>
+    <li>real android audio: media3/exoplayer owns playback, system controls just work</li>
+    <li>plugins still work</li>
+    <li>no telemetry, no tracking, no weird pings</li>
+    <li>works with vpn and proxy, fine on grapheneos and lineageos</li>
+  </ul>
+
+  <h2>privacy</h2>
+  <div class="card">
+    <p>the app holds no analytics, no crash reporting, no install counters.
+    peer sync is off by default and rate limited. the foss build contains no
+    self-updater at all. the only network traffic is music, metadata and lyrics
+    from the sources you choose.</p>
+  </div>
+
+  <h2>build it yourself</h2>
+  <pre>corepack pnpm install
+export ANDROID_HOME=/path/to/android-sdk
+export ANDROID_SDK_ROOT=$ANDROID_HOME
+export NDK_HOME=$ANDROID_HOME/ndk-bundle
+corepack pnpm --filter @nuclearplayer/player tauri android build --apk</pre>
+
+  <h2>f-droid</h2>
+  <p>planned. the foss flavor ships without any install-permission or updater code,
+  exactly what f-droid wants to see.</p>
+
+  <footer>
+    based on <a href="https://github.com/nukeop/nuclear">nuclear</a> by nukeop and contributors,
+    and <a href="https://github.com/ivan-petrovich1/nuclear-mobile">nuclear-mobile</a> by ivan.<br />
+    agpl-3.0-only · <a href="https://github.com/sonariumapp/sonarium">source</a>
+  </footer>
+</main>
+</body>
+</html>
