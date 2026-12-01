@@ -9,112 +9,202 @@
 <style>
   :root {
     --bg: #0e1626;
-    --panel: #131c2e;
-    --ink: #e8eef7;
-    --muted: #9fb0c7;
+    --bg2: #0a1220;
+    --ink: #eef3fa;
+    --muted: #93a5bf;
     --accent: #c0122f;
+    --accent-hi: #e0245e;
     --scan: #7de3ff;
+    --line: #1c2942;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
-  header { text-align: center; margin-bottom: 40px; }
-  header img { width: 120px; height: 120px; border-radius: 26px; }
-  h1 { font-size: 2.6rem; margin: 16px 0 4px; letter-spacing: -0.02em; }
-  .tagline { color: var(--muted); margin: 0; }
-  h2 { font-size: 1.05rem; color: var(--scan); margin: 40px 0 8px; }
-  ul { padding-left: 20px; }
-  li { margin: 4px 0; }
   a { color: var(--scan); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .card {
-    background: var(--panel);
-    border: 1px solid #1e2a40;
-    border-radius: 14px;
-    padding: 16px 20px;
-    margin: 12px 0;
+
+  /* top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
   }
-  code {
-    background: #0a1220;
-    border: 1px solid #1e2a40;
-    border-radius: 6px;
-    padding: 1px 6px;
-    font-size: 0.9em;
-  }
-  pre {
-    background: #0a1220;
-    border: 1px solid #1e2a40;
-    border-radius: 10px;
-    padding: 14px;
-    overflow-x: auto;
-    font-size: 0.85rem;
-  }
-  footer {
+  .bar .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+  .bar .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .bar nav { display: flex; gap: 22px; font-size: 0.92rem; }
+  .bar nav a { color: var(--muted); }
+  .bar nav a:hover { color: var(--ink); text-decoration: none; }
+
+  /* hero */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 60px);
+    display: grid;
+    place-items: center;
     text-align: center;
-    color: var(--muted);
-    font-size: 0.85rem;
-    margin-top: 56px;
+    overflow: hidden;
+    padding: 60px 20px;
   }
+  .pingwrap { position: relative; width: min(420px, 80vw); aspect-ratio: 1; margin: 0 auto; }
+  .pingwrap img { width: 100%; height: 100%; border-radius: 22%; position: relative; z-index: 2; }
+  .ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--scan);
+    opacity: 0;
+    animation: ping 3.2s ease-out infinite;
+  }
+  .ring:nth-child(2) { animation-delay: 1.6s; }
+  @keyframes ping {
+    0% { transform: scale(0.55); opacity: 0.55; }
+    80% { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ring { animation: none; opacity: 0.25; } }
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    letter-spacing: -0.04em;
+    margin-top: 36px;
+  }
+  .hero .tagline { color: var(--muted); font-size: 1.15rem; max-width: 34ch; margin: 10px auto 30px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .cta {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-    padding: 10px 22px;
-    border-radius: 12px;
-    margin-top: 18px;
+    display: inline-block; font-weight: 800; font-size: 1rem;
+    padding: 13px 30px; border-radius: 13px;
   }
-  .cta:hover { text-decoration: none; filter: brightness(1.1); }
+  .cta:hover { text-decoration: none; }
+  .cta.primary { background: var(--accent); color: #fff; }
+  .cta.primary:hover { background: var(--accent-hi); }
+  .cta.ghosty { border: 1px solid var(--line); color: var(--ink); }
+  .cta.ghosty:hover { border-color: var(--scan); }
+
+  /* sections */
+  section { max-width: 1020px; margin: 0 auto; padding: 72px 24px 8px; }
+  h2 { font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--scan); margin-bottom: 22px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .card.wide { grid-column: 1 / -1; display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+  .k {
+    display: inline-block; width: 34px; height: 34px; border-radius: 9px;
+    background: color-mix(in srgb, var(--accent) 22%, var(--bg2));
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+    text-align: center; line-height: 34px; margin-bottom: 12px;
+    color: var(--accent-hi); font-weight: 800;
+  }
+  .card.wide .k { margin: 0; }
+  .card.wide p { flex: 1; min-width: 240px; }
+
+  /* privacy */
+  .privacy {
+    border-left: 4px solid var(--scan);
+  }
+
+  /* build */
+  pre {
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; font-size: 0.85rem; overflow-x: auto;
+  }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+  footer {
+    max-width: 1020px; margin: 0 auto; padding: 64px 24px 48px;
+    color: var(--muted); font-size: 0.88rem;
+    border-top: 1px solid var(--line); margin-top: 72px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="sonarium.svg" alt="sonarium logo: a blood-red bat with cyan scan eyes inside sonar rings" />
+
+<div class="bar">
+  <a class="brand" href="#"><img src="sonarium.svg" alt="sonarium" /> sonarium</a>
+  <nav>
+    <a href="#features">features</a>
+    <a href="#privacy">privacy</a>
+    <a href="https://github.com/sonariumapp/sonarium">source</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <div>
+    <div class="pingwrap">
+      <span class="ring"></span>
+      <span class="ring"></span>
+      <img src="sonarium.svg" alt="sonarium logo: blood-red bat with cyan scan eyes inside sonar rings" />
+    </div>
     <h1>sonarium</h1>
     <p class="tagline">nuclear music player, but actually made for mobile.</p>
-    <a class="cta" href="https://github.com/sonariumapp/sonarium/releases">get the apk</a>
-  </header>
-
-  <h2>what it is</h2>
-  <ul>
-    <li>android only, a rebranded fork of nuclear with its own identity</li>
-    <li>streams from nuclear-related sources, plays local files, downloads, playlists, lyrics</li>
-    <li>real android audio: media3/exoplayer owns playback, system controls just work</li>
-    <li>plugins still work</li>
-    <li>no telemetry, no tracking, no weird pings</li>
-    <li>works with vpn and proxy, fine on grapheneos and lineageos</li>
-  </ul>
-
-  <h2>privacy</h2>
-  <div class="card">
-    <p>the app holds no analytics, no crash reporting, no install counters.
-    peer sync is off by default and rate limited. the foss build contains no
-    self-updater at all. the only network traffic is music, metadata and lyrics
-    from the sources you choose.</p>
+    <div class="cta-row">
+      <a class="cta primary" href="https://github.com/sonariumapp/sonarium/releases">get the apk</a>
+      <a class="cta ghosty" href="https://github.com/sonariumapp/sonarium">view source</a>
+    </div>
   </div>
+</div>
 
+<section id="features">
+  <h2>what it is</h2>
+  <div class="grid">
+    <div class="card"><span class="k">▶</span><h3>real android audio</h3><p>media3/exoplayer owns playback. lock screen, bluetooth, headphones, audio focus: all system, all correct.</p></div>
+    <div class="card"><span class="k">◈</span><h3>streams + your files</h3><p>plays from nuclear-related sources, plus local files, downloads, playlists and lyrics.</p></div>
+    <div class="card"><span class="k">⬡</span><h3>plugins still work</h3><p>the plugin system survived the fork. marketplace installs are sha256 pinned.</p></div>
+    <div class="card"><span class="k">⇄</span><h3>vpn / proxy friendly</h3><p>no phone-home, no integrity checks, no google services. grapheneos and lineageos are first-class.</p></div>
+    <div class="card"><span class="k">λ</span><h3>lyrics that follow</h3><p>synced lyrics with word highlighting, from multiple providers, picked by best match.</p></div>
+    <div class="card"><span class="k">≡</span><h3>made for small screens</h3><p>not a desktop ui squeezed onto a phone. scaled, thumb-first, works on old and new devices.</p></div>
+  </div>
+</section>
+
+<section id="privacy">
+  <h2>privacy</h2>
+  <div class="card privacy wide">
+    <span class="k">◉</span>
+    <p>no analytics. no crash reporting. no install counters. no self-updater in the foss build.
+    peer sync is off by default and rate limited. the only network traffic is music,
+    metadata and lyrics from the sources you choose.</p>
+  </div>
+</section>
+
+<section>
   <h2>build it yourself</h2>
   <pre>corepack pnpm install
 export ANDROID_HOME=/path/to/android-sdk
 export ANDROID_SDK_ROOT=$ANDROID_HOME
 export NDK_HOME=$ANDROID_HOME/ndk-bundle
 corepack pnpm --filter @nuclearplayer/player tauri android build --apk</pre>
+</section>
 
+<section>
   <h2>f-droid</h2>
-  <p>planned. the foss flavor ships without any install-permission or updater code,
-  exactly what f-droid wants to see.</p>
+  <div class="card wide">
+    <span class="k">✓</span>
+    <p>planned. the foss flavor ships without any install permission or updater code,
+    exactly what f-droid wants to see.</p>
+  </div>
+</section>
 
-  <footer>
-    based on <a href="https://github.com/nukeop/nuclear">nuclear</a> by nukeop and contributors,
-    and <a href="https://github.com/ivan-petrovich1/nuclear-mobile">nuclear-mobile</a> by ivan.<br />
-    agpl-3.0-only · <a href="https://github.com/sonariumapp/sonarium">source</a>
-  </footer>
-</main>
+<footer>
+  <span>based on <a href="https://github.com/nukeop/nuclear">nuclear</a> by nukeop and contributors ·
+  <a href="https://github.com/ivan-petrovich1/nuclear-mobile">nuclear-mobile</a> by ivan</span>
+  <span>agpl-3.0-only · <a href="https://github.com/sonariumapp/sonarium">sonariumapp/sonarium</a></span>
+</footer>
+
 </body>
 </html>
