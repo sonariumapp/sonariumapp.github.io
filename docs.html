@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sonarium</title>
+<meta name="description" content="a fork of nuclear music player for android. foss, no telemetry." />
+<meta property="og:title" content="sonarium" />
+<meta property="og:description" content="a fork of nuclear music player for android" />
+<meta property="og:image" content="https://sonariumapp.github.io/og-card.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="sonarium.svg" type="image/svg+xml" />
+<style>
+  :root {
+    --bg: #0e1626;
+    --bg2: #0a1220;
+    --ink: #eef3fa;
+    --muted: #93a5bf;
+    --accent: #c0122f;
+    --accent-hi: #e0245e;
+    --scan: #7de3ff;
+    --line: #1c2942;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--scan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+  .bar .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .bar nav { display: flex; gap: 22px; font-size: 0.92rem; }
+  .bar nav a { color: var(--muted); }
+  .bar nav a:hover { color: var(--ink); text-decoration: none; }
+
+  /* hero */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 60px);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+  .pingwrap { position: relative; width: min(420px, 80vw); aspect-ratio: 1; margin: 0 auto; }
+  .pingwrap img { width: 100%; height: 100%; border-radius: 22%; position: relative; z-index: 2; }
+  .ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--scan);
+    opacity: 0;
+    animation: ping 3.2s ease-out infinite;
+  }
+  .ring:nth-child(2) { animation-delay: 1.6s; }
+  @keyframes ping {
+    0% { transform: scale(0.55); opacity: 0.55; }
+    80% { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ring { animation: none; opacity: 0.25; } }
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    letter-spacing: -0.04em;
+    margin-top: 36px;
+  }
+  .hero .tagline { color: var(--muted); font-size: 1.15rem; max-width: 34ch; margin: 10px auto 30px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .cta {
+    display: inline-block; font-weight: 800; font-size: 1rem;
+    padding: 13px 30px; border-radius: 13px;
+  }
+  .cta:hover { text-decoration: none; }
+  .cta.primary { background: var(--accent); color: #fff; }
+  .cta.primary:hover { background: var(--accent-hi); }
+  .cta.ghosty { border: 1px solid var(--line); color: var(--ink); }
+  .cta.ghosty:hover { border-color: var(--scan); }
+
+  /* sections */
+  section { max-width: 1020px; margin: 0 auto; padding: 72px 24px 8px; }
+  h2 { font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--scan); margin-bottom: 22px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .card.wide { grid-column: 1 / -1; display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+  .k {
+    display: inline-block; width: 34px; height: 34px; border-radius: 9px;
+    background: color-mix(in srgb, var(--accent) 22%, var(--bg2));
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+    text-align: center; line-height: 34px; margin-bottom: 12px;
+    color: var(--accent-hi); font-weight: 800;
+  }
+  .card.wide .k { margin: 0; }
+  .card.wide p { flex: 1; min-width: 240px; }
+
+  /* privacy */
+  .privacy {
+    border-left: 4px solid var(--scan);
+  }
+
+  /* build */
+  pre {
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; font-size: 0.85rem; overflow-x: auto;
+  }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+  footer {
+    max-width: 1020px; margin: 0 auto; padding: 64px 24px 48px;
+    color: var(--muted); font-size: 0.88rem;
+    border-top: 1px solid var(--line); margin-top: 72px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+</style>
+
+<style>
+  :root {
+    --bg: #0e1626;
+    --bg2: #0a1220;
+    --ink: #eef3fa;
+    --muted: #93a5bf;
+    --accent: #c0122f;
+    --accent-hi: #e0245e;
+    --scan: #7de3ff;
+    --line: #1c2942;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--scan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+  .bar .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .bar nav { display: flex; gap: 22px; font-size: 0.92rem; }
+  .bar nav a { color: var(--muted); }
+  .bar nav a:hover { color: var(--ink); text-decoration: none; }
+
+  /* hero */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 60px);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+  .pingwrap { position: relative; width: min(420px, 80vw); aspect-ratio: 1; margin: 0 auto; }
+  .pingwrap img { width: 100%; height: 100%; border-radius: 22%; position: relative; z-index: 2; }
+  .ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--scan);
+    opacity: 0;
+    animation: ping 3.2s ease-out infinite;
+  }
+  .ring:nth-child(2) { animation-delay: 1.6s; }
+  @keyframes ping {
+    0% { transform: scale(0.55); opacity: 0.55; }
+    80% { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ring { animation: none; opacity: 0.25; } }
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    letter-spacing: -0.04em;
+    margin-top: 36px;
+  }
+  .hero .tagline { color: var(--muted); font-size: 1.15rem; max-width: 34ch; margin: 10px auto 30px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .cta {
+    display: inline-block; font-weight: 800; font-size: 1rem;
+    padding: 13px 30px; border-radius: 13px;
+  }
+  .cta:hover { text-decoration: none; }
+  .cta.primary { background: var(--accent); color: #fff; }
+  .cta.primary:hover { background: var(--accent-hi); }
+  .cta.ghosty { border: 1px solid var(--line); color: var(--ink); }
+  .cta.ghosty:hover { border-color: var(--scan); }
+
+  /* sections */
+  section { max-width: 1020px; margin: 0 auto; padding: 72px 24px 8px; }
+  h2 { font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--scan); margin-bottom: 22px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .card.wide { grid-column: 1 / -1; display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+  .k {
+    display: inline-block; width: 34px; height: 34px; border-radius: 9px;
+    background: color-mix(in srgb, var(--accent) 22%, var(--bg2));
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+    text-align: center; line-height: 34px; margin-bottom: 12px;
+    color: var(--accent-hi); font-weight: 800;
+  }
+  .card.wide .k { margin: 0; }
+  .card.wide p { flex: 1; min-width: 240px; }
+
+  /* privacy */
+  .privacy {
+    border-left: 4px solid var(--scan);
+  }
+
+  /* build */
+  pre {
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; font-size: 0.85rem; overflow-x: auto;
+  }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+  footer {
+    max-width: 1020px; margin: 0 auto; padding: 64px 24px 48px;
+    color: var(--muted); font-size: 0.88rem;
+    border-top: 1px solid var(--line); margin-top: 72px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+</style>
+
+<style>
+  .wrap { display: grid; grid-template-columns: 210px 1fr; gap: 32px; max-width: 1020px; margin: 0 auto; padding: 40px 20px 80px; }
+  .toc { position: sticky; top: 80px; align-self: start; display: flex; flex-direction: column; gap: 6px; }
+  .toc a { color: var(--muted); font-size: 0.92rem; }
+  .toc a:hover { color: var(--scan); text-decoration: none; }
+  .doc { max-width: 640px; padding: 0 0 8px; }
+  .doc h2 { text-transform: none; letter-spacing: 0; font-size: 1.7rem; color: var(--ink); margin-bottom: 18px; }
+  .doc h3 { font-size: 1.05rem; color: var(--scan); margin: 26px 0 8px; }
+  .doc p, .doc li { color: var(--muted); font-size: 0.97rem; margin: 8px 0; }
+  .doc ul, .doc ol { padding-left: 22px; }
+  .doc code { background: #0a1220; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 0.85em; color: var(--ink); }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } .toc { position: static; flex-direction: row; flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="brand" href="index.html"><img src="sonarium.svg" alt="sonarium" /> sonarium</a>
+  <nav>
+    <a href="index.html#features">features</a>
+    <a href="docs.html">docs</a>
+    <a href="https://github.com/sonariumapp/sonarium">source</a>
+  </nav>
+</div>
+<div class="wrap">
+  <nav class="toc"><a href="#home">Home</a><a href="#installation">Installation</a><a href="#building">Building</a><a href="#security-model">Security Model</a><a href="#nuclear-jam">Nuclear Jam</a><a href="#plugins">Plugins</a><a href="#playback">Playback</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a></nav>
+  <main>
+<section class="doc" id="home"><h2>Home</h2><p>sonarium is an android music player based on nuclear by nukeop,</p><p>through ivan&#x27;s nuclear-mobile fork. same idea, rebuilt for phones.</p><ul><li>android first. tauri webview ui, media3/exoplayer native audio</li><li>local files, downloads, playlists, lyrics</li><li>plugins still work, nuclear marketplace included</li><li>nuclear related apis only. no random apis, no llm stuff</li><li>no telemetry, no tracking</li><li>agpl 3.0 only. package is com.sonarium.app</li></ul><p>pages</p><ul><li><a href="#installation">installation</a> get the apk</li><li><a href="#building">building</a> build it yourself</li><li><a href="#securitymodel">security-model</a> what we removed and why</li><li><a href="#nuclearjam">nuclear-jam</a> control the player from a browser</li><li><a href="#plugins">plugins</a> how the plugin system works</li><li><a href="#playback">playback</a> stream resolution and native audio</li><li><a href="#roadmap">roadmap</a> where this goes next</li><li><a href="#faq">faq</a></li></ul><p>upstream</p><p>we track nuclear selectively. see</p><p><a href="https://github.com/sonariumapp/sonarium/blob/main/docs/upstream-sync-policy.md">docs/upstream-sync-policy.md</a></p><p>in the repo.</p><p>status</p><p>early reshape in progress. expect rough edges. apk releases on</p><p><a href="https://github.com/sonariumapp/sonarium/releases">github releases</a>.</p><p>no f-droid yet.</p></section>
+<section class="doc" id="installation"><h2>Installation</h2><h3 id="installation-apk-from-releases">apk from releases</h3><p>get the apk from</p><p><a href="https://github.com/sonariumapp/sonarium/releases">github releases</a>.</p><ol><li>1. download the apk</li><li>2. open it. android will ask to allow installs from your browser or</li></ol><p>   file manager. grant it once</p><ol><li>3. install</li></ol><p>universal apk, all four abis. arm64 phones use the arm64 slice, the</p><p>app is fat but installs fine either way.</p><p>if your file manager refuses, rename the download so it ends in .apk.</p><p>some browsers rename it.</p><p>verify it first if you want. see the</p><p><a href="#faq">faq</a>.</p><h3 id="installation-f-droid">f-droid</h3><p>not there yet. we want it on f-droid eventually. f-droid builds</p><p>everything from source which means the build has to be fully</p><p>reproducible from their infra first. no date promised.</p><h3 id="installation-grapheneos">grapheneos</h3><p>works. use the usual &quot;install unknown apps&quot; permission per app.</p><p>grapheneos users: nothing special beyond the sideload permission.</p><p>no accessibility service or exotic permissions needed.</p><h3 id="installation-lineageos">lineageos</h3><p>works. nothing special required. microg is irrelevant here since we</p><p>use no google services.</p><h3 id="installation-waydroid">waydroid</h3><p>expected to work, it is just an app in a container. treat it as</p><p>untested and unsupported until someone reports otherwise.</p><h3 id="installation-what-it-needs-at-first-run">what it needs at first run</h3><p>internet, unless you only play local files. on first streaming use the</p><p>app fetches its yt-dlp helper binary into its private data dir. see</p><p><a href="#playback">playback</a>.</p></section>
+<section class="doc" id="building"><h2>Building</h2><p>build it yourself if you want. you need linux or mac or windows with</p><p>wsl not required, any of them works.</p><h3 id="building-prerequisites">prerequisites</h3><ul><li>node 24+</li><li>corepack (ships with node) for pnpm</li><li>rust with the android targets</li><li>jdk 21</li><li>android sdk and ndk</li></ul><p>rust android targets:</p><p>```bash</p><p>rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android</p><p>```</p><p>jdk 21 must be the active java for gradle. sdk manager and ndk install</p><p>through android studio or the command line tools.</p><h3 id="building-build">build</h3><p>```bash</p><p>corepack pnpm install</p><p>export ANDROID_HOME=/path/to/android-sdk</p><p>export ANDROID_SDK_ROOT=$ANDROID_HOME</p><p>export NDK_HOME=$ANDROID_HOME/ndk-bundle</p><p>corepack pnpm --filter @nuclearplayer/player tauri android build --apk</p><p>```</p><p>the apk lands in</p><p><code>packages/player/src-tauri/gen/android/app/build/outputs/apk/</code>.</p><p>debug builds (default) are signed with the debug keystore</p><p>automatically. they install fine and behave the same.</p><h3 id="building-signing-release-builds">signing release builds</h3><p><code>tauri android build --apk</code> with a release profile produces unsigned</p><p>apks. sign them with the wrapper script <code>generate-release</code> in the repo</p><p>root. it runs apksigner over every unsigned apk in a directory:</p><p>```bash</p><p>export KEYSTORE=/path/to/your.keystore</p><p>export KEY_ALIAS=nuclear</p><p>./generate-release &lt;apk-output-dir&gt;</p><p>```</p><p>it looks for apksigner under <code>$ANDROID_HOME/build-tools/36.0.0</code> or</p><p>searches for it, override with <code>APKSIGNER</code> if needed. the keystore</p><p>passphrase is read from stdin, never from argv.</p><p>keep your release keystore private and backed up. the debug keystore is</p><p>for development only, never ship a debug signed apk as a release.</p><h3 id="building-notes">notes</h3><ul><li>first build is slow. gradle and cargo caches make the next ones fast</li><li>if gradle complains about java, check <code>JAVA_HOME</code> points at jdk 21</li><li>the webview bundles are built by turbo before the android build, the</li></ul><p>  pnpm filter handles that</p></section>
+<section class="doc" id="security-model"><h2>Security Model</h2><p>this fork drops or hardens a few things from nuclear. here is the</p><p>honest list.</p><h3 id="security-model-removed">removed</h3><ul><li>telemetry. there is none in nuclear-mobile and none here either. no</li></ul><p>  analytics or crash reporting libraries in the deps at all</p><ul><li>in app apk installs. the android build has no download and install</li></ul><p>  apk path. when an update shows up the app opens the release page in</p><p>  your browser instead. you install it yourself</p><ul><li>desktop servers. mpd and discord rich presence are compiled out of</li></ul><p>  the android build. the library code is behind cfg gates and never</p><p>  initialized on android</p><h3 id="security-model-scoped-writes">scoped writes</h3><p>the webview downloads things (music, plugin zips). the download</p><p>command resolves the target path and refuses anything outside the</p><p>app&#x27;s private data directory. it canonicalizes the parent and checks</p><p>it starts with the app data dir. so a compromised ui cannot write into</p><p>shared storage or overwrite arbitrary files. exporting a finished</p><p>download to your public downloads folder goes through the one</p><p>android bridge method that uses MediaStore, not raw file writes.</p><h3 id="security-model-peer-sync">peer sync</h3><p>phone to phone queue and playlist sync. off by default.</p><ul><li>the listener only binds a port while you have it enabled. disabled</li></ul><p>  means no socket exists</p><ul><li>pairing token is required to enable. minimum 16 chars, the app</li></ul><p>  generates a 32 hex char token from crypto.getRandomValues if you let</p><p>  it. compared in constant time</p><ul><li>rate limited per ip. 5 failed attempts in 10 minutes blocks that ip</li></ul><p>  for 15 minutes</p><ul><li>request bodies capped at 256 kb</li><li>the discovery ping answers with the app name only. no device info</li></ul><p>  without the token</p><h3 id="security-model-nuclear-jam">nuclear jam</h3><p>the http remote control server. see <a href="#nuclearjam">nuclear-jam</a>. opt in, off by</p><p>default, no auth today. it filters callers by source ip and host</p><p>header: private, loopback and link local addresses only, and the host</p><p>header must be an ip or localhost. a public ip or a dns name gets a</p><ol><li>403. that is a boundary, not a lock. do not assume it is auth.</li></ol><h3 id="security-model-plugins">plugins</h3><p>install plugins from the marketplace. each release is pinned with a</p><p>sha256 and the app refuses to extract a zip whose hash does not match.</p><p>themes work the same way and run as styles and limited react trees.</p></section>
+<section class="doc" id="nuclear-jam"><h2>Nuclear Jam</h2><p>nuclear jam is the remote control server from nuclear, kept in this</p><p>fork. it serves a small web app and an http api, and lets you control</p><p>sonarium from any browser on your local network. phone in the kitchen,</p><p>player in the pocket. or the other way around.</p><h3 id="nuclear-jam-how-to-enable">how to enable</h3><ol><li>1. settings, integrations, jam, enable it</li><li>2. the settings page shows the remote url and the api url. there is</li></ol><p>   also a qr code button in the top bar once it is on</p><ol><li>3. open that url on another device in the same network</li></ol><p>the server binds one of the ports 4120 to 4129. the remote talks to</p><p>the api and stays in sync over server sent events on /api/events.</p><h3 id="nuclear-jam-what-it-can-do">what it can do</h3><p>from the browser you get</p><ul><li>play, pause, seek, next, previous, volume</li><li>shuffle and repeat</li><li>queue: add, remove, jump to, clear</li><li>search and add results to the queue</li><li>lyrics for the current track</li><li>favorites and save queue as playlist</li><li>a few settings like theme and language</li></ul><h3 id="nuclear-jam-limits-and-risks">limits and risks</h3><ul><li>no authentication today. anyone on your network who can reach the</li></ul><p>  port controls your player and can read your queue and playlists</p><ul><li>it is not just a listener. it can change settings and navigate the</li></ul><p>  app</p><ul><li>the ip filter keeps public addresses out but a hostile device on the</li></ul><p>  same wifi is inside that boundary</p><ul><li>so: do not enable it on public wifi. cafe, airport, hotel, do not.</li></ul><p>  enable at home, disable after</p><ul><li>it is off by default and the server process does not exist until you</li></ul><p>  turn it on</p><p>if you want this to become an authenticated feature it is on the</p><p><a href="#roadmap">roadmap</a>. no date promised.</p></section>
+<section class="doc" id="plugins"><h2>Plugins</h2><p>the plugin system is nuclear&#x27;s, mostly unchanged. it is one of the</p><p>reasons to keep the nuclear backend instead of starting from zero.</p><h3 id="plugins-how-it-works">how it works</h3><p>a plugin is a zip with a manifest and source. when you install one</p><ol><li>1. the zip is downloaded into the app&#x27;s private data dir, under</li></ol><p>   <code>plugins/.downloads</code></p><ol><li>2. its sha256 is computed and compared against the sha256 pinned in</li></ol><p>   the marketplace registry entry. mismatch means the install is</p><p>   refused</p><ol><li>3. it is extracted, registered in your local plugin registry, and</li></ol><p>   compiled with esbuild wasm inside the webview</p><ol><li>4. the compiled module is evaluated with the plugin api injected:</li></ol><p>   settings, queue, ui components, metadata, lyrics providers and so</p><p>   on</p><p>plugins can register views, panels and navigation entries, provide</p><p>streaming and metadata and lyrics providers, and react to playback.</p><p>the sdk types live in the <code>@nuclearplayer/plugin-sdk</code> package.</p><p>see <a href="#securitymodel">security-model</a> for how marketplace installs are verified.</p><h3 id="plugins-marketplace">marketplace</h3><p>the store reads <code>plugins.json</code> from the nuclear plugin registry,</p><p>served over jsdelivr from the NuclearPlayer/plugin-registry repo.</p><p>same registry upstream nuclear uses. entries carry id, name, repo,</p><p>version, download url and sha256.</p><p>install happens only through the store flow above. an entry without a</p><p>version, download url and sha256 cannot be installed from the store.</p><h3 id="plugins-updating">updating</h3><p>auto update of installed plugins is a setting, on by default. updates</p><p>go through the same download and hash check.</p><h3 id="plugins-writing-your-own">writing your own</h3><p>load a plugin from a local path instead of the store if you are</p><p>developing. the docs for plugin surface live in the repo under</p><p><code>packages/docs/plugins/</code>. read nuclear&#x27;s plugin docs too, the manifest</p><p>format is the same.</p><p>if you write a streaming provider you are writing the interesting</p><p>part of the app. see <a href="#playback">playback</a> for how resolution consumes it.</p></section>
+<section class="doc" id="playback"><h2>Playback</h2><p>how a track goes from a search result to sound on android.</p><h3 id="playback-stream-resolution">stream resolution</h3><p>when a queue item needs to play:</p><ol><li>1. if the track was downloaded already, it plays from the local stream</li></ol><p>   server over loopback. no network involved</p><ol><li>2. local file, blob and data urls play directly</li><li>3. otherwise the active streaming provider plugin is asked for</li></ol><p>   candidates for the track</p><ol><li>4. candidates are tried in order. one that fails to resolve is dropped</li></ol><p>   and the next is tried. all fail means the item errors out</p><ol><li>5. only one resolution runs at a time. picking a new track aborts the</li></ol><p>   old resolution and cleans up the abandoned item&#x27;s state</p><h3 id="playback-expiry">expiry</h3><p>stream urls from youtube and friends are temporary. two checks decide</p><p>if a candidate is stale:</p><ul><li>if the url has an <code>expire</code> parameter, it is expired once now passes</li></ul><p>  that timestamp minus a 60 second margin</p><ul><li>otherwise, resolution time plus the stream expiry setting, default</li></ul><p>  30 minutes</p><p>expired candidates are re-resolved instead of replayed.</p><h3 id="playback-recovery">recovery</h3><p>if playback dies with something like a 403 or a media element error,</p><p>the queue item is re-resolved with fresh candidates. the stale</p><p>candidate list is thrown away entirely so recovery does not keep</p><p>hitting the same dead url.</p><h3 id="playback-native-audio-on-android">native audio on android</h3><p>audio does not play in the webview. the webview owns the ui and the</p><p>queue and hands the resolved url to <code>NuclearMediaService</code> through the</p><p>android bridge. that service runs Media3/ExoPlayer, so you get real</p><p>android background playback, media session, notification controls and</p><p>audio focus handled natively. the ui keeps the queue and state in sync</p><p>with the service.</p><h3 id="playback-yt-dlp">yt-dlp</h3><p>provider plugins can resolve through the yt-dlp host the app exposes.</p><p>the binary is not shipped inside the apk. on first need it is</p><p>downloaded from the yt-dlp nightly releases into the app&#x27;s private</p><p>data dir and verified against yt-dlp&#x27;s published checksums and signing</p><p>key before use. it re-checks on later launches and updates when</p><p>needed.</p><p>this is why the app needs internet even for things you might expect to</p><p>be local, and why it works fine over a vpn or proxy.</p></section>
+<section class="doc" id="roadmap"><h2>Roadmap</h2><p>in order of intent, not in order of promises. this is a hobby scale</p><p>project and things move when they move.</p><h3 id="roadmap-native-app">native app</h3><p>the current app is a tauri webview ui over a rust core. the plan is a</p><p>fully native jetpack compose app that keeps the nuclear backend: same</p><p>streaming, same plugin ideas, same data model. the webview version is</p><p>not a detour, it is the working baseline that defines what the native</p><p>app has to beat.</p><p>keeping the nuclear backend also means the selective upstream sync</p><p>stays relevant. we take playback, resolver, plugin and security fixes</p><p>from nuclear and skip desktop only stuff. see</p><p><a href="https://github.com/sonariumapp/sonarium/blob/main/docs/upstream-sync-policy.md">docs/upstream-sync-policy.md</a>.</p><h3 id="roadmap-two-distributions">two distributions</h3><p>the current single release apk will split into two:</p><ul><li>foss build. no self-update flow at all. updates happen through your</li></ul><p>  app source, f-droid ideally, or manual apk installs. this is what we</p><p>  ship today in spirit</p><ul><li>github build. same app plus a verified self-updater: it checks the</li></ul><p>  releases api, downloads the apk, verifies its sha256 against the</p><p>  release metadata, then hands the install to the system package</p><p>  installer. no silent installs, android shows you the dialog</p><p>what exists today is between those: the app checks the releases api</p><p>for a newer version and opens the release page in your browser. no</p><p>in-app install yet.</p><h3 id="roadmap-beta-releases">beta releases</h3><p>once the distribution split exists we want a beta channel: builds</p><p>published from the main branch more often than the stable releases,</p><p>labelled as beta, with the same signing key so a beta can be upgraded</p><p>in place to stable. this lets non-builders test fixes without</p><p>compiling.</p><h3 id="roadmap-jam-hardening">jam hardening</h3><p><a href="#nuclearjam">nuclear-jam</a> works but has no auth. adding a pairing token like</p><p>peer sync has is on the list.</p><h3 id="roadmap-not-planned">not planned</h3><ul><li>telemetry, ever</li><li>ai features, llm integrations, chatbots</li><li>app store distribution</li><li>desktop support beyond what the fork inherited. android only</li></ul></section>
+<section class="doc" id="faq"><h2>FAQ</h2><h3 id="faq-does-it-collect-data">does it collect data?</h3><p>no. no analytics, no crash reporting, no tracking libraries in the</p><p>build. listening history is stored locally on your device for the</p><p>stats pages and goes nowhere.</p><h3 id="faq-why-does-it-need-internet">why does it need internet?</h3><p>because it is a streaming player. the app talks to the nuclear</p><p>related metadata and streaming apis to search, resolve stream urls,</p><p>fetch lyrics and update itself. the yt-dlp helper binary also</p><p>downloads once. if you only play local files you can use it offline.</p><h3 id="faq-will-it-be-on-f-droid">will it be on f-droid?</h3><p>planned, not yet. see <a href="#installation">installation</a> and <a href="#roadmap">roadmap</a>.</p><h3 id="faq-how-do-i-verify-an-apk">how do i verify an apk?</h3><p>if a sha256 is published with the release, compare it:</p><p>```bash</p><p>sha256sum sonarium-*.apk</p><p>```</p><p>and check the signature matches our release key:</p><p>```bash</p><p>apksigner verify --print-certs sonarium-*.apk</p><p>```</p><p>the cert fingerprint should match across releases from us. if you</p><p>build from source you skip the trust question entirely, that is the</p><p>best verification there is.</p><h3 id="faq-does-it-work-with-a-vpn-or-proxy">does it work with a vpn or proxy?</h3><p>yes. streams resolve over normal http(s) requests and yt-dlp, nothing</p><p>phones home, so routing it through a vpn or a socks/http proxy in an</p><p>android per-app vpn setup is fine.</p><h3 id="faq-why-is-it-called-sonarium-if-it-is-based-on-nuclear">why is it called sonarium if it is based on nuclear?</h3><p>because it is a fork with its own identity, not a reskin of nuclear&#x27;s</p><p>name. nuclear is the engine and the upstream we sync from. sonarium is</p><p>the android product built on it, with its own decisions about security</p><p>and mobile behavior. credit belongs to nukeop and nuclear contributors</p><p>and to ivan for nuclear-mobile, and the license stays agpl 3.0.</p><h3 id="faq-can-i-build-it-myself">can i build it myself?</h3><p>yes. see <a href="#building">building</a>.</p><h3 id="faq-is-there-an-ios-version">is there an ios version?</h3><p>no. android only.</p></section>
+  </main>
+</div>
+<footer>
+  <span>based on <a href="https://github.com/nukeop/nuclear">nuclear</a> by nukeop and contributors</span>
+  <span>agpl-3.0-only</span>
+</footer>
+</body>
+</html>
