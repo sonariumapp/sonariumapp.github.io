@@ -1,231 +1,353 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>sonarium</title>
-<meta name="description" content="a fork of nuclear music player for android. foss, no telemetry." />
-<meta property="og:title" content="sonarium" />
-<meta property="og:description" content="a fork of nuclear music player for android" />
-<meta property="og:image" content="https://sonariumapp.github.io/og-card.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary" />
-<link rel="icon" href="sonarium.svg" type="image/svg+xml" />
-<style>
-  :root {
-    --bg: #0e1626;
-    --bg2: #0a1220;
-    --ink: #eef3fa;
-    --muted: #93a5bf;
-    --accent: #c0122f;
-    --accent-hi: #e0245e;
-    --scan: #7de3ff;
-    --line: #1c2942;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--scan); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonarium</title>
+  <meta name="description" content="Sonarium is an Android-only fork of Nuclear. A mobile-first music player with Media3 playback, local files, downloads, lyrics, plugins, and no telemetry.">
+  <meta property="og:title" content="Sonarium">
+  <meta property="og:description" content="An Android-only fork of Nuclear. Mobile-first, private, fast.">
+  <meta property="og:image" content="https://sonariumapp.github.io/og-card.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="sonarium.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0b111b;
+      --bg-soft: #121b29;
+      --bg-card: #151f2f;
+      --text: #edf3fb;
+      --muted: #9aabbe;
+      --line: #223149;
+      --accent: #d7263d;
+      --accent-soft: rgba(215, 38, 61, 0.14);
+      --scan: #7de3ff;
+      --scan-soft: rgba(125, 227, 255, 0.12);
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-soft: #ffffff;
+      --bg-card: #ffffff;
+      --text: #182233;
+      --muted: #55667c;
+      --line: #dbe4ee;
+      --accent: #c0122f;
+      --accent-soft: rgba(192, 18, 47, 0.08);
+      --scan: #007ea7;
+      --scan-soft: rgba(0, 126, 167, 0.1);
+      --shadow: 0 12px 40px rgba(24,34,51,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--scan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 
-  /* top bar */
-  .bar {
-    position: sticky; top: 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 28px;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .bar .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
-  .bar .brand img { width: 30px; height: 30px; border-radius: 8px; }
-  .bar nav { display: flex; gap: 22px; font-size: 0.92rem; }
-  .bar nav a { color: var(--muted); }
-  .bar nav a:hover { color: var(--ink); text-decoration: none; }
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(1120px, calc(100% - 48px)); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); font-size: 1.1rem; }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.94rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn {
+      border: 1px solid var(--line); background: var(--bg-soft); color: var(--text);
+      padding: 8px 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 0.85rem;
+    }
+    .theme-btn:hover { border-color: var(--scan); }
 
-  /* hero */
-  .hero {
-    position: relative;
-    min-height: calc(100vh - 60px);
-    display: grid;
-    place-items: center;
-    text-align: center;
-    overflow: hidden;
-    padding: 60px 20px;
-  }
-  .pingwrap { position: relative; width: min(420px, 80vw); aspect-ratio: 1; margin: 0 auto; }
-  .pingwrap img { width: 100%; height: 100%; border-radius: 22%; position: relative; z-index: 2; }
-  .ring {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    border: 2px solid var(--scan);
-    opacity: 0;
-    animation: ping 3.2s ease-out infinite;
-  }
-  .ring:nth-child(2) { animation-delay: 1.6s; }
-  @keyframes ping {
-    0% { transform: scale(0.55); opacity: 0.55; }
-    80% { transform: scale(1.55); opacity: 0; }
-    100% { transform: scale(1.55); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { .ring { animation: none; opacity: 0.25; } }
-  .hero h1 {
-    font-size: clamp(3rem, 9vw, 5.5rem);
-    letter-spacing: -0.04em;
-    margin-top: 36px;
-  }
-  .hero .tagline { color: var(--muted); font-size: 1.15rem; max-width: 34ch; margin: 10px auto 30px; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .cta {
-    display: inline-block; font-weight: 800; font-size: 1rem;
-    padding: 13px 30px; border-radius: 13px;
-  }
-  .cta:hover { text-decoration: none; }
-  .cta.primary { background: var(--accent); color: #fff; }
-  .cta.primary:hover { background: var(--accent-hi); }
-  .cta.ghosty { border: 1px solid var(--line); color: var(--ink); }
-  .cta.ghosty:hover { border-color: var(--scan); }
+    .hero { padding: 72px 0 40px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--scan); font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 0.98; letter-spacing: -0.04em; margin-bottom: 20px; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 58ch; margin-bottom: 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid transparent; transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-secondary { background: var(--bg-soft); color: var(--text); border-color: var(--line); }
+    .btn-secondary:hover { border-color: var(--scan); }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .meta span { margin-right: 14px; }
 
-  /* sections */
-  section { max-width: 1020px; margin: 0 auto; padding: 72px 24px 8px; }
-  h2 { font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--scan); margin-bottom: 22px; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 14px;
-  }
-  .card {
-    background: var(--bg2);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px 24px;
-  }
-  .card.wide { grid-column: 1 / -1; display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
-  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-  .card p { color: var(--muted); font-size: 0.95rem; }
-  .k {
-    display: inline-block; width: 34px; height: 34px; border-radius: 9px;
-    background: color-mix(in srgb, var(--accent) 22%, var(--bg2));
-    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
-    text-align: center; line-height: 34px; margin-bottom: 12px;
-    color: var(--accent-hi); font-weight: 800;
-  }
-  .card.wide .k { margin: 0; }
-  .card.wide p { flex: 1; min-width: 240px; }
+    .hero-shot {
+      background: linear-gradient(180deg, var(--scan-soft), transparent 40%), var(--bg-card);
+      border: 1px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .hero-shot img { width: min(320px, 100%); margin: 0 auto; border-radius: 24px; }
 
-  /* privacy */
-  .privacy {
-    border-left: 4px solid var(--scan);
-  }
+    section { padding: 72px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); max-width: 62ch; }
 
-  /* build */
-  pre {
-    background: var(--bg2); border: 1px solid var(--line); border-radius: 14px;
-    padding: 20px; font-size: 0.85rem; overflow-x: auto;
-  }
-  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    .showcase { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .shots {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    }
+    .shot {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: 20px;
+      padding: 12px; text-align: center;
+    }
+    .shot img { border-radius: 14px; width: 100%; }
+    .shot span { display: block; margin-top: 10px; font-size: 0.84rem; color: var(--muted); font-weight: 500; }
 
-  footer {
-    max-width: 1020px; margin: 0 auto; padding: 64px 24px 48px;
-    color: var(--muted); font-size: 0.88rem;
-    border-top: 1px solid var(--line); margin-top: 72px;
-    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  }
-</style>
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px;
+    }
+    .feature h3 { font-size: 1rem; margin-bottom: 8px; }
+    .feature p { color: var(--muted); font-size: 0.94rem; }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
+    }
+    .panel h3 { font-size: 1.2rem; margin-bottom: 12px; }
+    .panel p, .panel li { color: var(--muted); font-size: 0.95rem; }
+    .panel ul { padding-left: 18px; }
+    .panel li + li { margin-top: 8px; }
+    .panel code, pre code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; }
+    pre {
+      background: #0a1019; color: #dce7f5; border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px; overflow-x: auto; font-size: 0.84rem; line-height: 1.7;
+    }
+    [data-theme="light"] pre { background: #182233; color: #edf3fb; }
+
+    .faq { display: grid; gap: 12px; }
+    details {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px;
+    }
+    summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    details p { color: var(--muted); padding: 0 0 18px; font-size: 0.95rem; }
+
+    footer {
+      padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem;
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: repeat(3, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-links a.hide-mobile { display: none; }
+      .shots { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .wrap, .nav-inner { width: min(1120px, calc(100% - 32px)); }
+      .hero { padding-top: 48px; }
+    }
+  </style>
 </head>
 <body>
-
-<div class="bar">
-  <a class="brand" href="#"><img src="sonarium.svg" alt="sonarium" /> sonarium</a>
-  <nav>
-    <a href="#features">features</a>
-    <a href="https://github.com/sonariumapp/sonarium/wiki">docs</a>
-    <a href="https://github.com/sonariumapp/sonarium">source</a>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="sonarium.svg" alt="" width="32" height="32">
+        <span>Sonarium</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="hide-mobile">Features</a>
+        <a href="#screenshots" class="hide-mobile">Screenshots</a>
+        <a href="#download" class="hide-mobile">Download</a>
+        <a href="https://github.com/sonariumapp/sonarium/wiki">Docs</a>
+        <a href="https://github.com/sonariumapp/sonarium">Source</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+      </div>
+    </div>
   </nav>
-</div>
 
-<div class="hero">
-  <div>
-    <div class="pingwrap">
-      <span class="ring"></span>
-      <span class="ring"></span>
-      <img src="sonarium.svg" alt="sonarium logo: blood-red bat with cyan scan eyes inside sonar rings" />
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Android music player</div>
+        <h1>Sonarium</h1>
+        <p>An Android-only fork of Nuclear. Mobile-first playback, local files, downloads, lyrics, plugins, and no telemetry.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/sonariumapp/sonarium/releases/latest">Download APK</a>
+          <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium">View Source</a>
+        </div>
+        <div class="meta">
+          <span>GPL-3.0</span>
+          <span>No telemetry</span>
+          <span>No accounts</span>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <img src="assets/screen-now-playing.png" alt="Sonarium now playing screen" width="540" height="1200">
+      </div>
     </div>
-    <h1>sonarium</h1>
-    <p class="tagline">nuclear music player, but actually made for mobile.</p>
-    <div class="cta-row">
-      <a class="cta primary" href="https://github.com/sonariumapp/sonarium/releases">get the apk</a>
-      <a class="cta ghosty" href="https://github.com/sonariumapp/sonarium">view source</a>
+  </header>
+
+  <section class="showcase" id="screenshots">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Screenshots</h2>
+        <p>Real screens from the app.</p>
+      </div>
+      <div class="shots">
+        <div class="shot"><img src="assets/screen-search.png" alt="Search screen" loading="lazy" width="540" height="1200"><span>Search</span></div>
+        <div class="shot"><img src="assets/screen-album.png" alt="Album screen" loading="lazy" width="540" height="1200"><span>Album</span></div>
+        <div class="shot"><img src="assets/screen-now-playing.png" alt="Now playing screen" loading="lazy" width="540" height="1200"><span>Now Playing</span></div>
+        <div class="shot"><img src="assets/screen-lyrics.png" alt="Lyrics screen" loading="lazy" width="540" height="1200"><span>Lyrics</span></div>
+        <div class="shot"><img src="assets/screen-queue.png" alt="Queue screen" loading="lazy" width="540" height="1200"><span>Queue</span></div>
+      </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<section id="features">
-  <h2>what it is</h2>
-  <div class="grid">
-    <div class="card"><h3>android only</h3><p>rebranded fork of nuclear</p></div>
-    <div class="card"><h3>flat native ui</h3><p>with a real android media service (media3)</p></div>
-    <div class="card"><h3>faster and lighter</h3><p>works on old and new android phones</p></div>
-    <div class="card"><h3>waydroid</h3><p>should be fine on waydroid too (hopefully, i swear i'll do it someday)</p></div>
-    <div class="card"><h3>everything a player needs</h3><p>local files, downloads, playlists, lyrics</p></div>
-    <div class="card"><h3>plugins still work</h3><p>marketplace installs are sha256 pinned</p></div>
-    <div class="card"><h3>nuclear related backend/apis only</h3><p>no random apis, no llm/ais</p></div>
-    <div class="card"><h3>no telemetry, no tracking, no weird pings</h3><p>what it says on the tin</p></div>
-    <div class="card"><h3>hardened</h3><p>no in-app apk sideloading, scoped file access, rate-limited peer sync off by default</p></div>
-    <div class="card"><h3>better sound, better security</h3><p>works with vpn/proxy</p></div>
-  </div>
-</section>
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What It Is</h2>
+        <p>Sonarium keeps the Nuclear backend and API ecosystem, rebuilt as a mobile-first Android app.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature">
+          <h3>Android-native playback</h3>
+          <p>A flat UI on top of a real Android media service (Media3). Lock screen, notifications, Bluetooth/headset buttons, and audio focus work like a normal Android player.</p>
+        </div>
+        <div class="feature">
+          <h3>Lightweight</h3>
+          <p>Runs well on older and newer Android phones. It should also work on Waydroid.</p>
+        </div>
+        <div class="feature">
+          <h3>Your music</h3>
+          <p>Local files, offline downloads, playlists, lyrics, and plugins.</p>
+        </div>
+        <div class="feature">
+          <h3>Nuclear ecosystem</h3>
+          <p>Uses Nuclear-related backends and APIs. No unrelated third-party services.</p>
+        </div>
+        <div class="feature">
+          <h3>Private by default</h3>
+          <p>No telemetry, no tracking, no accounts, no Google Play, no microtransactions.</p>
+        </div>
+        <div class="feature">
+          <h3>Hardened</h3>
+          <p>No in-app APK sideloading, scoped file access, and rate-limited peer sync off by default. Works well with VPN/proxy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="privacy">
-</section>
+  <section id="download">
+    <div class="wrap split">
+      <div class="panel">
+        <h3>Download</h3>
+        <p>Get the latest APK from GitHub Releases. F-Droid submission is being prepared.</p>
+        <div class="actions" style="margin-top:18px; margin-bottom:0;">
+          <a class="btn btn-primary" href="https://github.com/sonariumapp/sonarium/releases/latest">Latest Release</a>
+          <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium/releases">All Releases</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Build From Source</h3>
+        <pre><code>corepack pnpm install
 
-<section id="install">
-  <h2>install</h2>
-  <div class="card">
-    <p>1. grab the apk from <a href="https://github.com/sonariumapp/sonarium/releases">releases</a></p>
-    <p>2. open it. android asks once to allow installs from your browser</p>
-    <p>3. done. it checks github releases for updates and opens the release page when one is out</p>
-    <p style="color: var(--muted)">f-droid build: soon</p>
-  </div>
-</section>
-
-<section id="docs">
-  <h2>docs</h2>
-  <div class="grid">
-    <div class="card"><h3><a href="https://github.com/sonariumapp/sonarium/wiki/Installation">installation</a></h3><p>apk, updates, f-droid later</p></div>
-    <div class="card"><h3><a href="https://github.com/sonariumapp/sonarium/wiki/Security-Model">security model</a></h3><p>what runs on your phone, what talks to the network</p></div>
-    <div class="card"><h3><a href="https://github.com/sonariumapp/sonarium/wiki/Sonarium-Jam">sonarium jam</a></h3><p>control the player from another device on your wifi</p></div>
-    <div class="card"><h3><a href="https://github.com/sonariumapp/sonarium/wiki/Plugins">plugins</a></h3><p>how the marketplace and installs work</p></div>
-    <div class="card"><h3><a href="https://github.com/sonariumapp/sonarium/wiki/FAQ">faq</a></h3><p>the questions people actually ask</p></div>
-  </div>
-</section>
-<section>
-  <h2>build it yourself</h2>
-  <pre>corepack pnpm install
 export ANDROID_HOME=/path/to/android-sdk
 export ANDROID_SDK_ROOT=$ANDROID_HOME
 export NDK_HOME=$ANDROID_HOME/ndk-bundle
-corepack pnpm --filter @nuclearplayer/player tauri android build --apk</pre>
-</section>
+corepack pnpm --filter @nuclearplayer/player tauri android build --apk</code></pre>
+      </div>
+    </div>
+  </section>
 
-<section>
-  <h2>f-droid</h2>
-  <div class="card wide">
-    <span class="k">✓</span>
-    <p>soon.</p>
-  </div>
-</section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>FAQ</h2>
+        <p>Short answers to the common questions.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is Sonarium free?</summary>
+          <p>Yes. Sonarium is free, open source, and licensed under GPL-3.0-only. No accounts, no Google Play, no microtransactions.</p>
+        </details>
+        <details>
+          <summary>Where does the music come from?</summary>
+          <p>Sonarium uses Nuclear-related backends and APIs, and also supports local files and downloads. It does not bolt on unrelated third-party services.</p>
+        </details>
+        <details>
+          <summary>Does it track me?</summary>
+          <p>No. No telemetry, no tracking, no weird pings.</p>
+        </details>
+        <details>
+          <summary>Can I install plugins?</summary>
+          <p>Yes, from the curated plugin store. On Android, plugins are store-only, registry-pinned, and SHA256-verified.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
-<footer>
-  <span>originally built from <a href="https://github.com/ivan-petrovich1/nuclear-mobile">nuclear-mobile</a> by ivan and <a href="https://github.com/nukeop/nuclear">nuclear</a> by nukeop
-  <a href="https://github.com/ivan-petrovich1/nuclear-mobile">nuclear-mobile</a> by ivan</span>
-  <span>agpl-3.0-only · <a href="https://github.com/sonariumapp/sonarium">sonariumapp/sonarium</a></span>
-</footer>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <div style="font-weight:600; color:var(--text); margin-bottom:6px;">Sonarium</div>
+        <div>Originally built from <a href="https://github.com/nukeop/nuclear">Nuclear</a> by nukeop and <a href="https://github.com/ivan-petrovich1/nuclear-mobile">nuclear-mobile</a> by ivan.</div>
+        <div style="margin-top:6px;">GPL-3.0-only</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/sonariumapp/sonarium">GitHub</a>
+        <a href="https://gitlab.com/sonariumapp/sonariumapp">GitLab</a>
+        <a href="https://github.com/sonariumapp/sonarium/releases">Releases</a>
+        <a href="https://github.com/sonariumapp/sonarium/wiki">Docs</a>
+      </div>
+    </div>
+  </footer>
 
+  <script>
+    (function() {
+      const key = 'sonarium-theme';
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        const t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function() {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+  </script>
 </body>
 </html>
