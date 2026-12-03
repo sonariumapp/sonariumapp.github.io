@@ -58,7 +58,9 @@
       backdrop-filter: blur(14px);
       background: color-mix(in srgb, var(--bg) 84%, transparent);
       border-bottom: 1px solid var(--line);
+      transition: transform .2s ease;
     }
+    .nav.nav-hidden { transform: translateY(-100%); }
     .nav-inner {
       width: min(1120px, calc(100% - 48px)); margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between;
@@ -202,7 +204,7 @@
         <a href="#features" class="hide-mobile">Features</a>
         <a href="#screenshots" class="hide-mobile">Screenshots</a>
         <a href="#download" class="hide-mobile">Download</a>
-        <a href="https://github.com/sonariumapp/sonarium/wiki">Docs</a>
+        <a href="docs/index.html">Docs</a>
         <a href="https://github.com/sonariumapp/sonarium">Source</a>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
       </div>
@@ -278,23 +280,14 @@
   </section>
 
   <section id="download">
-    <div class="wrap split">
+    <div class="wrap">
       <div class="panel">
         <h3>Download</h3>
-        <p>Get the latest APK from GitHub Releases. F-Droid submission is being prepared.</p>
+        <p>Get the APK from GitHub Releases. F-Droid submission is being prepared.</p>
         <div class="actions" style="margin-top:18px; margin-bottom:0;">
-          <a class="btn btn-primary" href="https://github.com/sonariumapp/sonarium/releases/latest">Latest Release</a>
-          <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium/releases">All Releases</a>
+          <a class="btn btn-primary" href="https://github.com/sonariumapp/sonarium/releases/latest/download/sonarium-1.0.0-beta.5.apk">Download APK</a>
+          <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium/releases/latest">Latest Release</a>
         </div>
-      </div>
-      <div class="panel">
-        <h3>Build From Source</h3>
-        <pre><code>corepack pnpm install
-
-export ANDROID_HOME=/path/to/android-sdk
-export ANDROID_SDK_ROOT=$ANDROID_HOME
-export NDK_HOME=$ANDROID_HOME/ndk-bundle
-corepack pnpm --filter @nuclearplayer/player tauri android build --apk</code></pre>
       </div>
     </div>
   </section>
@@ -337,7 +330,7 @@ corepack pnpm --filter @nuclearplayer/player tauri android build --apk</code></p
         <a href="https://github.com/sonariumapp/sonarium">GitHub</a>
         <a href="https://gitlab.com/sonariumapp/sonariumapp">GitLab</a>
         <a href="https://github.com/sonariumapp/sonarium/releases">Releases</a>
-        <a href="https://github.com/sonariumapp/sonarium/wiki">Docs</a>
+        <a href="docs/index.html">Docs</a>
       </div>
     </div>
   </footer>
@@ -360,6 +353,22 @@ corepack pnpm --filter @nuclearplayer/player tauri android build --apk</code></p
         update();
       });
       update();
+    })();
+    (function() {
+      const nav = document.querySelector('.nav');
+      let lastY = window.scrollY;
+      let ticking = false;
+      window.addEventListener('scroll', function() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function() {
+          const y = window.scrollY;
+          if (y > lastY && y > 80) nav.classList.add('nav-hidden');
+          else nav.classList.remove('nav-hidden');
+          lastY = y;
+          ticking = false;
+        });
+      }, { passive: true });
     })();
   </script>
 </body>

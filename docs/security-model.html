@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Model — Sonarium Docs</title>
+  <link rel="icon" href="../sonarium.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#0b111b;--bg-soft:#121b29;--bg-card:#151f2f;--text:#edf3fb;--muted:#9aabbe;--line:#223149;--accent:#d7263d;--scan:#7de3ff;--radius:14px}
+    [data-theme="light"]{--bg:#f5f7fb;--bg-soft:#fff;--bg-card:#fff;--text:#182233;--muted:#55667c;--line:#dbe4ee;--accent:#c0122f;--scan:#007ea7}
+    *{box-sizing:border-box;margin:0}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:var(--scan);text-decoration:none}a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
+    .nav-inner{width:min(1100px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}.brand:hover{text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
+    .nav-links{display:flex;gap:18px;font-size:.94rem}.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--text);text-decoration:none}
+    .layout{width:min(1100px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0 64px}
+    .side a{display:block;padding:8px 0;color:var(--muted);font-size:.93rem;border-bottom:1px solid var(--line)}.side a:hover,.side a.active{color:var(--text);text-decoration:none}
+    .content h1{font-size:2rem;letter-spacing:-.03em;margin-bottom:16px}.content h2{font-size:1.25rem;margin:28px 0 10px}.content h3{font-size:1.05rem;margin:20px 0 8px}
+    .content p,.content li{color:var(--muted);margin-bottom:12px}.content ul,.content ol{padding-left:20px;margin-bottom:12px}
+    .content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-soft);padding:2px 6px;border-radius:4px}
+    .content pre{background:#0a1019;color:#dce7f5;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;margin-bottom:16px}.content pre code{background:none;padding:0}
+    [data-theme="light"] .content pre{background:#182233;color:#edf3fb}
+    @media(max-width:800px){.layout{grid-template-columns:1fr;gap:20px}.side{display:flex;flex-wrap:wrap;gap:8px 16px}.side a{border:none;padding:4px 0}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="nav-inner">
+    <a class="brand" href="../index.html"><img src="../sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
+    <div class="nav-links"><a href="../index.html">Home</a><a href="index.html" style="color:var(--text)">Docs</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
+  </div></nav>
+  <div class="layout">
+    <aside class="side"><a href="building.html">Building</a><a href="faq.html">FAQ</a><a href="home.html">Home</a><a href="installation.html">Installation</a><a href="playback.html">Playback</a><a href="plugins.html">Plugins</a><a href="roadmap.html">Roadmap</a><a href="security-model.html" class="active">Security Model</a><a href="sonarium-jam.html">Sonarium Jam</a></aside>
+    <main class="content"><p>this fork drops or hardens a few things from nuclear. here is the</p>
+<p>honest list.</p>
+<h2>removed</h2>
+<ul>
+<li>telemetry. there is none in nuclear-mobile and none here either. no</li>
+</ul>
+<p>  analytics or crash reporting libraries in the deps at all</p>
+<ul>
+<li>in app apk installs. the android build has no download and install</li>
+</ul>
+<p>  apk path. when an update shows up the app opens the release page in</p>
+<p>  your browser instead. you install it yourself</p>
+<ul>
+<li>desktop servers. mpd and discord rich presence are compiled out of</li>
+</ul>
+<p>  the android build. the library code is behind cfg gates and never</p>
+<p>  initialized on android</p>
+<h2>scoped writes</h2>
+<p>the webview downloads things (music, plugin zips). the download</p>
+<p>command resolves the target path and refuses anything outside the</p>
+<p>app's private data directory. it canonicalizes the parent and checks</p>
+<p>it starts with the app data dir. so a compromised ui cannot write into</p>
+<p>shared storage or overwrite arbitrary files. exporting a finished</p>
+<p>download to your public downloads folder goes through the one</p>
+<p>android bridge method that uses MediaStore, not raw file writes.</p>
+<h2>peer sync</h2>
+<p>phone to phone queue and playlist sync. off by default.</p>
+<ul>
+<li>the listener only binds a port while you have it enabled. disabled</li>
+</ul>
+<p>  means no socket exists</p>
+<ul>
+<li>pairing token is required to enable. minimum 16 chars, the app</li>
+</ul>
+<p>  generates a 32 hex char token from crypto.getRandomValues if you let</p>
+<p>  it. compared in constant time</p>
+<ul>
+<li>rate limited per ip. 5 failed attempts in 10 minutes blocks that ip</li>
+</ul>
+<p>  for 15 minutes</p>
+<ul>
+<li>request bodies capped at 256 kb</li>
+<li>the discovery ping answers with the app name only. no device info</li>
+</ul>
+<p>  without the token</p>
+<h2>sonarium jam</h2>
+<p>the http remote control server. see <a href="sonarium-jam.html">sonarium-jam</a>. opt in, off by</p>
+<p>default, no auth today. it filters callers by source ip and host</p>
+<p>header: private, loopback and link local addresses only, and the host</p>
+<p>header must be an ip or localhost. a public ip or a dns name gets a</p>
+<ol>
+<li>that is a boundary, not a lock. do not assume it is auth.</li>
+</ol>
+<h2>plugins</h2>
+<p>install plugins from the marketplace. each release is pinned with a</p>
+<p>sha256 and the app refuses to extract a zip whose hash does not match.</p>
+<p>themes work the same way and run as styles and limited react trees.</p></main>
+  </div>
+  <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
+</body>
+</html>

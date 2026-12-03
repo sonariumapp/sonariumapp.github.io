@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — Sonarium Docs</title>
+  <link rel="icon" href="../sonarium.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#0b111b;--bg-soft:#121b29;--bg-card:#151f2f;--text:#edf3fb;--muted:#9aabbe;--line:#223149;--accent:#d7263d;--scan:#7de3ff;--radius:14px}
+    [data-theme="light"]{--bg:#f5f7fb;--bg-soft:#fff;--bg-card:#fff;--text:#182233;--muted:#55667c;--line:#dbe4ee;--accent:#c0122f;--scan:#007ea7}
+    *{box-sizing:border-box;margin:0}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:var(--scan);text-decoration:none}a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
+    .nav-inner{width:min(1100px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}.brand:hover{text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
+    .nav-links{display:flex;gap:18px;font-size:.94rem}.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--text);text-decoration:none}
+    .layout{width:min(1100px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0 64px}
+    .side a{display:block;padding:8px 0;color:var(--muted);font-size:.93rem;border-bottom:1px solid var(--line)}.side a:hover,.side a.active{color:var(--text);text-decoration:none}
+    .content h1{font-size:2rem;letter-spacing:-.03em;margin-bottom:16px}.content h2{font-size:1.25rem;margin:28px 0 10px}.content h3{font-size:1.05rem;margin:20px 0 8px}
+    .content p,.content li{color:var(--muted);margin-bottom:12px}.content ul,.content ol{padding-left:20px;margin-bottom:12px}
+    .content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-soft);padding:2px 6px;border-radius:4px}
+    .content pre{background:#0a1019;color:#dce7f5;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;margin-bottom:16px}.content pre code{background:none;padding:0}
+    [data-theme="light"] .content pre{background:#182233;color:#edf3fb}
+    @media(max-width:800px){.layout{grid-template-columns:1fr;gap:20px}.side{display:flex;flex-wrap:wrap;gap:8px 16px}.side a{border:none;padding:4px 0}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="nav-inner">
+    <a class="brand" href="../index.html"><img src="../sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
+    <div class="nav-links"><a href="../index.html">Home</a><a href="index.html" style="color:var(--text)">Docs</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
+  </div></nav>
+  <div class="layout">
+    <aside class="side"><a href="building.html">Building</a><a href="faq.html" class="active">FAQ</a><a href="home.html">Home</a><a href="installation.html">Installation</a><a href="playback.html">Playback</a><a href="plugins.html">Plugins</a><a href="roadmap.html">Roadmap</a><a href="security-model.html">Security Model</a><a href="sonarium-jam.html">Sonarium Jam</a></aside>
+    <main class="content"><h2>does it collect data?</h2>
+<p>no. no analytics, no crash reporting, no tracking libraries in the</p>
+<p>build. listening history is stored locally on your device for the</p>
+<p>stats pages and goes nowhere.</p>
+<h2>why does it need internet?</h2>
+<p>because it is a streaming player. the app talks to the nuclear</p>
+<p>related metadata and streaming apis to search, resolve stream urls,</p>
+<p>fetch lyrics and update itself. the yt-dlp helper binary also</p>
+<p>downloads once. if you only play local files you can use it offline.</p>
+<h2>will it be on f-droid?</h2>
+<p>planned, not yet. see <a href="installation.html">installation</a> and <a href="roadmap.html">roadmap</a>.</p>
+<h2>how do i verify an apk?</h2>
+<p>if a sha256 is published with the release, compare it:</p>
+<pre><code>sha256sum sonarium-*.apk
+<p>&lt;/code&gt;&lt;/pre&gt;</p>
+<p>and check the signature matches our release key:</p>
+<pre><code>apksigner verify --print-certs sonarium-*.apk
+<p>&lt;/code&gt;&lt;/pre&gt;</p>
+<p>the cert fingerprint should match across releases from us. if you</p>
+<p>build from source you skip the trust question entirely, that is the</p>
+<p>best verification there is.</p>
+<h2>does it work with a vpn or proxy?</h2>
+<p>yes. streams resolve over normal http(s) requests and yt-dlp, nothing</p>
+<p>phones home, so routing it through a vpn or a socks/http proxy in an</p>
+<p>android per-app vpn setup is fine.</p>
+<h2>why is it called sonarium if it is based on nuclear?</h2>
+<p>because it is a fork with its own identity, not a reskin of nuclear's</p>
+<p>name. nuclear is the engine and the upstream we sync from. sonarium is</p>
+<p>the android product built on it, with its own decisions about security</p>
+<p>and mobile behavior. credit belongs to nukeop and nuclear contributors</p>
+<p>and to ivan for nuclear-mobile, and the license stays agpl 3.0.</p>
+<h2>can i build it myself?</h2>
+<p>yes. see <a href="building.html">building</a>.</p>
+<h2>is there an ios version?</h2>
+<p>no. android only.</p></main>
+  </div>
+  <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
+</body>
+</html>
