@@ -100,11 +100,22 @@
     .meta { color: var(--muted); font-size: 0.88rem; }
     .meta span { margin-right: 14px; }
 
-    .hero-shot {
-      background: linear-gradient(180deg, var(--scan-soft), transparent 40%), var(--bg-card);
-      border: 1px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow);
+    .pingwrap { position: relative; width: min(360px, 72vw); aspect-ratio: 1; margin: 0 auto; }
+    .pingwrap img { width: 100%; height: 100%; border-radius: 22%; position: relative; z-index: 2; }
+    .ring {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--scan);
+      opacity: 0;
+      animation: ping 3.2s ease-out infinite;
     }
-    .hero-shot img { width: min(320px, 100%); margin: 0 auto; border-radius: 24px; }
+    .ring:nth-child(2) { animation-delay: 1.6s; }
+    @keyframes ping {
+      0% { transform: scale(0.55); opacity: 0.55; }
+      80% { transform: scale(1.55); opacity: 0; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ring { animation: none; opacity: 0.25; transform: scale(1); } }
 
     section { padding: 72px 0; }
     .section-head { margin-bottom: 28px; }
@@ -113,14 +124,16 @@
 
     .showcase { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .shots {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+      display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     }
     .shot {
-      background: var(--bg-card); border: 1px solid var(--line); border-radius: 20px;
-      padding: 12px; text-align: center;
+      flex: 0 0 220px; scroll-snap-align: start;
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 10px;
     }
-    .shot img { border-radius: 14px; width: 100%; }
-    .shot span { display: block; margin-top: 10px; font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    .shot img { border-radius: 10px; width: 100%; height: auto; }
+    .shot span { display: block; margin-top: 10px; font-size: 0.82rem; color: var(--muted); text-align: center; }
 
     .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .feature {
@@ -161,15 +174,16 @@
 
     @media (max-width: 960px) {
       .hero-grid, .split { grid-template-columns: 1fr; }
-      .shots { grid-template-columns: repeat(3, 1fr); }
       .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-visual { order: -1; }
+      .pingwrap { width: min(280px, 60vw); }
     }
     @media (max-width: 640px) {
       .nav-links a.hide-mobile { display: none; }
-      .shots { grid-template-columns: repeat(2, 1fr); }
       .features-grid { grid-template-columns: 1fr; }
       .wrap, .nav-inner { width: min(1120px, calc(100% - 32px)); }
       .hero { padding-top: 48px; }
+      .shot { flex-basis: 180px; }
     }
   </style>
 </head>
@@ -194,21 +208,20 @@
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Android music player</div>
+        <p class="eyebrow">Android · Nuclear fork</p>
         <h1>Sonarium</h1>
-        <p>An Android-only fork of Nuclear. Mobile-first playback, local files, downloads, lyrics, plugins, and no telemetry.</p>
+        <p class="lede">A mobile-first music player for Android. Local files, downloads, playlists, lyrics, plugins. No telemetry, no accounts, no Google Play.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/sonariumapp/sonarium/releases/latest">Download APK</a>
-          <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium">View Source</a>
-        </div>
-        <div class="meta">
-          <span>GPL-3.0</span>
-          <span>No telemetry</span>
-          <span>No accounts</span>
+          <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium">Source</a>
         </div>
       </div>
-      <div class="hero-shot">
-        <img src="assets/screen-now-playing.png" alt="Sonarium now playing screen" width="540" height="1200">
+      <div class="hero-visual">
+        <div class="pingwrap">
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <img src="sonarium.svg" alt="Sonarium logo">
+        </div>
       </div>
     </div>
   </header>
@@ -232,33 +245,29 @@
   <section id="features">
     <div class="wrap">
       <div class="section-head">
-        <h2>What It Is</h2>
-        <p>Sonarium keeps the Nuclear backend and API ecosystem, rebuilt as a mobile-first Android app.</p>
+        <h2>What it is</h2>
+        <p>Android-only, rebuilt for mobile. Uses Nuclear-related backends and APIs, no random third-party services.</p>
       </div>
       <div class="features-grid">
         <div class="feature">
-          <h3>Android-native playback</h3>
-          <p>A flat UI on top of a real Android media service (Media3). Lock screen, notifications, Bluetooth/headset buttons, and audio focus work like a normal Android player.</p>
+          <h3>Android playback</h3>
+          <p>Real Media3 media service. Lock screen, notifications, Bluetooth/headset controls, audio focus.</p>
         </div>
         <div class="feature">
           <h3>Lightweight</h3>
-          <p>Runs well on older and newer Android phones. It should also work on Waydroid.</p>
+          <p>Runs on older and newer phones. Should work on Waydroid.</p>
         </div>
         <div class="feature">
           <h3>Your music</h3>
-          <p>Local files, offline downloads, playlists, lyrics, and plugins.</p>
+          <p>Local files, offline downloads, playlists, lyrics, plugins.</p>
         </div>
         <div class="feature">
-          <h3>Nuclear ecosystem</h3>
-          <p>Uses Nuclear-related backends and APIs. No unrelated third-party services.</p>
-        </div>
-        <div class="feature">
-          <h3>Private by default</h3>
+          <h3>Private</h3>
           <p>No telemetry, no tracking, no accounts, no Google Play, no microtransactions.</p>
         </div>
         <div class="feature">
           <h3>Hardened</h3>
-          <p>No in-app APK sideloading, scoped file access, and rate-limited peer sync off by default. Works well with VPN/proxy.</p>
+          <p>No in-app APK sideloading, scoped file access, rate-limited peer sync off by default. Works with VPN/proxy.</p>
         </div>
       </div>
     </div>
