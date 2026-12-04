@@ -1,0 +1,8 @@
+{
+  "name": "sonarium-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update-content": "node scripts/update-content.mjs"
+  }
+}

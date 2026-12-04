@@ -59,60 +59,146 @@
       Full history is in
       <a href="https://github.com/sonariumapp/sonarium/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p>
 
+    <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.8</h2><span class="tag">latest</span><span class="date">6 December 2026</span></div>
-      <p class="summary">Themes now actually change the app, your own music survives restarts, and the phone library becomes a real library.</p>
-
+      <div class="release-head"><h2>1.0.0-beta.7</h2><span class="tag">latest</span><span class="date">2026-12-04</span></div>
+      <p class="summary">A hotfix for the input, search, theme and playback regressions.</p>
       <div class="group fixed"><h3>Fixed</h3><ul>
-        <li><strong>Themes now apply properly.</strong> Choosing a theme from the store changes the app immediately. Before, Android was silently blocking some of the theme styling, so themes looked half-applied or did nothing at all.</li>
-        <li><strong>Messages appear in the right place.</strong> Pop-up messages show near the top of the screen instead of being hidden under the player or bottom navigation.</li>
-        <li><strong>Imported songs stay put.</strong> Files added with “Play local files” are copied into the app, so they still play after closing and reopening Sonarium.</li>
-        <li><strong>Removing a song cleans up after itself.</strong> When you remove a local track, the app deletes its private copy too.</li>
-        <li><strong>Playback starts when you press play.</strong> Fixed a case where a new track could stay silent even though it had already loaded.</li>
-        <li><strong>Album pages no longer say the plugin is missing by mistake.</strong> They wait for plugins to finish loading before showing an error.</li>
-        <li><strong>One broken plugin cannot freeze the rest.</strong> Each plugin gets 15 seconds to load; a bad one is skipped.</li>
+        <li>imported local files start playing immediately and no longer fall back to a provider song with the same title</li>
+        <li>playback no longer stays silent after a track change, and logs can be saved to Documents/sonarium-logs with an opt-in toggle</li>
+        <li>album artwork is smaller on phones and toasts now appear above the player instead of under the navigation</li>
+        <li>the first track now fills the lock screen, notification and media session immediately, and artwork refreshes the notification when it loads</li>
+        <li>the wake lock is now held only while audio is playing instead of for the whole app session</li>
+        <li>fixed the app becoming unresponsive to touch after the keyboard opened or after returning from the background</li>
+        <li>searching from the dashboard no longer opens a blank page; empty search shows a prompt and focuses the field</li>
+        <li>clearing the search box now clears the url and the old results too</li>
+        <li>the top bar theme control now cycles system, light and dark instead of permanently opting out of the system setting</li>
+        <li>the saved theme is applied before the first paint, and the status and navigation bar icons now follow the app theme</li>
+        <li>the native splash now has a light and a dark background instead of always being dark</li>
       </ul></div>
-
       <div class="group added"><h3>Added</h3><ul>
-        <li><strong>Scan your phone’s music.</strong> “Scan device music” in Downloads finds songs already on the device and adds them to the queue.</li>
-        <li><strong>Local songs play from the phone.</strong> The app serves your own files locally with seeking, without duplicating the whole library.</li>
-        <li><strong>Themes apply straight after install.</strong> No second tap needed.</li>
-        <li><strong>Every theme has a light and a dark version.</strong> Text stays readable in both.</li>
-        <li><strong>Safer Jam pairing.</strong> The remote now pairs with a QR code and a 6-digit code, remembers each device, and lets you revoke devices you no longer use.</li>
+        <li>local files now show their codec, container and bitrate in playback diagnostics</li>
+        <li>fresh installs seed Monochrome, Spotify metadata and the Deezer dashboard, and prefer them by default</li>
+        <li>added subtle haptics to the top bar, search results, track actions, queue rows and settings tabs</li>
       </ul></div>
-
-      <div class="group changed"><h3>Changed</h3><ul>
-        <li><strong>The plugin store only shows plugins that work on phones.</strong> Desktop-only and broken entries are hidden.</li>
-        <li><strong>Community plugins and themes are checked before they appear.</strong> They go through the curated Sonarium registries instead of the app fetching submissions directly.</li>
-        <li><strong>All 30 themes were retuned for phone screens</strong> with complete light and dark colours.</li>
+      <div class="group security"><h3>Security</h3><ul>
+        <li>removed the jam view registration endpoint that compiled untrusted code from a loopback request, and removed the unscoped upload capability</li>
       </ul></div>
-
-      <details class="tech">
-        <summary>Technical notes for beta.8</summary>
-        <ul>
-          <li>Android’s WebView was dropping runtime <code>&lt;style&gt;</code> sheets (the CSP nonce makes <code>unsafe-inline</code> ineffective). The app now adopts them as constructed stylesheets and applies marketplace themes through <code>adoptedStyleSheets</code>.</li>
-          <li>Local imports are copied to <code>downloads/local-&lt;hash&gt;.&lt;ext&gt;</code> and served by the loopback stream server; scanned library files use a new <code>/media</code> endpoint with range support.</li>
-          <li>Plugin loading is wrapped in a 15-second timeout so a broken entry cannot block plugin hydration.</li>
-          <li>Jam uses per-device bearer tokens, hashed at rest, with a rate-limited pairing endpoint. The API is versioned at <code>/api/v1</code>; the old <code>/api</code> paths remain as aliases.</li>
-        </ul>
-      </details>
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.7</h2><span class="date">4 December 2026</span></div>
-      <p class="summary">A hotfix for the beta.6 input, search, theme and playback regressions.</p>
+      <div class="release-head"><h2>1.0.0-beta.6</h2><span class="date">2026-12-04</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
-        <li><strong>Touch input no longer stops working</strong> after using the keyboard or returning from the background.</li>
-        <li><strong>Search works from the dashboard,</strong> and clearing the box clears the old results too.</li>
-        <li><strong>The theme button cycles system, light and dark.</strong> The saved theme is applied before the first screen appears.</li>
-        <li><strong>The lock screen and notification fill immediately,</strong> with the right artwork and playback controls.</li>
-        <li><strong>Battery and notifications are cleaner.</strong> The wake lock is held only while music plays, and ghost notifications are gone.</li>
-        <li><strong>Local files show their quality</strong> (format and bitrate) and no longer go silent when the track changes.</li>
-        <li><strong>Bug reports are easier.</strong> Logs can be saved to <code>Documents/sonarium-logs</code> with an opt-in switch.</li>
-        <li><strong>Obtainium</strong> install and update steps are documented.</li>
+        <li>notification, lock screen, bluetooth and headset transport controls now drive the webview player, the media session mirrors the real playing state, and unplugging headphones pauses playback</li>
+        <li>a fresh install seeds a metadata and a streaming plugin, so search and playback work without opening the plugin store first</li>
+        <li>the phone queue button opens the full queue tab instead of the cramped right sidebar</li>
+        <li>sonarium jam accepts local dns names such as .lan and .local while still rejecting public domain host headers</li>
+        <li>play next now queues the track after the current item instead of starting it when the queue is empty</li>
+        <li>sonarium jam is branded correctly, warns that it has no password and stays stopped until enabled</li>
+        <li>the mobile sidebar no longer collapses the main view when it opens</li>
+        <li>plugin lists stay inside the settings panel and long names or descriptions wrap and scroll instead of growing the view</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>replaygain 2.0 tags are read from local mp3, flac, ogg, opus and mp4 files and from finished downloads, then applied with peak clamping in track or album mode</li>
+        <li>a dsp bypass and external eq mode skips sonarium dsp so a usb dac or system equalizer handles the stream; webview audio is still decoded and mixed by android, so it is not a bit-perfect guarantee</li>
+        <li>the dsp tab reports the active output device, sample rate and whether a usb dac is connected</li>
+        <li>the dsp tab reports source codec and container, bitrate, output device, device sample rate and replaygain state</li>
+        <li>physical keypad and hardware keyboard support: arrows move focus, enter activates, escape goes back and media keys control playback, thanks to @jecka22lr</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>launch no longer flashes white and plays a short local sonar intro around the bat mark</li>
+        <li>native http now prefers X25519MLKEM768 post-quantum key exchange and falls back to the classic groups, matching the current Chromium webview</li>
+        <li>sponsorblock is replaced by a built-in adblocker that blocks known ad and tracker hosts plus AI chat widgets from Stevo's AI Blocklist in the http layer and stream proxy</li>
+        <li>the mobile player no longer re-renders the whole shell on every playback tick, and artwork color extraction only runs when the artwork theme is on</li>
       </ul></div>
     </section>
 
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.5</h2><span class="date">2026-12-03</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>the seek slider now draws a visible track, played fill and thumb</li>
+        <li>the search view no longer repeats its heading and query subtitle above the results</li>
+        <li>the theme toggle no longer stretches its hit area over the whole top bar</li>
+        <li>next and previous transport icons keep their bar visible instead of collapsing into play triangles</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>top bar actions are bare icons instead of filled button backgrounds</li>
+        <li>queue action buttons share the same height and alignment</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.4</h2><span class="date">2026-12-03</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>notification artwork is decoded with bounds and sample size so pressing play no longer crashes</li>
+        <li>the local stream server sends files in bounded chunks with http range support so offline music no longer crashes</li>
+        <li>store-installed plugins activate immediately instead of waiting for the next app restart</li>
+        <li>hls streams start at full quality instead of the lowest rendition before ramping up</li>
+        <li>the active lyric line and player tab strip stay legible under light themes</li>
+        <li>log messages use the full width of a phone screen instead of a narrow column</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>lyrics get a segmented control and a new engine that tries nuclear plugins, lrclib, netease and kugou in order with cooldowns and race guards</li>
+        <li>the player adds 10 second skip back and forward buttons around the seek bar</li>
+        <li>the equalizer gains a preamp, an output limiter and a clip light</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>decorative blur is removed everywhere, while wallpaper frost stays on desktop and is dropped on android for performance</li>
+        <li>phones get 44px touch targets, buttons press in on touch, and settings navigation wraps instead of clipping</li>
+        <li>the phone album view is rebuilt with full-width artwork, a roomy action row and a clean track list</li>
+        <li>the offline downloads drawer is reworked with proper states, artwork and per-item actions, and downloads carry cover art</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.3</h2><span class="date">2026-12-02</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>failed hls streams go through stream recovery, decode failures get one in-place attempt and remaining errors surface as playback errors</li>
+        <li>release builds allow cleartext http only for 127.0.0.1 and localhost so the local stream proxy can start</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>the plugin marketplace fetches its registry from raw github so changes land within minutes instead of waiting out a cdn cache</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.2</h2><span class="date">2026-12-02</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>the artist bio header gets a retry button and its test is repointed at the sound store</li>
+        <li>sonarium labels are restored in the android manifest and strings after a rebase dropped them</li>
+        <li>launcher icons are regenerated after a rebase dropped them</li>
+        <li>local stream url matching is exact instead of substring, closing the github codeql url sanitization alert</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>desktop-only plugins are hidden on android now that the registry carries a platforms flag</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>android conventions pass, covering system theme mode, touch targets, back order and font scale clamping</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.1</h2><span class="date">2026-12-02</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>queue errors show the real reason instead of a generic badge</li>
+        <li>local file playback, artwork and metadata extraction are fixed</li>
+        <li>stream recovery handles expired and 403 urls with retry and honest error states</li>
+        <li>mobile ui scaling, artist header layout and download retries are fixed</li>
+        <li>the playback service is migrated to the media3 1.8 api</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>sonarium identity arrives with a new name, its own logo and the com.sonarium.app package</li>
+        <li>playback moves to media3 exoplayer in a native media session service, with lock screen, notification, bluetooth and headphone controls, proper audio focus and background playback</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>sonarium jam gets rate limits and body size caps</li>
+        <li>downloads and file writes are scoped to app data only</li>
+        <li>the csp is tightened and ws and remote frames are removed</li>
+        <li>the search to album flow no longer dead ends, falling back to streaming search with retry buttons</li>
+        <li>themes, plugins, jam, logs and store are fully sonarium-branded in all locales</li>
+      </ul></div>
+    </section>
+<!-- AUTO-CHANGELOG:END -->
     <p class="older">Older releases: <a href="https://github.com/sonariumapp/sonarium/releases">GitHub Releases</a>.</p>
   </main>
 

@@ -21,3 +21,11 @@ repo.
 
 when the app changes in a way users can see (f-droid live, new flavor,
 new feature), update the bullets here in the same commit.
+
+
+## content updates
+
+`node scripts/update-content.mjs` regenerates the changelog from the app's
+`sonarium-changelog.json` and points the direct download at the newest GitHub
+release APK. The `Update site content` workflow runs it every six hours and can
+be dispatched manually. `download/index.html` is the clean direct-download page.
