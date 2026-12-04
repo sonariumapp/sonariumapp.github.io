@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog — Sonarium</title>
+  <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#0b111b;--bg-soft:#121b29;--bg-card:#151f2f;--text:#edf3fb;--muted:#9aabbe;--line:#223149;--accent:#d7263d;--scan:#7de3ff;--green:#7ee2a8;--blue:#8ab4ff;--yellow:#ffd479;--radius:14px}
+    [data-theme="light"]{--bg:#f5f7fb;--bg-soft:#fff;--bg-card:#fff;--text:#182233;--muted:#55667c;--line:#dbe4ee;--accent:#c0122f;--scan:#007ea7;--green:#157347;--blue:#1f5fbf;--yellow:#8a5a00}
+    *{box-sizing:border-box;margin:0}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:var(--scan);text-decoration:none}a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+    .wrap{width:min(980px,calc(100% - 48px));margin:0 auto}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}.brand:hover{text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
+    .nav-links{display:flex;gap:18px;font-size:.94rem;flex-wrap:wrap}.nav-links a{color:var(--muted)}.nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+    main{padding:48px 0 72px}
+    h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin-bottom:8px}
+    .lede{color:var(--muted);max-width:640px;margin-bottom:36px}
+    section.release{border-top:1px solid var(--line);padding:28px 0}
+    .release-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+    .release h2{font-size:1.35rem;letter-spacing:-.02em}
+    .tag{font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+    .date{font-size:.82rem;color:var(--muted)}
+    .summary{color:var(--muted);margin-bottom:18px}
+    .group{margin:18px 0}
+    .group h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;color:var(--scan)}
+    .group.fixed h3{color:var(--green)}.group.added h3{color:var(--blue)}.group.changed h3{color:var(--yellow)}
+    ul{padding-left:20px}li{color:var(--muted);margin-bottom:8px}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-soft);padding:2px 6px;border-radius:4px}
+    .older{color:var(--muted);font-size:.9rem;margin-top:28px}
+    details.tech{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+    details.tech summary{cursor:pointer;font-weight:700;font-size:.9rem}
+    details.tech ul{margin-top:10px}
+    details.tech li{font-size:.86rem}
+    @media(max-width:640px){.nav-links{gap:12px;font-size:.85rem}.nav-links .hide-mobile{display:none}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#features" class="hide-mobile">Features</a>
+      <a href="/#screenshots" class="hide-mobile">Screenshots</a>
+      <a href="/#download">Download</a>
+      <a href="/docs/">Docs</a>
+      <a href="/changelog/" class="active">Changelog</a>
+      <a href="https://github.com/sonariumapp/sonarium">Source</a>
+    </div>
+  </div></nav>
+
+  <main class="wrap">
+    <h1>Changelog</h1>
+    <p class="lede">What changed in Sonarium, written for people who use the app.
+      The short technical notes at the end are for the people who maintain it.
+      Full history is in
+      <a href="https://github.com/sonariumapp/sonarium/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.8</h2><span class="tag">latest</span><span class="date">6 December 2026</span></div>
+      <p class="summary">Themes now actually change the app, your own music survives restarts, and the phone library becomes a real library.</p>
+
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li><strong>Themes now apply properly.</strong> Choosing a theme from the store changes the app immediately. Before, Android was silently blocking some of the theme styling, so themes looked half-applied or did nothing at all.</li>
+        <li><strong>Messages appear in the right place.</strong> Pop-up messages show near the top of the screen instead of being hidden under the player or bottom navigation.</li>
+        <li><strong>Imported songs stay put.</strong> Files added with “Play local files” are copied into the app, so they still play after closing and reopening Sonarium.</li>
+        <li><strong>Removing a song cleans up after itself.</strong> When you remove a local track, the app deletes its private copy too.</li>
+        <li><strong>Playback starts when you press play.</strong> Fixed a case where a new track could stay silent even though it had already loaded.</li>
+        <li><strong>Album pages no longer say the plugin is missing by mistake.</strong> They wait for plugins to finish loading before showing an error.</li>
+        <li><strong>One broken plugin cannot freeze the rest.</strong> Each plugin gets 15 seconds to load; a bad one is skipped.</li>
+      </ul></div>
+
+      <div class="group added"><h3>Added</h3><ul>
+        <li><strong>Scan your phone’s music.</strong> “Scan device music” in Downloads finds songs already on the device and adds them to the queue.</li>
+        <li><strong>Local songs play from the phone.</strong> The app serves your own files locally with seeking, without duplicating the whole library.</li>
+        <li><strong>Themes apply straight after install.</strong> No second tap needed.</li>
+        <li><strong>Every theme has a light and a dark version.</strong> Text stays readable in both.</li>
+        <li><strong>Safer Jam pairing.</strong> The remote now pairs with a QR code and a 6-digit code, remembers each device, and lets you revoke devices you no longer use.</li>
+      </ul></div>
+
+      <div class="group changed"><h3>Changed</h3><ul>
+        <li><strong>The plugin store only shows plugins that work on phones.</strong> Desktop-only and broken entries are hidden.</li>
+        <li><strong>Community plugins and themes are checked before they appear.</strong> They go through the curated Sonarium registries instead of the app fetching submissions directly.</li>
+        <li><strong>All 30 themes were retuned for phone screens</strong> with complete light and dark colours.</li>
+      </ul></div>
+
+      <details class="tech">
+        <summary>Technical notes for beta.8</summary>
+        <ul>
+          <li>Android’s WebView was dropping runtime <code>&lt;style&gt;</code> sheets (the CSP nonce makes <code>unsafe-inline</code> ineffective). The app now adopts them as constructed stylesheets and applies marketplace themes through <code>adoptedStyleSheets</code>.</li>
+          <li>Local imports are copied to <code>downloads/local-&lt;hash&gt;.&lt;ext&gt;</code> and served by the loopback stream server; scanned library files use a new <code>/media</code> endpoint with range support.</li>
+          <li>Plugin loading is wrapped in a 15-second timeout so a broken entry cannot block plugin hydration.</li>
+          <li>Jam uses per-device bearer tokens, hashed at rest, with a rate-limited pairing endpoint. The API is versioned at <code>/api/v1</code>; the old <code>/api</code> paths remain as aliases.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.7</h2><span class="date">4 December 2026</span></div>
+      <p class="summary">A hotfix for the beta.6 input, search, theme and playback regressions.</p>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li><strong>Touch input no longer stops working</strong> after using the keyboard or returning from the background.</li>
+        <li><strong>Search works from the dashboard,</strong> and clearing the box clears the old results too.</li>
+        <li><strong>The theme button cycles system, light and dark.</strong> The saved theme is applied before the first screen appears.</li>
+        <li><strong>The lock screen and notification fill immediately,</strong> with the right artwork and playback controls.</li>
+        <li><strong>Battery and notifications are cleaner.</strong> The wake lock is held only while music plays, and ghost notifications are gone.</li>
+        <li><strong>Local files show their quality</strong> (format and bitrate) and no longer go silent when the track changes.</li>
+        <li><strong>Bug reports are easier.</strong> Logs can be saved to <code>Documents/sonarium-logs</code> with an opt-in switch.</li>
+        <li><strong>Obtainium</strong> install and update steps are documented.</li>
+      </ul></div>
+    </section>
+
+    <p class="older">Older releases: <a href="https://github.com/sonariumapp/sonarium/releases">GitHub Releases</a>.</p>
+  </main>
+
+  <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
+  <script>
+    (function(){var b=document.getElementById('theme-toggle');})();
+  </script>
+</body>
+</html>
