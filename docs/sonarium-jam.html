@@ -28,59 +28,55 @@
 <body>
   <nav class="nav"><div class="nav-inner">
     <a class="brand" href="../index.html"><img src="../sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
-    <div class="nav-links"><a href="../index.html">Home</a><a href="index.html" style="color:var(--text)">Docs</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
+    <div class="nav-links"><a href="../index.html">Home</a><a href="index.html" style="color:var(--text)">Docs</a><a href="../changelog.html">Changelog</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
   </div></nav>
   <div class="layout">
     <aside class="side"><a href="building.html">Building</a><a href="faq.html">FAQ</a><a href="home.html">Home</a><a href="installation.html">Installation</a><a href="playback.html">Playback</a><a href="plugins.html">Plugins</a><a href="roadmap.html">Roadmap</a><a href="security-model.html">Security Model</a><a href="sonarium-jam.html" class="active">Sonarium Jam</a></aside>
-    <main class="content"><p>sonarium jam is the remote control server from nuclear, kept in this</p>
-<p>fork. it serves a small web app and an http api, and lets you control</p>
-<p>sonarium from any browser on your local network. phone in the kitchen,</p>
-<p>player in the pocket. or the other way around.</p>
-<h2>how to enable</h2>
+    <main class="content">
+<h1>Sonarium Jam</h1>
+<p>Jam is the local-network remote. It serves the Jam web app and an HTTP API
+from the phone, so another browser on the same network can control playback,
+the queue, search and lyrics.</p>
+<h2>enable and pair</h2>
 <ol>
-<li>settings, integrations, jam, enable it</li>
-<li>the settings page shows the remote url and the api url. there is</li>
+<li>Settings → Integrations → Jam, enable it.</li>
+<li>Open the QR button in the top bar. The QR contains the Jam URL and a
+short pairing code.</li>
+<li>Scan it, or open the URL and enter the 6-digit code. The browser receives a
+per-device bearer token and stores it locally.</li>
+<li>The token survives app restarts. Revoke paired devices from the same QR
+popover at any time.</li>
 </ol>
-<p>   also a qr code button in the top bar once it is on</p>
-<ol>
-<li>open that url on another device in the same network</li>
-</ol>
-<p>the server binds one of the ports 4120 to 4129. the remote talks to</p>
-<p>the api and stays in sync over server sent events on /api/events.</p>
+<p>The server binds one of the ports 4120–4129 and serves the app at the root
+and the API under <code>/api/v1</code>. The old <code>/api</code> paths remain as
+aliases.</p>
+<h2>authentication</h2>
+<ul>
+<li><code>POST /api/v1/pair</code> with <code>{ "code": "123456", "name": "Kitchen" }</code>
+returns a device token.</li>
+<li>Every other endpoint needs <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+<li>Server-sent events accept the token as <code>?token=</code> because
+EventSource cannot set headers.</li>
+<li>Pairing attempts are rate limited; the code and tokens are separate. Tokens
+are stored hashed, not in plaintext.</li>
+<li><code>GET /api/v1/health</code> and <code>POST /api/v1/pair</code> are the only
+unauthenticated routes.</li>
+<li><code>DELETE /api/v1/auth/revoke-all</code> revokes every paired device.</li>
+</ul>
 <h2>what it can do</h2>
-<p>from the browser you get</p>
 <ul>
 <li>play, pause, seek, next, previous, volume</li>
 <li>shuffle and repeat</li>
-<li>queue: add, remove, jump to, clear</li>
+<li>queue add, remove, jump, clear</li>
 <li>search and add results to the queue</li>
-<li>lyrics for the current track</li>
-<li>favorites and save queue as playlist</li>
-<li>a few settings like theme and language</li>
+<li>lyrics, favorites and save queue as playlist</li>
+<li>theme, language and a few playback settings</li>
 </ul>
-<h2>limits and risks</h2>
-<ul>
-<li>no authentication today. anyone on your network who can reach the</li>
-</ul>
-<p>  port controls your player and can read your queue and playlists</p>
-<ul>
-<li>it is not just a listener. it can change settings and navigate the</li>
-</ul>
-<p>  app</p>
-<ul>
-<li>the ip filter keeps public addresses out but a hostile device on the</li>
-</ul>
-<p>  same wifi is inside that boundary</p>
-<ul>
-<li>so: do not enable it on public wifi. cafe, airport, hotel, do not.</li>
-</ul>
-<p>  enable at home, disable after</p>
-<ul>
-<li>it is off by default and the server process does not exist until you</li>
-</ul>
-<p>  turn it on</p>
-<p>if you want this to become an authenticated feature it is on the</p>
-<p><a href="roadmap.html">roadmap</a>. no date promised.</p></main>
+<h2>limits</h2>
+<p>Jam is still a local-network service. Keep it off on public Wi-Fi, and revoke
+devices you no longer use. The listener only exists while Jam is enabled.</p>
+<p>See the <a href="api.html">API reference</a> for endpoints and payloads.</p>
+</main>
   </div>
   <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
 </body>

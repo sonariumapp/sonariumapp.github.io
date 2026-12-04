@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog — Sonarium</title>
+  <link rel="icon" href="sonarium.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#0b111b;--bg-soft:#121b29;--bg-card:#151f2f;--text:#edf3fb;--muted:#9aabbe;--line:#223149;--accent:#d7263d;--scan:#7de3ff;--green:#7ee2a8;--blue:#8ab4ff;--yellow:#ffd479;--radius:14px}
+    [data-theme="light"]{--bg:#f5f7fb;--bg-soft:#fff;--bg-card:#fff;--text:#182233;--muted:#55667c;--line:#dbe4ee;--accent:#c0122f;--scan:#007ea7;--green:#157347;--blue:#1f5fbf;--yellow:#8a5a00}
+    *{box-sizing:border-box;margin:0}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:var(--scan);text-decoration:none}a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+    .wrap{width:min(980px,calc(100% - 48px));margin:0 auto}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}.brand:hover{text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
+    .nav-links{display:flex;gap:18px;font-size:.94rem;flex-wrap:wrap}.nav-links a{color:var(--muted)}.nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+    main{padding:48px 0 72px}
+    h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin-bottom:8px}
+    .lede{color:var(--muted);max-width:640px;margin-bottom:36px}
+    section.release{border-top:1px solid var(--line);padding:28px 0}
+    .release-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+    .release h2{font-size:1.35rem;letter-spacing:-.02em}
+    .tag{font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+    .date{font-size:.82rem;color:var(--muted)}
+    .summary{color:var(--muted);margin-bottom:18px}
+    .group{margin:18px 0}
+    .group h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;color:var(--scan)}
+    .group.fixed h3{color:var(--green)}.group.added h3{color:var(--blue)}.group.changed h3{color:var(--yellow)}
+    ul{padding-left:20px}li{color:var(--muted);margin-bottom:8px}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-soft);padding:2px 6px;border-radius:4px}
+    .older{color:var(--muted);font-size:.9rem;margin-top:28px}
+    @media(max-width:640px){.nav-links{gap:12px;font-size:.85rem}.nav-links .hide-mobile{display:none}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="index.html"><img src="sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#features" class="hide-mobile">Features</a>
+      <a href="index.html#screenshots" class="hide-mobile">Screenshots</a>
+      <a href="index.html#download">Download</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="changelog.html" class="active">Changelog</a>
+      <a href="https://github.com/sonariumapp/sonarium">Source</a>
+    </div>
+  </div></nav>
+
+  <main class="wrap">
+    <h1>Changelog</h1>
+    <p class="lede">What changed in Sonarium. Newest first. Full history is in
+      <a href="https://github.com/sonariumapp/sonarium/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.8</h2><span class="tag">latest</span><span class="date">6 December 2026</span></div>
+      <p class="summary">Themes and plugins actually render, local music survives restarts, and the phone library becomes a real library.</p>
+
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>Marketplace themes now render on Android. The WebView drops stylesheets created at runtime, which silently ignored theme CSS, toast layout and plugin CSS.</li>
+        <li>Toasts appear at the top of the screen again instead of the bottom of the page.</li>
+        <li>Local files imported with “Play local files” are copied into app storage and keep playing after a restart.</li>
+        <li>Removing a local track deletes the copied audio file.</li>
+        <li>Playback starts as soon as a source arrives instead of waiting for a second <code>canplay</code> event.</li>
+        <li>Deep-linked album pages wait for plugins to load instead of showing “album unavailable”.</li>
+        <li>One broken plugin can no longer block startup; each plugin load times out after 15 seconds.</li>
+      </ul></div>
+
+      <div class="group added"><h3>Added</h3><ul>
+        <li><strong>Scan device music</strong> imports the phone library through MediaStore.</li>
+        <li>A loopback media endpoint serves library files with range requests and only allows audio under shared storage.</li>
+        <li>Marketplace themes apply immediately after installation.</li>
+        <li>Every shipped theme defines light and dark tokens for the mobile shell.</li>
+        <li><strong>Jam pairing:</strong> a QR code and 6-digit code pair each browser with a revocable device token. The API is versioned under <code>/api/v1</code> with stable error codes.</li>
+      </ul></div>
+
+      <div class="group changed"><h3>Changed</h3><ul>
+        <li>The plugin registry ships mobile-capable plugins only; desktop-only and broken entries are hidden.</li>
+        <li>Community plugins and themes route through the curated registries instead of the app fetching submissions directly.</li>
+        <li>All 30 themes were retuned for mobile with complete light and dark token sets.</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.7</h2><span class="date">4 December 2026</span></div>
+      <p class="summary">Hotfix for the beta.6 input, search, theme and playback regressions.</p>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>Touch input no longer dies after the keyboard or returning from the background.</li>
+        <li>Search from the dashboard opens results instead of a blank page; clearing the box clears the URL and results.</li>
+        <li>The top bar cycles system, light and dark; the saved theme is applied before first paint.</li>
+        <li>The media session, lock screen and notification fill immediately, including artwork and the session token.</li>
+        <li>The wake lock is held only while audio plays; ghost notifications are gone.</li>
+        <li>Local files show codec/container and bitrate, and stay playable across a track change.</li>
+        <li>Logs can be written to <code>Documents/sonarium-logs</code> with an opt-in toggle.</li>
+        <li>Obtainium install and update instructions are in the README and docs.</li>
+      </ul></div>
+    </section>
+
+    <p class="older">Older releases: <a href="https://github.com/sonariumapp/sonarium/releases">GitHub Releases</a>.</p>
+  </main>
+
+  <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
+  <script>
+    (function(){var b=document.getElementById('theme-toggle');})();
+  </script>
+</body>
+</html>

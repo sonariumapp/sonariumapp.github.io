@@ -28,53 +28,52 @@
 <body>
   <nav class="nav"><div class="nav-inner">
     <a class="brand" href="../index.html"><img src="../sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
-    <div class="nav-links"><a href="../index.html">Home</a><a href="index.html" style="color:var(--text)">Docs</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
+    <div class="nav-links"><a href="../index.html">Home</a><a href="index.html" style="color:var(--text)">Docs</a><a href="../changelog.html">Changelog</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
   </div></nav>
   <div class="layout">
-    <aside class="side"><a href="building.html">Building</a><a href="faq.html">FAQ</a><a href="home.html">Home</a><a href="installation.html">Installation</a><a href="playback.html">Playback</a><a href="plugins.html" class="active">Plugins</a><a href="roadmap.html">Roadmap</a><a href="security-model.html">Security Model</a><a href="sonarium-jam.html">Sonarium Jam</a></aside>
-    <main class="content"><p>the plugin system is nuclear's, mostly unchanged. it is one of the</p>
-<p>reasons to keep the nuclear backend instead of starting from zero.</p>
-<h2>how it works</h2>
-<p>a plugin is a zip with a manifest and source. when you install one</p>
+    <aside class="side"><a href="building.html">Building</a><a href="faq.html">FAQ</a><a href="home.html">Home</a><a href="installation.html">Installation</a><a href="playback.html">Playback</a><a href="plugins.html" class="active">Plugins</a><a href="roadmap.html">Roadmap</a><a href="security-model.html">Security Model</a><a href="sonarium-jam.html">Sonarium Jam</a><a href="../changelog.html">Changelog</a></aside>
+    <main class="content">
+<h1>Plugins</h1>
+<p>Sonarium keeps Nuclear's plugin model: a plugin is a zip with a manifest,
+TypeScript source and a SHA-256 pin in the registry.</p>
+<h2>install flow</h2>
 <ol>
-<li>the zip is downloaded into the app's private data dir, under</li>
+<li>the store fetches the registry from
+<code>sonariumapp/sonarium-plugins</code>;</li>
+<li>the zip is downloaded into app-private storage under
+<code>plugins/.downloads</code>;</li>
+<li>the SHA-256 is compared with the registry entry; a mismatch refuses the
+install;</li>
+<li>the zip is extracted, registered and compiled with esbuild inside the
+WebView;</li>
+<li>the compiled module is evaluated with the plugin API injected.</li>
 </ol>
-<p>   <code>plugins/.downloads</code></p>
-<ol>
-<li>its sha256 is computed and compared against the sha256 pinned in</li>
-</ol>
-<p>   the marketplace registry entry. mismatch means the install is</p>
-<p>   refused</p>
-<ol>
-<li>it is extracted, registered in your local plugin registry, and</li>
-</ol>
-<p>   compiled with esbuild wasm inside the webview</p>
-<ol>
-<li>the compiled module is evaluated with the plugin api injected:</li>
-</ol>
-<p>   settings, queue, ui components, metadata, lyrics providers and so</p>
-<p>   on</p>
-<p>plugins can register views, panels and navigation entries, provide</p>
-<p>streaming and metadata and lyrics providers, and react to playback.</p>
-<p>the sdk types live in the <code>@nuclearplayer/plugin-sdk</code> package.</p>
-<p>see <a href="security-model.html">security-model</a> for how marketplace installs are verified.</p>
-<h2>marketplace</h2>
-<p>the store reads <code>plugins.json</code> from the nuclear plugin registry,</p>
-<p>served over jsdelivr from the NuclearPlayer/plugin-registry repo.</p>
-<p>same registry upstream nuclear uses. entries carry id, name, repo,</p>
-<p>version, download url and sha256.</p>
-<p>install happens only through the store flow above. an entry without a</p>
-<p>version, download url and sha256 cannot be installed from the store.</p>
-<h2>updating</h2>
-<p>auto update of installed plugins is a setting, on by default. updates</p>
-<p>go through the same download and hash check.</p>
-<h2>writing your own</h2>
-<p>load a plugin from a local path instead of the store if you are</p>
-<p>developing. the docs for plugin surface live in the repo under</p>
-<p><code>packages/docs/plugins/</code>. read nuclear's plugin docs too, the manifest</p>
-<p>format is the same.</p>
-<p>if you write a streaming provider you are writing the interesting</p>
-<p>part of the app. see <a href="playback.html">playback</a> for how resolution consumes it.</p></main>
+<p>Plugins can register metadata, streaming, lyrics, dashboard, playlist and
+discovery providers, custom views, widgets and navigation entries.</p>
+<h2>registry and community plugins</h2>
+<p>The app reads <code>sonariumapp/sonarium-plugins</code>. It ships only
+mobile-capable entries, hides desktop-only plugins and merges the community
+registry from
+<a href="https://github.com/sonariumapp/sonarium-community-plugins">sonarium-community-plugins</a>.</p>
+<p>Community submissions are built and checked in that repo: manifest,
+categories and permissions, forbidden native/browser APIs, esbuild bundle,
+size limits and the SHA-256 of the exact zip. Passing CI is not automatic
+acceptance; the maintainer still reviews the code.</p>
+<h2>write a plugin</h2>
+<pre><code>npm install
+npm run new -- --id=nuclear-plugin-my-plugin --name="My Plugin" \
+  --author=your-name --description="What it does." --category=metadata
+npm run validate</code></pre>
+<p>The scaffold lives in <code>template/</code>. Use
+<code>api.Http.fetch</code> for network access; raw <code>fetch</code>,
+Tauri APIs, Node built-ins, <code>eval</code>, cookies and web storage are
+rejected by CI. The SDK types are in <code>@nuclearplayer/plugin-sdk</code>.</p>
+<h2>updates</h2>
+<p>Plugin auto-update is on by default and goes through the same download and
+hash check. The registry is pinned and mobile-filtered.</p>
+<p>See <a href="security-model.html">security model</a> and
+<a href="api.html">API</a> for the host boundary.</p>
+</main>
   </div>
   <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
 </body>

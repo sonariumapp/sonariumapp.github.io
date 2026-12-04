@@ -80,12 +80,6 @@
 
     .hero { padding: 72px 0 40px; }
     .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: var(--scan); font-size: 0.82rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px;
-    }
-    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
     h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 0.98; letter-spacing: -0.04em; margin-bottom: 20px; }
     .hero p { font-size: 1.1rem; color: var(--muted); max-width: 58ch; margin-bottom: 28px; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
@@ -191,6 +185,9 @@
       .hero { padding-top: 48px; }
       .shot { flex-basis: 180px; }
     }
+    .what-list{padding-left:20px;margin:18px 0 0;max-width:820px}
+    .what-list li{margin-bottom:14px;color:var(--muted);line-height:1.7}
+    .what-list strong{color:var(--text)}
   </style>
 </head>
 <body>
@@ -205,6 +202,7 @@
         <a href="#screenshots" class="hide-mobile">Screenshots</a>
         <a href="#download" class="hide-mobile">Download</a>
         <a href="docs/index.html">Docs</a>
+        <a href="changelog.html">Changelog</a>
         <a href="https://github.com/sonariumapp/sonarium">Source</a>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
       </div>
@@ -214,9 +212,8 @@
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Android · Nuclear fork</p>
         <h1>Sonarium</h1>
-        <p class="lede">A mobile-first music player for Android. Local files, downloads, playlists, lyrics, plugins. No telemetry, no accounts, no Google Play.</p>
+        <p class="lede">A mobile first music player for Android. Local files, downloads, playlists, lyrics, plugins.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/sonariumapp/sonarium/releases/latest">Download APK</a>
           <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium">Source</a>
@@ -239,11 +236,13 @@
         <p>Real screens from the app.</p>
       </div>
       <div class="shots">
-        <div class="shot"><img src="assets/screen-search.png" alt="Search screen" loading="lazy" width="540" height="1200"><span>Search</span></div>
-        <div class="shot"><img src="assets/screen-album.png" alt="Album screen" loading="lazy" width="540" height="1200"><span>Album</span></div>
-        <div class="shot"><img src="assets/screen-now-playing.png" alt="Now playing screen" loading="lazy" width="540" height="1200"><span>Now Playing</span></div>
-        <div class="shot"><img src="assets/screen-lyrics.png" alt="Lyrics screen" loading="lazy" width="540" height="1200"><span>Lyrics</span></div>
-        <div class="shot"><img src="assets/screen-queue.png" alt="Queue screen" loading="lazy" width="540" height="1200"><span>Queue</span></div>
+        <div class="shot"><img src="assets/screen-album.png" alt="Trivium Ascendancy album in the Aurora theme" loading="lazy" width="540" height="1200"><span>Album · Aurora</span></div>
+        <div class="shot"><img src="assets/screen-album-bmth.png" alt="Bring Me The Horizon album in the Arctic Moss theme" loading="lazy" width="540" height="1200"><span>Album · Arctic Moss</span></div>
+        <div class="shot"><img src="assets/screen-themes.png" alt="Bauhaus theme applied to the navigation" loading="lazy" width="540" height="1200"><span>Themes</span></div>
+        <div class="shot"><img src="assets/screen-library.png" alt="Scanned local music in the queue" loading="lazy" width="540" height="1200"><span>Local library</span></div>
+        <div class="shot"><img src="assets/screen-diagnostics.png" alt="Local FLAC playback diagnostics" loading="lazy" width="540" height="1200"><span>Diagnostics</span></div>
+        <div class="shot"><img src="assets/screen-whats-new.png" alt="What's New for beta.8" loading="lazy" width="540" height="1200"><span>What's New</span></div>
+        <div class="shot"><img src="assets/screen-scan.png" alt="Scan device music in the downloads drawer" loading="lazy" width="540" height="1200"><span>Scan device music</span></div>
       </div>
     </div>
   </section>
@@ -252,30 +251,18 @@
     <div class="wrap">
       <div class="section-head">
         <h2>What it is</h2>
-        <p>Android-only, rebuilt for mobile. Uses Nuclear-related backends and APIs, no random third-party services.</p>
+        <p>sonarium is an android music player built on the nuclear backend and api ecosystem.</p>
       </div>
-      <div class="features-grid">
-        <div class="feature">
-          <h3>Android playback</h3>
-          <p>Real Media3 media service. Lock screen, notifications, Bluetooth/headset controls, audio focus.</p>
-        </div>
-        <div class="feature">
-          <h3>Lightweight</h3>
-          <p>Runs on older and newer phones. Should work on Waydroid.</p>
-        </div>
-        <div class="feature">
-          <h3>Your music</h3>
-          <p>Local files, offline downloads, playlists, lyrics, plugins.</p>
-        </div>
-        <div class="feature">
-          <h3>Private</h3>
-          <p>No telemetry, no tracking, no accounts, no Google Play, no microtransactions.</p>
-        </div>
-        <div class="feature">
-          <h3>Hardened</h3>
-          <p>No in-app APK sideloading, no p2p or spotify sync server, scoped file access, and stream verification removed. Works with VPN/proxy.</p>
-        </div>
-      </div>
+      <ul class="what-list">
+        <li><strong>android-first playback:</strong> a flat ui with a foreground media service for lock screen, notification, bluetooth/headset buttons and audio focus. audio plays through the webview so local eq and replaygain stay available.</li>
+        <li><strong>built for phones:</strong> designed for older and newer android devices, with queue and player updates isolated from playback ticks. measurements live in <code>docs/resource-measurements.md</code>.</li>
+        <li><strong>your music:</strong> local files, offline downloads, playlists, lyrics and plugins.</li>
+        <li><strong>nuclear backend:</strong> uses the nuclear backend and api packages. no unrelated third-party services.</li>
+        <li><strong>private by default:</strong> no telemetry, no tracking, no accounts, no google play, no microtransactions. a small built-in host blocklist drops known ad and tracker requests.</li>
+        <li><strong>hardened:</strong> no in-app apk sideloading, no p2p or spotify sync server, scoped file access, and stream verification removed.</li>
+        <li><strong>hifi aware:</strong> replaygain for local files and downloads, a dsp bypass / external eq mode, and output device info for usb dacs. webview audio is still decoded and mixed by android, so this is not bit-perfect. native dsd is on the roadmap.</li>
+        <li><strong>works with vpn/proxy:</strong> built to work well on restricted networks.</li>
+      </ul>
     </div>
   </section>
 
@@ -301,7 +288,7 @@
       <div class="faq">
         <details>
           <summary>Is Sonarium free?</summary>
-          <p>Yes. Sonarium is free, open source, and licensed under GPL-3.0-only. No accounts, no Google Play, no microtransactions.</p>
+          <p>Yes. Sonarium is free, open source, and licensed under GPL-3.0-only.</p>
         </details>
         <details>
           <summary>Where does the music come from?</summary>
@@ -309,7 +296,7 @@
         </details>
         <details>
           <summary>Does it track me?</summary>
-          <p>No. No telemetry, no tracking, no weird pings.</p>
+          <p>No. There is no telemetry, analytics, crash reporting or account endpoint. Network requests go only to the providers and plugins you enable: searches, streams, lyrics, artwork, plugin/theme registry checks and update checks. The built-in host blocklist drops known ad and tracker hosts.</p>
         </details>
         <details>
           <summary>Can I install plugins?</summary>
@@ -331,6 +318,7 @@
         <a href="https://gitlab.com/sonariumapp/sonariumapp">GitLab</a>
         <a href="https://github.com/sonariumapp/sonarium/releases">Releases</a>
         <a href="docs/index.html">Docs</a>
+        <a href="changelog.html">Changelog</a>
       </div>
     </div>
   </footer>
