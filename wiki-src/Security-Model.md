@@ -5,7 +5,7 @@ honest list.
 
 ## removed
 
-- telemetry. there is none in nuclear-mobile and none here either. no
+- telemetry. there is none in nuclear and none here either. no
   analytics or crash reporting libraries in the deps at all
 - in app apk installs. the android build has no download and install
   apk path. when an update shows up the app opens the release page in
@@ -13,6 +13,8 @@ honest list.
 - desktop servers. mpd and discord rich presence are compiled out of
   the android build. the library code is behind cfg gates and never
   initialized on android
+- p2p sync and spotify sync. both are removed. the lan sync server is
+  gone too
 
 ## scoped writes
 
@@ -23,21 +25,6 @@ it starts with the app data dir. so a compromised ui cannot write into
 shared storage or overwrite arbitrary files. exporting a finished
 download to your public downloads folder goes through the one
 android bridge method that uses MediaStore, not raw file writes.
-
-## peer sync
-
-phone to phone queue and playlist sync. off by default.
-
-- the listener only binds a port while you have it enabled. disabled
-  means no socket exists
-- pairing token is required to enable. minimum 16 chars, the app
-  generates a 32 hex char token from crypto.getRandomValues if you let
-  it. compared in constant time
-- rate limited per ip. 5 failed attempts in 10 minutes blocks that ip
-  for 15 minutes
-- request bodies capped at 256 kb
-- the discovery ping answers with the app name only. no device info
-  without the token
 
 ## sonarium jam
 

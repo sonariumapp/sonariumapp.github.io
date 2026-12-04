@@ -19,6 +19,17 @@ some browsers rename it.
 verify it first if you want. see the
 [[faq]].
 
+## obtainium
+
+add `https://github.com/sonariumapp/sonarium` in
+[obtainium](https://obtainium.imranr.dev/), enable "include prereleases"
+while the app is in beta, and it will track the signed apk from github
+releases and update it in place. no account, no play store.
+
+the release apk is signed with the sonarium release key, so updates
+install over the previous build. if you installed an early beta signed
+with a different key, uninstall it once first.
+
 ## f-droid
 
 not there yet. we want it on f-droid eventually. f-droid builds

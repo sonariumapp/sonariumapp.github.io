@@ -273,7 +273,7 @@
         </div>
         <div class="feature">
           <h3>Hardened</h3>
-          <p>No in-app APK sideloading, scoped file access, rate-limited peer sync off by default. Works with VPN/proxy.</p>
+          <p>No in-app APK sideloading, no p2p or spotify sync server, scoped file access, and stream verification removed. Works with VPN/proxy.</p>
         </div>
       </div>
     </div>
@@ -285,7 +285,7 @@
         <h3>Download</h3>
         <p>Get the APK from GitHub Releases. F-Droid submission is being prepared.</p>
         <div class="actions" style="margin-top:18px; margin-bottom:0;">
-          <a class="btn btn-primary" href="https://github.com/sonariumapp/sonarium/releases/latest/download/sonarium-1.0.0-beta.5.apk">Download APK</a>
+          <a id="download-apk" class="btn btn-primary" href="https://github.com/sonariumapp/sonarium/releases/latest">Download APK</a>
           <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium/releases/latest">Latest Release</a>
         </div>
       </div>
@@ -323,7 +323,7 @@
     <div class="wrap footer-inner">
       <div>
         <div style="font-weight:600; color:var(--text); margin-bottom:6px;">Sonarium</div>
-        <div>Originally built from <a href="https://github.com/nukeop/nuclear">Nuclear</a> by nukeop and <a href="https://github.com/ivan-petrovich1/nuclear-mobile">nuclear-mobile</a> by ivan.</div>
+        <div>Built on the <a href="https://github.com/nukeop/nuclear">Nuclear</a> backend and API ecosystem.</div>
         <div style="margin-top:6px;">GPL-3.0-only</div>
       </div>
       <div class="footer-links">
@@ -369,6 +369,29 @@
           ticking = false;
         });
       }, { passive: true });
+    })();
+    (function() {
+      var btn = document.getElementById('download-apk');
+      if (!btn) return;
+      fetch('https://api.github.com/repos/sonariumapp/sonarium/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      }).then(function(res) {
+        if (!res.ok) throw new Error('release lookup failed');
+        return res.json();
+      }).then(function(release) {
+        var assets = release.assets || [];
+        var apk = assets.find(function(asset) {
+          return /\.apk$/i.test(asset.name || '');
+        });
+        if (apk && apk.browser_download_url) {
+          btn.href = apk.browser_download_url;
+          btn.textContent = 'Download APK (' + release.tag_name + ')';
+        } else if (release.html_url) {
+          btn.href = release.html_url;
+        }
+      }).catch(function() {
+        // Keep the latest-release fallback already in the href.
+      });
     })();
   </script>
 </body>

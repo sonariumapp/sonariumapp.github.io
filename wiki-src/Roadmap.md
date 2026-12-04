@@ -42,8 +42,8 @@ compiling.
 
 ## jam hardening
 
-[[sonarium-jam]] works but has no auth. adding a pairing token like
-peer sync has is on the list.
+[[sonarium-jam]] works but has no auth. adding a pairing token is on
+the list.
 
 ## not planned
 

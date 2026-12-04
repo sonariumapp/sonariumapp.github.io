@@ -36,7 +36,7 @@
 <p>honest list.</p>
 <h2>removed</h2>
 <ul>
-<li>telemetry. there is none in nuclear-mobile and none here either. no</li>
+<li>telemetry. there is none in nuclear and none here either. no</li>
 </ul>
 <p>  analytics or crash reporting libraries in the deps at all</p>
 <ul>
@@ -49,6 +49,10 @@
 </ul>
 <p>  the android build. the library code is behind cfg gates and never</p>
 <p>  initialized on android</p>
+<ul>
+<li>p2p sync and spotify sync. both are removed. the lan sync server is</li>
+</ul>
+<p>  gone too</p>
 <h2>scoped writes</h2>
 <p>the webview downloads things (music, plugin zips). the download</p>
 <p>command resolves the target path and refuses anything outside the</p>
@@ -57,26 +61,6 @@
 <p>shared storage or overwrite arbitrary files. exporting a finished</p>
 <p>download to your public downloads folder goes through the one</p>
 <p>android bridge method that uses MediaStore, not raw file writes.</p>
-<h2>peer sync</h2>
-<p>phone to phone queue and playlist sync. off by default.</p>
-<ul>
-<li>the listener only binds a port while you have it enabled. disabled</li>
-</ul>
-<p>  means no socket exists</p>
-<ul>
-<li>pairing token is required to enable. minimum 16 chars, the app</li>
-</ul>
-<p>  generates a 32 hex char token from crypto.getRandomValues if you let</p>
-<p>  it. compared in constant time</p>
-<ul>
-<li>rate limited per ip. 5 failed attempts in 10 minutes blocks that ip</li>
-</ul>
-<p>  for 15 minutes</p>
-<ul>
-<li>request bodies capped at 256 kb</li>
-<li>the discovery ping answers with the app name only. no device info</li>
-</ul>
-<p>  without the token</p>
 <h2>sonarium jam</h2>
 <p>the http remote control server. see <a href="sonarium-jam.html">sonarium-jam</a>. opt in, off by</p>
 <p>default, no auth today. it filters callers by source ip and host</p>

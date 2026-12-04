@@ -46,8 +46,8 @@ android per-app vpn setup is fine.
 because it is a fork with its own identity, not a reskin of nuclear's
 name. nuclear is the engine and the upstream we sync from. sonarium is
 the android product built on it, with its own decisions about security
-and mobile behavior. credit belongs to nukeop and nuclear contributors
-and to ivan for nuclear-mobile, and the license stays agpl 3.0.
+and mobile behavior. credit belongs to nukeop and nuclear contributors.
+the license stays agpl 3.0.
 
 ## can i build it myself?
 
