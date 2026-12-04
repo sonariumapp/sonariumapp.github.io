@@ -4,79 +4,98 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap — Sonarium Docs</title>
+  <meta name="description" content="Where Sonarium goes next.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <style>
-    :root{--bg:#0b111b;--bg-soft:#121b29;--bg-card:#151f2f;--text:#edf3fb;--muted:#9aabbe;--line:#223149;--accent:#d7263d;--scan:#7de3ff;--radius:14px}
-    [data-theme="light"]{--bg:#f5f7fb;--bg-soft:#fff;--bg-card:#fff;--text:#182233;--muted:#55667c;--line:#dbe4ee;--accent:#c0122f;--scan:#007ea7}
-    *{box-sizing:border-box;margin:0}
-    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
-    a{color:var(--scan);text-decoration:none}a:hover{text-decoration:underline}
-    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
-    .nav-inner{width:min(1100px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}.brand:hover{text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
-    .nav-links{display:flex;gap:18px;font-size:.94rem}.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--text);text-decoration:none}
-    .layout{width:min(1100px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0 64px}
-    .side a{display:block;padding:8px 0;color:var(--muted);font-size:.93rem;border-bottom:1px solid var(--line)}.side a:hover,.side a.active{color:var(--text);text-decoration:none}
-    .content h1{font-size:2rem;letter-spacing:-.03em;margin-bottom:16px}.content h2{font-size:1.25rem;margin:28px 0 10px}.content h3{font-size:1.05rem;margin:20px 0 8px}
-    .content p,.content li{color:var(--muted);margin-bottom:12px}.content ul,.content ol{padding-left:20px;margin-bottom:12px}
-    .content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-soft);padding:2px 6px;border-radius:4px}
-    .content pre{background:#0a1019;color:#dce7f5;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;margin-bottom:16px}.content pre code{background:none;padding:0}
-    [data-theme="light"] .content pre{background:#182233;color:#edf3fb}
-    @media(max-width:800px){.layout{grid-template-columns:1fr;gap:20px}.side{display:flex;flex-wrap:wrap;gap:8px 16px}.side a{border:none;padding:4px 0}}
-  </style>
+  <link rel="stylesheet" href="/docs/docs.css">
 </head>
 <body>
-  <nav class="nav"><div class="nav-inner">
-    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
-    <div class="nav-links"><a href="/">Home</a><a href="/docs/" style="color:var(--text)">Docs</a><a href="/changelog/">Changelog</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/docs/">Docs</a>
+      <a href="/docs/installation/">Install</a>
+      <a href="/docs/plugins/">Plugins</a>
+      <a href="/docs/themes/">Themes</a>
+      <a href="/docs/sonarium-jam/">Jam</a>
+      <a href="/docs/api/">API</a>
+      <a href="/docs/faq/">FAQ</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://github.com/sonariumapp/sonarium" class="hide-mobile">Source</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
   </div></nav>
-  <div class="layout">
-    <aside class="side"><a href="/docs/building/">Building</a><a href="/docs/faq/">FAQ</a><a href="/docs/home/">Home</a><a href="/docs/installation/">Installation</a><a href="/docs/playback/">Playback</a><a href="/docs/plugins/">Plugins</a><a href="/docs/roadmap/" class="active">Roadmap</a><a href="/docs/security-model/">Security Model</a><a href="/docs/sonarium-jam/">Sonarium Jam</a><a href="/docs/api/">API</a><a href="/changelog/">Changelog</a></aside>
-    <main class="content"><p>in order of intent, not in order of promises. this is a hobby scale</p>
-<p>project and things move when they move.</p>
-<h2>native app</h2>
-<p>the current app is a tauri webview ui over a rust core. the plan is a</p>
-<p>fully native jetpack compose app that keeps the nuclear backend: same</p>
-<p>streaming, same plugin ideas, same data model. the webview version is</p>
-<p>not a detour, it is the working baseline that defines what the native</p>
-<p>app has to beat.</p>
-<p>keeping the nuclear backend also means the selective upstream sync</p>
-<p>stays relevant. we take playback, resolver, plugin and security fixes</p>
-<p>from nuclear and skip desktop only stuff. see</p>
-<p><a href="https://github.com/sonariumapp/sonarium/blob/main/docs/upstream-sync-policy.md">docs/upstream-sync-policy.md</a>.</p>
-<h2>two distributions</h2>
-<p>the current single release apk will split into two:</p>
+  <main class="docs-page">
+      <h1>Roadmap</h1>
+<p>In order of intent, not in order of promises. This is a hobby-scale project,
+and things move when they move.</p>
+      <nav class="docs-toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul><li><a href="#native-app">Native app</a></li><li><a href="#two-distributions">Two distributions</a></li><li><a href="#beta-releases">Beta releases</a></li><li><a href="#jam-hardening">Jam hardening</a></li><li><a href="#not-planned">Not planned</a></li></ul>
+      </nav>
+<h2 id="native-app">Native app</h2>
+<p>The current app is a Tauri WebView UI over a Rust core. The plan is a fully
+native Jetpack Compose app that keeps the Nuclear backend: same streaming, same
+plugin ideas, same data model. The WebView version is not a detour. It is the
+working baseline that defines what the native app has to beat.</p>
+<p>Keeping the Nuclear backend also keeps the selective upstream sync relevant. We
+take playback, resolver, plugin, and security fixes from Nuclear and skip
+desktop-only work. See
+<a href="https://github.com/sonariumapp/sonarium/blob/master/docs/upstream-sync-policy.md">the upstream sync policy</a>.</p>
+<h2 id="two-distributions">Two distributions</h2>
+<p>The current single release APK will split into two:</p>
 <ul>
-<li>foss build. no self-update flow at all. updates happen through your</li>
+<li><strong>FOSS build.</strong> No self-update flow. Updates happen through your app source,
+ideally F-Droid, or manual APK installs.</li>
+<li><strong>GitHub build.</strong> The same app plus a verified self-updater. It checks the
+Releases API, downloads the APK, verifies its SHA-256 against the release
+metadata, then hands the install to the system package installer. No silent
+installs; Android shows you the dialog.</li>
 </ul>
-<p>  app source, f-droid ideally, or manual apk installs. this is what we</p>
-<p>  ship today in spirit</p>
-<ul>
-<li>github build. same app plus a verified self-updater: it checks the</li>
-</ul>
-<p>  releases api, downloads the apk, verifies its sha256 against the</p>
-<p>  release metadata, then hands the install to the system package</p>
-<p>  installer. no silent installs, android shows you the dialog</p>
-<p>what exists today is between those: the app checks the releases api</p>
-<p>for a newer version and opens the release page in your browser. no</p>
-<p>in-app install yet.</p>
-<h2>beta releases</h2>
-<p>once the distribution split exists we want a beta channel: builds</p>
-<p>published from the main branch more often than the stable releases,</p>
-<p>labelled as beta, with the same signing key so a beta can be upgraded</p>
-<p>in place to stable. this lets non-builders test fixes without</p>
-<p>compiling.</p>
-<h2>jam hardening</h2>
-<p><a href="/docs/sonarium-jam/">sonarium-jam</a> works but has no auth. adding a pairing token is on</p>
-<p>the list.</p>
-<h2>not planned</h2>
+<p>What exists today is between those. The app checks the Releases API for a newer
+version and opens the release page in your browser. There is no in-app install
+yet.</p>
+<h2 id="beta-releases">Beta releases</h2>
+<p>Once the distribution split exists, we want a beta channel: builds published
+from the main branch more often than stable releases, labelled as beta, and
+signed with the same key so a beta can be upgraded in place to stable. This lets
+non-builders test fixes without compiling.</p>
+<h2 id="jam-hardening">Jam hardening</h2>
+<p><a href="/docs/sonarium-jam/">Sonarium Jam</a> pairs every browser with a revocable device
+token. Remaining work is transport hardening: Jam is still plain HTTP on the
+LAN. Keep it off on shared Wi-Fi, and revoke devices you no longer use.</p>
+<h2 id="not-planned">Not planned</h2>
 <ul>
 <li>telemetry, ever</li>
-<li>ai features, llm integrations, chatbots</li>
+<li>AI features, LLM integrations, chatbots</li>
 <li>app store distribution</li>
-<li>desktop support beyond what the fork inherited. android only</li>
-</ul></main>
-  </div>
-  <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
+<li>desktop support beyond what the fork inherited. Android only.</li>
+</ul>
+
+    <footer class="docs-footer">
+      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">Edit these docs</a>
+      <a href="/changelog/">Changelog</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+  </script>
 </body>
 </html>

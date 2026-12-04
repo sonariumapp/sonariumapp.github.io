@@ -3,51 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Docs — Sonarium Docs</title>
+  <title>Documentation — Sonarium Docs</title>
+  <meta name="description" content="Install, use and build Sonarium.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <style>
-    :root{--bg:#0b111b;--bg-soft:#121b29;--bg-card:#151f2f;--text:#edf3fb;--muted:#9aabbe;--line:#223149;--accent:#d7263d;--scan:#7de3ff;--radius:14px}
-    [data-theme="light"]{--bg:#f5f7fb;--bg-soft:#fff;--bg-card:#fff;--text:#182233;--muted:#55667c;--line:#dbe4ee;--accent:#c0122f;--scan:#007ea7}
-    *{box-sizing:border-box;margin:0}
-    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
-    a{color:var(--scan);text-decoration:none}a:hover{text-decoration:underline}
-    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
-    .nav-inner{width:min(1100px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}.brand:hover{text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
-    .nav-links{display:flex;gap:18px;font-size:.94rem}.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--text);text-decoration:none}
-    .layout{width:min(1100px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0 64px}
-    .side a{display:block;padding:8px 0;color:var(--muted);font-size:.93rem;border-bottom:1px solid var(--line)}.side a:hover,.side a.active{color:var(--text);text-decoration:none}
-    .content h1{font-size:2rem;letter-spacing:-.03em;margin-bottom:16px}.content h2{font-size:1.25rem;margin:28px 0 10px}.content h3{font-size:1.05rem;margin:20px 0 8px}
-    .content p,.content li{color:var(--muted);margin-bottom:12px}.content ul,.content ol{padding-left:20px;margin-bottom:12px}
-    .content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-soft);padding:2px 6px;border-radius:4px}
-    .content pre{background:#0a1019;color:#dce7f5;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;margin-bottom:16px}.content pre code{background:none;padding:0}
-    [data-theme="light"] .content pre{background:#182233;color:#edf3fb}
-    @media(max-width:800px){.layout{grid-template-columns:1fr;gap:20px}.side{display:flex;flex-wrap:wrap;gap:8px 16px}.side a{border:none;padding:4px 0}}
-  </style>
+  <link rel="stylesheet" href="/docs/docs.css">
 </head>
 <body>
-  <nav class="nav"><div class="nav-inner">
-    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
-    <div class="nav-links"><a href="/">Home</a><a href="/docs/" style="color:var(--text)">Docs</a><a href="/changelog/">Changelog</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/docs/installation/">Install</a>
+      <a href="/docs/plugins/">Plugins</a>
+      <a href="/docs/themes/">Themes</a>
+      <a href="/docs/sonarium-jam/">Jam</a>
+      <a href="/docs/api/">API</a>
+      <a href="/docs/faq/">FAQ</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://github.com/sonariumapp/sonarium" class="hide-mobile">Source</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
   </div></nav>
-  <div class="layout">
-    <aside class="side"><a href="/docs/building/">Building</a><a href="/docs/faq/">FAQ</a><a href="/docs/home/">Home</a><a href="/docs/installation/">Installation</a><a href="/docs/playback/">Playback</a><a href="/docs/plugins/">Plugins</a><a href="/docs/roadmap/">Roadmap</a><a href="/docs/security-model/">Security Model</a><a href="/docs/sonarium-jam/">Sonarium Jam</a><a href="/docs/api/">API</a><a href="/changelog/">Changelog</a></aside>
-    <main class="content">
-<h1>Docs</h1>
-<p>Sonarium documentation.</p>
-<p><a href="/docs/building/">Building</a></p>
-<p><a href="/docs/faq/">FAQ</a></p>
-<p><a href="/docs/home/">Home</a></p>
-<p><a href="/docs/installation/">Installation</a></p>
-<p><a href="/docs/playback/">Playback</a></p>
-<p><a href="/docs/plugins/">Plugins</a></p>
-<p><a href="/docs/roadmap/">Roadmap</a></p>
-<p><a href="/docs/security-model/">Security Model</a></p>
-<p><a href="/docs/sonarium-jam/">Sonarium Jam</a></p>
-<p><a href="/docs/api/">HTTP API</a></p>
-<p><a href="/changelog/">Changelog</a></p>
-</main>
-  </div>
-  <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
+  <main class="docs-page">
+      <h1>Documentation</h1>
+      <p class="docs-intro">Sonarium is a mobile first music player for Android.
+        Local files, downloads, playlists, lyrics and plugins. Start with
+        installation, then use the sections below.</p>
+      <h2>Start here</h2>
+      <ul class="docs-index">
+        <li><a href="/docs/installation/">Installation</a> — Get the APK or update with Obtainium.</li>
+        <li><a href="/docs/building/">Building</a> — Build Sonarium from source.</li>
+      </ul>
+      <h2>Using Sonarium</h2>
+      <ul class="docs-index">
+        <li><a href="/docs/playback/">Playback</a> — How streams are resolved and played.</li>
+        <li><a href="/docs/plugins/">Plugins</a> — Install plugins and write your own.</li>
+        <li><a href="/docs/themes/">Themes</a> — Curated themes and the community route.</li>
+        <li><a href="/docs/sonarium-jam/">Sonarium Jam</a> — Control playback from another device.</li>
+        <li><a href="/docs/api/">HTTP API</a> — The Jam API, pairing and endpoints.</li>
+      </ul>
+      <h2>Reference</h2>
+      <ul class="docs-index">
+        <li><a href="/docs/faq/">FAQ</a> — Short answers to common questions.</li>
+        <li><a href="/docs/security-model/">Security model</a> — What was removed and why.</li>
+        <li><a href="/docs/roadmap/">Roadmap</a> — Where Sonarium goes next.</li>
+      </ul>
+    <footer class="docs-footer">
+      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">Edit these docs</a>
+      <a href="/changelog/">Changelog</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+  </script>
 </body>
 </html>

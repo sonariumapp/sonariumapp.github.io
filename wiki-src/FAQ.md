@@ -1,81 +1,82 @@
-# faq
+# FAQ
 
-short answers to the common questions.
+Short answers to common questions.
 
-## is sonarium free?
+## Is Sonarium free?
 
-yes. sonarium is free, open source, and licensed under agpl-3.0-only.
+Yes. Sonarium is free, open source, and licensed under AGPL-3.0-only.
 
-## does it track me?
+## Does it track me?
 
-no. there is no telemetry, analytics, crash reporting or account endpoint.
+No. There is no telemetry, analytics, crash reporting, or account endpoint.
 
-network requests go only to the providers and plugins you enable: searches,
-streams, lyrics, artwork, plugin and theme registry checks and update checks.
-the built-in host blocklist drops known ad and tracker hosts. listening history
+Network requests go only to the providers and plugins you enable: searches,
+streams, lyrics, artwork, plugin and theme registry checks, and update checks.
+The built-in host blocklist drops known ad and tracker hosts. Listening history
 and stats stay on the device.
 
-## why does it need internet?
+## Why does it need internet?
 
-because it is a streaming player. the app talks to the nuclear-related metadata
-and streaming apis to search, resolve stream urls, fetch lyrics and check for
-updates. the yt-dlp helper binary is downloaded once. local files work offline.
+Because it is a streaming player. The app talks to the Nuclear-related metadata
+and streaming APIs to search, resolve stream URLs, fetch lyrics, and check for
+updates. The yt-dlp helper binary is downloaded once. Local files work offline.
 
-## will it be on f-droid?
+## Will it be on F-Droid?
 
-planned, not yet. f-droid builds everything from source, so the build has to be
-reproducible from their infrastructure first. see [[installation]] and
-[[roadmap]].
+Planned, not yet. F-Droid builds everything from source, so the build has to be
+reproducible from their infrastructure first. See
+[Installation](/docs/installation/) and [Roadmap](/docs/roadmap/).
 
-## how do i verify an apk?
+## How do I verify an APK?
 
-if a sha256 is published with the release, compare it:
+If the release publishes a SHA-256, compare it:
 
 ```sh
 sha256sum sonarium-*.apk
 ```
 
-and check the signature matches our release key:
+Then check that the signature matches our release key:
 
 ```sh
 apksigner verify --print-certs sonarium-*.apk
 ```
 
-the certificate fingerprint should match across our releases. building from
-source skips the trust question entirely.
+The certificate fingerprint should match across releases. Building from source
+skips the trust question entirely.
 
-## does it work with a vpn or proxy?
+## Does it work with a VPN or proxy?
 
-yes. streams resolve over normal http(s) requests and yt-dlp, and there is no
-telemetry endpoint. routing it through a vpn or a socks/http proxy in an android
-per-app vpn setup is fine.
+Yes. Streams resolve over normal HTTP(S) requests and yt-dlp, and there is no
+telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy in an Android
+per-app VPN setup is fine.
 
-## are plugins and themes safe?
+## Are plugins and themes safe?
 
-plugins are store-only on android, pinned by sha256 and reviewed. community
+Plugins are store-only on Android, pinned by SHA-256, and reviewed. Community
 plugins and themes go through the checked registries in
 [sonarium-community-plugins](https://github.com/sonariumapp/sonarium-community-plugins)
 and
 [sonarium-community-themes](https://github.com/sonariumapp/sonarium-community-themes).
-passing ci is not automatic acceptance. see [[plugins]] and [[themes]].
+Passing CI is not automatic acceptance. See [Plugins](/docs/plugins/) and
+[Themes](/docs/themes/).
 
-## is jam open to anyone on my network?
+## Is Jam open to anyone on my network?
 
-no. jam pairs each browser with a qr code and a 6-digit code, then requires a
-per-device bearer token. you can revoke devices from the qr popover. see
-[[sonarium-jam]] and [[api]].
+No. Jam pairs each browser with a QR code and a 6-digit code, then requires a
+per-device bearer token. You can revoke devices from the QR popover. See
+[Sonarium Jam](/docs/sonarium-jam/) and [HTTP API](/docs/api/).
 
-## why is it called sonarium if it is based on nuclear?
+## Why is it called Sonarium if it is based on Nuclear?
 
-because it is a fork with its own identity, not a reskin of nuclear's name.
-nuclear is the engine and the upstream we sync from. sonarium is the android
+Because it is a fork with its own identity, not a reskin of Nuclear's name.
+Nuclear is the engine and the upstream we sync from. Sonarium is the Android
 product built on it, with its own decisions about security and mobile behavior.
-credit belongs to nukeop and nuclear contributors.
+Credit belongs to nukeop and Nuclear contributors.
 
-## can i build it myself?
+## Can I build it myself?
 
-yes. see [[building]].
+Yes. See [Building](/docs/building/).
 
-## is there an ios version?
+## Is there an iOS version?
 
-no. android only.
+No. Android only.

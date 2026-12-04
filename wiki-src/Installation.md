@@ -1,60 +1,55 @@
-# installation
+# Installation
 
-## apk from releases
+Sonarium ships as a signed APK for Android. There is no Play Store listing and
+no account to sign into.
 
-get the apk from
-[github releases](https://github.com/sonariumapp/sonarium/releases).
+## Direct download
 
-1. download the apk
-2. open it. android will ask to allow installs from your browser or
-   file manager. grant it once
-3. install
+The newest signed APK is always at [/download/](/download/). That page points
+at the current GitHub release, so it does not go stale between builds.
 
-universal apk, all four abis. arm64 phones use the arm64 slice, the
-app is fat but installs fine either way.
+You can also browse
+[GitHub Releases](https://github.com/sonariumapp/sonarium/releases) directly.
 
-if your file manager refuses, rename the download so it ends in .apk.
-some browsers rename it.
+1. Download the APK.
+2. Open it. Android asks once whether your browser or file manager may install
+   apps. Grant that permission.
+3. Install.
 
-verify it first if you want. see the
-[[faq]].
+Release builds are arm64 and signed with the Sonarium release key. If you
+installed an early beta signed with a different key, uninstall it once before
+upgrading.
 
-## obtainium
+Some file managers refuse the download when the browser renames it. Rename the
+file so it ends in `.apk` and try again.
 
-add `https://github.com/sonariumapp/sonarium` in
-[obtainium](https://obtainium.imranr.dev/). it tracks the latest signed
-apk from github releases and updates it in place. if a build is ever
-published as a pre-release, enable "include prereleases". no account,
-no play store.
+You can verify the download first. See [the FAQ](/docs/faq/).
 
-the release apk is signed with the sonarium release key, so updates
-install over the previous build. if you installed an early beta signed
-with a different key, uninstall it once first.
+## Obtainium
 
-## f-droid
+Add `https://github.com/sonariumapp/sonarium` in
+[Obtainium](https://obtainium.imranr.dev/). It tracks the newest signed APK
+from GitHub Releases and updates it in place. If a build is published as a
+pre-release, enable "include prereleases".
 
-not there yet. we want it on f-droid eventually. f-droid builds
-everything from source which means the build has to be fully
-reproducible from their infra first. no date promised.
+With Obtainium or the direct APK there is no account and no Play Store.
 
-## grapheneos
+## F-Droid
 
-works. use the usual "install unknown apps" permission per app.
-grapheneos users: nothing special beyond the sideload permission.
-no accessibility service or exotic permissions needed.
+Not available yet. F-Droid builds every package from source, so the build has
+to be reproducible on their infrastructure first. There is no date promised.
 
-## lineageos
+## Platforms
 
-works. nothing special required. microg is irrelevant here since we
-use no google services.
+- **GrapheneOS:** works. Use the usual "install unknown apps" permission.
+- **LineageOS:** works. MicroG is irrelevant because Sonarium uses no Google
+  services.
+- **Waydroid:** expected to work, but treat it as untested until someone
+  reports otherwise.
 
-## waydroid
+## First run
 
-expected to work, it is just an app in a container. treat it as
-untested and unsupported until someone reports otherwise.
-
-## what it needs at first run
-
-internet, unless you only play local files. on first streaming use the
-app fetches its yt-dlp helper binary into its private data dir. see
-[[playback]].
+Internet is only needed for streaming, lyrics, artwork, plugin and theme
+registry checks, and update checks. Local files work offline. On the first
+streaming request the app fetches its yt-dlp helper into private storage. See
+[Playback](/docs/playback/).

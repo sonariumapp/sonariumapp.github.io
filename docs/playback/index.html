@@ -4,88 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Playback — Sonarium Docs</title>
+  <meta name="description" content="How streams are resolved and played.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <style>
-    :root{--bg:#0b111b;--bg-soft:#121b29;--bg-card:#151f2f;--text:#edf3fb;--muted:#9aabbe;--line:#223149;--accent:#d7263d;--scan:#7de3ff;--radius:14px}
-    [data-theme="light"]{--bg:#f5f7fb;--bg-soft:#fff;--bg-card:#fff;--text:#182233;--muted:#55667c;--line:#dbe4ee;--accent:#c0122f;--scan:#007ea7}
-    *{box-sizing:border-box;margin:0}
-    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
-    a{color:var(--scan);text-decoration:none}a:hover{text-decoration:underline}
-    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
-    .nav-inner{width:min(1100px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}.brand:hover{text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
-    .nav-links{display:flex;gap:18px;font-size:.94rem}.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--text);text-decoration:none}
-    .layout{width:min(1100px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0 64px}
-    .side a{display:block;padding:8px 0;color:var(--muted);font-size:.93rem;border-bottom:1px solid var(--line)}.side a:hover,.side a.active{color:var(--text);text-decoration:none}
-    .content h1{font-size:2rem;letter-spacing:-.03em;margin-bottom:16px}.content h2{font-size:1.25rem;margin:28px 0 10px}.content h3{font-size:1.05rem;margin:20px 0 8px}
-    .content p,.content li{color:var(--muted);margin-bottom:12px}.content ul,.content ol{padding-left:20px;margin-bottom:12px}
-    .content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-soft);padding:2px 6px;border-radius:4px}
-    .content pre{background:#0a1019;color:#dce7f5;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;margin-bottom:16px}.content pre code{background:none;padding:0}
-    [data-theme="light"] .content pre{background:#182233;color:#edf3fb}
-    @media(max-width:800px){.layout{grid-template-columns:1fr;gap:20px}.side{display:flex;flex-wrap:wrap;gap:8px 16px}.side a{border:none;padding:4px 0}}
-  </style>
+  <link rel="stylesheet" href="/docs/docs.css">
 </head>
 <body>
-  <nav class="nav"><div class="nav-inner">
-    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="32" height="32"><span>Sonarium</span></a>
-    <div class="nav-links"><a href="/">Home</a><a href="/docs/" style="color:var(--text)">Docs</a><a href="/changelog/">Changelog</a><a href="https://github.com/sonariumapp/sonarium">Source</a></div>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/docs/">Docs</a>
+      <a href="/docs/installation/">Install</a>
+      <a href="/docs/plugins/">Plugins</a>
+      <a href="/docs/themes/">Themes</a>
+      <a href="/docs/sonarium-jam/">Jam</a>
+      <a href="/docs/api/">API</a>
+      <a href="/docs/faq/">FAQ</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://github.com/sonariumapp/sonarium" class="hide-mobile">Source</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
   </div></nav>
-  <div class="layout">
-    <aside class="side"><a href="/docs/building/">Building</a><a href="/docs/faq/">FAQ</a><a href="/docs/home/">Home</a><a href="/docs/installation/">Installation</a><a href="/docs/playback/" class="active">Playback</a><a href="/docs/plugins/">Plugins</a><a href="/docs/roadmap/">Roadmap</a><a href="/docs/security-model/">Security Model</a><a href="/docs/sonarium-jam/">Sonarium Jam</a><a href="/docs/api/">API</a><a href="/changelog/">Changelog</a></aside>
-    <main class="content"><p>how a track goes from a search result to sound on android.</p>
-<h2>stream resolution</h2>
-<p>when a queue item needs to play:</p>
+  <main class="docs-page">
+      <h1>Playback</h1>
+<p>How a track gets from a search result to sound on Android.</p>
+      <nav class="docs-toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul><li><a href="#stream-resolution">Stream resolution</a></li><li><a href="#expiry">Expiry</a></li><li><a href="#recovery">Recovery</a></li><li><a href="#native-audio-on-android">Native audio on Android</a></li><li><a href="#yt-dlp">yt-dlp</a></li></ul>
+      </nav>
+<h2 id="stream-resolution">Stream resolution</h2>
+<p>When a queue item needs to play:</p>
 <ol>
-<li>if the track was downloaded already, it plays from the local stream</li>
+<li>If the track was downloaded already, it plays from the local stream server
+over loopback. No network is involved.</li>
+<li>Local files and blob or data URLs play directly.</li>
+<li>Otherwise the active streaming provider plugin is asked for candidates.</li>
+<li>Candidates are tried in order. One that fails is dropped and the next is
+tried. If all fail, the item errors out.</li>
+<li>Only one resolution runs at a time. Picking a new track aborts the old
+resolution and cleans up the abandoned item&#39;s state.</li>
 </ol>
-<p>   server over loopback. no network involved</p>
-<ol>
-<li>local file, blob and data urls play directly</li>
-<li>otherwise the active streaming provider plugin is asked for</li>
-</ol>
-<p>   candidates for the track</p>
-<ol>
-<li>candidates are tried in order. one that fails to resolve is dropped</li>
-</ol>
-<p>   and the next is tried. all fail means the item errors out</p>
-<ol>
-<li>only one resolution runs at a time. picking a new track aborts the</li>
-</ol>
-<p>   old resolution and cleans up the abandoned item's state</p>
-<h2>expiry</h2>
-<p>stream urls from youtube and friends are temporary. two checks decide</p>
-<p>if a candidate is stale:</p>
+<h2 id="expiry">Expiry</h2>
+<p>Stream URLs from YouTube and similar providers are temporary. Two checks decide
+whether a candidate is stale:</p>
 <ul>
-<li>if the url has an <code>expire</code> parameter, it is expired once now passes</li>
+<li>If the URL has an <code>expire</code> parameter, it is stale once the current time passes
+that timestamp minus a 60-second margin.</li>
+<li>Otherwise, resolution time plus the stream expiry setting, which defaults to
+30 minutes.</li>
 </ul>
-<p>  that timestamp minus a 60 second margin</p>
-<ul>
-<li>otherwise, resolution time plus the stream expiry setting, default</li>
-</ul>
-<p>  30 minutes</p>
-<p>expired candidates are re-resolved instead of replayed.</p>
-<h2>recovery</h2>
-<p>if playback dies with something like a 403 or a media element error,</p>
-<p>the queue item is re-resolved with fresh candidates. the stale</p>
-<p>candidate list is thrown away entirely so recovery does not keep</p>
-<p>hitting the same dead url.</p>
-<h2>native audio on android</h2>
-<p>audio does not play in the webview. the webview owns the ui and the</p>
-<p>queue and hands the resolved url to <code>NuclearMediaService</code> through the</p>
-<p>android bridge. that service runs Media3/ExoPlayer, so you get real</p>
-<p>android background playback, media session, notification controls and</p>
-<p>audio focus handled natively. the ui keeps the queue and state in sync</p>
-<p>with the service.</p>
-<h2>yt-dlp</h2>
-<p>provider plugins can resolve through the yt-dlp host the app exposes.</p>
-<p>the binary is not shipped inside the apk. on first need it is</p>
-<p>downloaded from the yt-dlp nightly releases into the app's private</p>
-<p>data dir and verified against yt-dlp's published checksums and signing</p>
-<p>key before use. it re-checks on later launches and updates when</p>
-<p>needed.</p>
-<p>this is why the app needs internet even for things you might expect to</p>
-<p>be local, and why it works fine over a vpn or proxy.</p></main>
-  </div>
-  <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>
+<p>Expired candidates are re-resolved instead of replayed.</p>
+<h2 id="recovery">Recovery</h2>
+<p>If playback dies with a 403 or a media element error, the queue item is
+re-resolved with fresh candidates. The stale candidate list is thrown away
+entirely so recovery does not keep hitting the same dead URL.</p>
+<h2 id="native-audio-on-android">Native audio on Android</h2>
+<p>Audio does not play in the WebView. The WebView owns the UI and the queue and
+hands the resolved URL to <code>NuclearMediaService</code> through the Android bridge. That
+service runs Media3/ExoPlayer, so you get real Android background playback,
+media session, notification controls, and audio focus handled natively. The UI
+keeps the queue and state in sync with the service.</p>
+<h2 id="yt-dlp">yt-dlp</h2>
+<p>Provider plugins can resolve through the yt-dlp host the app exposes. The binary
+is not shipped inside the APK. On first need it is downloaded from the yt-dlp
+nightly releases into the app&#39;s private data directory and verified against
+yt-dlp&#39;s published checksums and signing key before use. It re-checks on later
+launches and updates when needed.</p>
+<p>This is why the app needs internet even for things that might seem local, and
+why it works fine over a VPN or proxy.</p>
+
+    <footer class="docs-footer">
+      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">Edit these docs</a>
+      <a href="/changelog/">Changelog</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+  </script>
 </body>
 </html>

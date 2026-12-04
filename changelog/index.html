@@ -24,17 +24,11 @@
     .release h2{font-size:1.35rem;letter-spacing:-.02em}
     .tag{font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
     .date{font-size:.82rem;color:var(--muted)}
-    .summary{color:var(--muted);margin-bottom:18px}
     .group{margin:18px 0}
     .group h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;color:var(--scan)}
     .group.fixed h3{color:var(--green)}.group.added h3{color:var(--blue)}.group.changed h3{color:var(--yellow)}
     ul{padding-left:20px}li{color:var(--muted);margin-bottom:8px}
     code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-soft);padding:2px 6px;border-radius:4px}
-    .older{color:var(--muted);font-size:.9rem;margin-top:28px}
-    details.tech{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
-    details.tech summary{cursor:pointer;font-weight:700;font-size:.9rem}
-    details.tech ul{margin-top:10px}
-    details.tech li{font-size:.86rem}
     @media(max-width:640px){.nav-links{gap:12px;font-size:.85rem}.nav-links .hide-mobile{display:none}}
   </style>
 </head>
@@ -54,15 +48,26 @@
 
   <main class="wrap">
     <h1>Changelog</h1>
-    <p class="lede">What changed in Sonarium, written for people who use the app.
-      The short technical notes at the end are for the people who maintain it.
-      Full history is in
-      <a href="https://github.com/sonariumapp/sonarium/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p>
+
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.7</h2><span class="tag">latest</span><span class="date">2026-12-04</span></div>
-      <p class="summary">A hotfix for the input, search, theme and playback regressions.</p>
+      <div class="release-head"><h2>1.0.0-beta.8</h2><span class="tag">latest</span><span class="date">2026-12-06</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>one broken plugin can no longer block startup, and album deep links wait for plugins to load</li>
+        <li>marketplace themes, toasts and plugin styles now render on Android; the WebView was dropping runtime stylesheets</li>
+        <li>local files are copied into app storage and keep playing after a restart, and removing a track deletes its copy</li>
+        <li>the plugin registry now ships mobile-capable plugins only</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>Jam pairs each browser with a QR code and a revocable device token; the API is versioned under /api/v1</li>
+        <li>community plugins and themes route through the curated registries with automated checks</li>
+        <li>scan device music imports the phone audio library through MediaStore</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.7</h2><span class="date">2026-12-04</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>imported local files start playing immediately and no longer fall back to a provider song with the same title</li>
         <li>playback no longer stays silent after a track change, and logs can be saved to Documents/sonarium-logs with an opt-in toggle</li>
@@ -199,7 +204,6 @@
       </ul></div>
     </section>
 <!-- AUTO-CHANGELOG:END -->
-    <p class="older">Older releases: <a href="https://github.com/sonariumapp/sonarium/releases">GitHub Releases</a>.</p>
   </main>
 
   <script>const t=localStorage.getItem('sonarium-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;</script>

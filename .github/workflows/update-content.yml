@@ -16,18 +16,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Rebuild docs
+        run: npm run build-docs
       - name: Refresh changelog and latest APK
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/update-content.mjs
       - name: Commit if changed
         run: |
-          if [ -z "$(git status --porcelain changelog/index.html releases.json download/index.html)" ]; then
+          if [ -z "$(git status --porcelain changelog/index.html releases.json download/index.html docs)" ]; then
             echo "nothing to commit"
             exit 0
           fi
           git config user.name "sonarium-site-bot"
           git config user.email "sonarium-site-bot@users.noreply.github.com"
-          git add changelog/index.html releases.json download/index.html
+          git add changelog/index.html releases.json download/index.html docs
           git commit -m "chore: refresh changelog and latest apk"
           git push

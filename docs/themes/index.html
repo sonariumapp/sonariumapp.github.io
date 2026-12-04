@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Themes — Sonarium Docs</title>
+  <meta name="description" content="Curated themes and the community route.">
+  <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/docs/">Docs</a>
+      <a href="/docs/installation/">Install</a>
+      <a href="/docs/plugins/">Plugins</a>
+      <a href="/docs/themes/" class="active">Themes</a>
+      <a href="/docs/sonarium-jam/">Jam</a>
+      <a href="/docs/api/">API</a>
+      <a href="/docs/faq/">FAQ</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://github.com/sonariumapp/sonarium" class="hide-mobile">Source</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
+  </div></nav>
+  <main class="docs-page">
+      <h1>Themes</h1>
+<p>Sonarium ships a small set of basic themes and a marketplace of advanced
+themes. Both are applied before the first screen paints, and both follow the
+system, light, or dark mode you pick.</p>
+      <nav class="docs-toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul><li><a href="#the-curated-registry">The curated registry</a></li><li><a href="#install-and-apply">Install and apply</a></li><li><a href="#what-a-mobile-theme-needs">What a mobile theme needs</a></li><li><a href="#community-themes">Community themes</a></li></ul>
+      </nav>
+<h2 id="the-curated-registry">The curated registry</h2>
+<p>The app reads <code>v2/themes.json</code> from
+<a href="https://github.com/sonariumapp/sonarium-themes">sonarium-themes</a>. That repo is
+the filter: a theme is only listed if it is complete enough for the phone shell.</p>
+<p><code>theme-registry</code> is the upstream mirror. It is not what the app reads.</p>
+<h2 id="install-and-apply">Install and apply</h2>
+<ol>
+<li>Open <strong>Settings → Themes → Store</strong>.</li>
+<li>Install a theme. It applies immediately.</li>
+<li>Switch between installed themes under <strong>My themes</strong>.</li>
+<li>The top bar theme button cycles system, light, and dark.</li>
+</ol>
+<p>Themes downloaded from the store are stored in app data, so they survive
+restarts. Uninstalling the active theme returns to the default basic theme.</p>
+<h2 id="what-a-mobile-theme-needs">What a mobile theme needs</h2>
+<ul>
+<li>every shell token in both <code>vars</code> and <code>dark</code></li>
+<li>readable text: body, muted, primary, and accent labels at least 4.5:1</li>
+<li>seekbar fill against its track at least 3:1</li>
+<li>no blur or backdrop-filter; surfaces stay opaque, only <code>overlay</code> may use alpha</li>
+<li>no remote assets and no executable content</li>
+</ul>
+<p>CI checks tokens and contrast. It does not check taste. A maintainer still
+reviews the result.</p>
+<h2 id="community-themes">Community themes</h2>
+<p>Community submissions live in
+<a href="https://github.com/sonariumapp/sonarium-community-themes">sonarium-community-themes</a>.</p>
+<pre><code class="language-sh">npm run new -- --id=my-theme --name=&quot;My Theme&quot; --author=your-name
+npm run validate
+</code></pre>
+<p>After review, a maintainer imports the theme into <code>sonarium-themes</code> with
+<code>scripts/import-community.mjs</code>. That keeps the app on one curated registry.</p>
+
+    <footer class="docs-footer">
+      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">Edit these docs</a>
+      <a href="/changelog/">Changelog</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

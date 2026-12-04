@@ -3,14 +3,10 @@ import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const APP = 'sonariumapp/sonarium';
-const CHANGELOG_JSON = `https://raw.githubusercontent.com/${APP}/master/packages/player/sonarium-changelog.json`;
+const CHANGELOG_REF = process.env.SONARIUM_CHANGELOG_REF ?? 'dev';
+const CHANGELOG_JSON = `https://raw.githubusercontent.com/${APP}/${CHANGELOG_REF}/packages/player/sonarium-changelog.json`;
 const RELEASES_API = `https://api.github.com/repos/${APP}/releases?per_page=20`;
 const TOKEN = process.env.GITHUB_TOKEN;
-
-const summaries = {
-  'beta.8': 'Themes and plugins work again, local music survives restarts, and the phone library becomes a real library.',
-  'beta.7': 'A hotfix for the input, search, theme and playback regressions.',
-};
 
 const escape = (value) =>
   value
@@ -99,10 +95,9 @@ ${groupsByType
       </ul></div>`,
       )
       .join('\n');
-    const summary = summaries[version.beta];
     return `    <section class="release">
       <div class="release-head"><h2>1.0.0-${version.beta}</h2>${index === 0 ? '<span class="tag">latest</span>' : ''}<span class="date">${version.date}</span></div>
-${summary ? `      <p class="summary">${escape(summary)}</p>\n` : ''}${groupHtml}
+${groupHtml}
     </section>`;
   });
 

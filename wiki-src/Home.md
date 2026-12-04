@@ -1,34 +1,47 @@
 # sonarium
 
-sonarium is an android music player built on the Nuclear backend and API ecosystem.
-same idea, rebuilt for phones.
+sonarium is an android music player built on the nuclear backend and api
+ecosystem. same idea, rebuilt for phones.
 
-- android first. tauri webview ui, media3/exoplayer native audio
-- local files, downloads, playlists, lyrics
-- plugins still work, nuclear marketplace included
-- nuclear related apis only. no random apis, no llm stuff
-- no telemetry, no tracking
-- agpl 3.0 only. package is com.sonarium.app
+a mobile first music player for android. local files, downloads, playlists,
+lyrics, plugins.
 
-pages
+- **android first.** a flat phone ui, a foreground media service and webview
+  audio with local eq and replaygain.
+- **your music.** local files, offline downloads, playlists, lyrics and
+  plugins. scan music already on the phone.
+- **plugins and themes.** store-only installs on android, hash-pinned and
+  reviewed. community submissions go through the curated registries.
+- **nuclear backend.** uses the nuclear backend and api packages. no unrelated
+  third-party services.
+- **private by default.** no telemetry, no tracking, no accounts, no google
+  play. a small host blocklist drops known ad and tracker requests.
+- **hardened.** no in-app apk sideloading, no p2p or spotify sync server,
+  scoped file access, and jam pairing with revocable tokens.
+
+## start here
 
 - [[installation]] get the apk
 - [[building]] build it yourself
-- [[security-model]] what we removed and why
+- [[plugins]] install plugins or write your own
+- [[themes]] curated themes and the community route
 - [[sonarium-jam]] control the player from a browser
-- [[plugins]] how the plugin system works
-- [[playback]] stream resolution and native audio
+- [[api]] the jam http api
+- [[playback]] stream resolution and playback
+- [[security-model]] what we removed and why
 - [[roadmap]] where this goes next
 - [[faq]]
 
-upstream
+## status
+
+beta.8 is the current development line: themes and plugin styles render
+correctly, local files survive restarts, the phone library can be scanned, and
+jam uses paired devices. apk releases are on
+[github releases](https://github.com/sonariumapp/sonarium/releases). no f-droid
+yet.
+
+## upstream
 
 we track nuclear selectively. see
-[docs/upstream-sync-policy.md](https://github.com/sonariumapp/sonarium/blob/main/docs/upstream-sync-policy.md)
-in the repo.
-
-status
-
-early reshape in progress. expect rough edges. apk releases on
-[github releases](https://github.com/sonariumapp/sonarium/releases).
-no f-droid yet.
+[docs/upstream-sync-policy.md](https://github.com/sonariumapp/sonarium/blob/master/docs/upstream-sync-policy.md)
+in the app repo.

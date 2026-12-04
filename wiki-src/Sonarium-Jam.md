@@ -1,44 +1,48 @@
-# sonarium jam
+# Sonarium Jam
 
-sonarium jam is the remote control server from nuclear, kept in this
-fork. it serves a small web app and an http api, and lets you control
-sonarium from any browser on your local network. phone in the kitchen,
-player in the pocket. or the other way around.
+Jam is the local-network remote. It serves the Jam web app and an HTTP API from
+the phone, so another browser on the same network can control playback, the
+queue, search, and lyrics.
 
-## how to enable
+## Enable and pair
 
-1. settings, integrations, jam, enable it
-2. the settings page shows the remote url and the api url. there is
-   also a qr code button in the top bar once it is on
-3. open that url on another device in the same network
+1. Open **Settings → Integrations → Jam** and enable it.
+2. Open the QR button in the top bar. The QR contains the Jam URL and a short
+   pairing code.
+3. Scan it, or open the URL and enter the 6-digit code. The browser receives a
+   per-device token and stores it locally.
+4. The token survives app restarts. Revoke paired devices from the same QR
+   popover at any time.
 
-the server binds one of the ports 4120 to 4129. the remote talks to
-the api and stays in sync over server sent events on /api/events.
+The server binds one of the ports 4120–4129 and serves the app at the root and
+the API under `/api/v1`. The old `/api` paths remain as aliases.
 
-## what it can do
+## Authentication
 
-from the browser you get
+- `POST /api/v1/pair` with `{"code":"123456","name":"Kitchen"}` returns a
+  device token.
+- Every other endpoint needs `Authorization: Bearer <token>`.
+- Server-sent events accept the token as `?token=`.
+- Pairing attempts are limited to 5 per minute per source address.
+- Only SHA-256 hashes of tokens are stored on the phone.
+- `GET /api/v1/health` and `POST /api/v1/pair` are the only unauthenticated
+  routes.
+- `GET /api/v1/auth/devices` lists paired devices.
+- `DELETE /api/v1/auth/revoke-all` revokes every paired device.
+
+## What it can do
 
 - play, pause, seek, next, previous, volume
 - shuffle and repeat
-- queue: add, remove, jump to, clear
+- queue add, remove, jump, clear
 - search and add results to the queue
-- lyrics for the current track
-- favorites and save queue as playlist
-- a few settings like theme and language
+- lyrics, favorites, and save queue as playlist
+- theme, language, and a few playback settings
 
-## limits and risks
+## Limits
 
-- no authentication today. anyone on your network who can reach the
-  port controls your player and can read your queue and playlists
-- it is not just a listener. it can change settings and navigate the
-  app
-- the ip filter keeps public addresses out but a hostile device on the
-  same wifi is inside that boundary
-- so: do not enable it on public wifi. cafe, airport, hotel, do not.
-  enable at home, disable after
-- it is off by default and the server process does not exist until you
-  turn it on
+Jam is still a local-network service over plain HTTP. Keep it off on public
+Wi-Fi, and revoke devices you no longer use. The listener only exists while Jam
+is enabled.
 
-if you want this to become an authenticated feature it is on the
-[[roadmap]]. no date promised.
+See [the HTTP API reference](/docs/api/) for endpoints and payloads.

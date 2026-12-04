@@ -1,49 +1,49 @@
-# building
+# Building
 
-build it yourself if you want. you need linux or mac or windows with
-wsl not required, any of them works.
+You can build Sonarium yourself on Linux, macOS, or Windows. The Android
+toolchain is the same on each.
 
-## prerequisites
+## Prerequisites
 
-- node 24+
-- corepack (ships with node) for pnpm
-- rust with the android targets
-- jdk 21
-- android sdk and ndk
+- Node 24 or newer
+- Corepack, which ships with Node, for pnpm
+- Rust with the Android targets
+- JDK 21
+- Android SDK and NDK
 
-rust android targets:
+Add the Rust targets:
 
 ```bash
 rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
 ```
 
-jdk 21 must be the active java for gradle. sdk manager and ndk install
-through android studio or the command line tools.
+JDK 21 must be the active Java for Gradle. Install the SDK and NDK through
+Android Studio or the command-line tools.
 
-## build
+## Build an APK
 
 ```bash
-# deps
+# dependencies
 corepack pnpm install
 
-# build apk
+# build
 export ANDROID_HOME=/path/to/android-sdk
 export ANDROID_SDK_ROOT=$ANDROID_HOME
 export NDK_HOME=$ANDROID_HOME/ndk-bundle
 corepack pnpm --filter @nuclearplayer/player tauri android build --apk
 ```
 
-the apk lands in
+The APK lands in
 `packages/player/src-tauri/gen/android/app/build/outputs/apk/`.
 
-debug builds (default) are signed with the debug keystore
-automatically. they install fine and behave the same.
+Debug builds are signed with the debug keystore automatically. They install
+fine and behave the same, but never publish one as a release.
 
-## signing release builds
+## Sign a release build
 
-`tauri android build --apk` with a release profile produces unsigned
-apks. sign them with the wrapper script `generate-release` in the repo
-root. it runs apksigner over every unsigned apk in a directory:
+`tauri android build --apk` with a release profile produces unsigned APKs. Sign
+them with the `generate-release` wrapper in the repo root. It runs `apksigner`
+over every unsigned APK in a directory:
 
 ```bash
 export KEYSTORE=/path/to/your.keystore
@@ -51,16 +51,16 @@ export KEY_ALIAS=nuclear
 ./generate-release <apk-output-dir>
 ```
 
-it looks for apksigner under `$ANDROID_HOME/build-tools/36.0.0` or
-searches for it, override with `APKSIGNER` if needed. the keystore
-passphrase is read from stdin, never from argv.
+It looks for `apksigner` under `$ANDROID_HOME/build-tools/36.0.0` or searches
+for it. Override the path with `APKSIGNER` if needed. The keystore passphrase is
+read from stdin, never from argv.
 
-keep your release keystore private and backed up. the debug keystore is
-for development only, never ship a debug signed apk as a release.
+Keep the release keystore private and backed up.
 
-## notes
+## Notes
 
-- first build is slow. gradle and cargo caches make the next ones fast
-- if gradle complains about java, check `JAVA_HOME` points at jdk 21
-- the webview bundles are built by turbo before the android build, the
-  pnpm filter handles that
+- The first build is slow. Gradle and Cargo caches make later builds much
+  faster.
+- If Gradle complains about Java, check that `JAVA_HOME` points at JDK 21.
+- Turbo builds the webview bundles before the Android build. The pnpm filter
+  handles that automatically.

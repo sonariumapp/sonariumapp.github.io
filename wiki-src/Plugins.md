@@ -1,50 +1,53 @@
-# plugins
+# Plugins
 
-the plugin system is nuclear's, mostly unchanged. it is one of the
-reasons to keep the nuclear backend instead of starting from zero.
+Sonarium keeps Nuclear's plugin model: a plugin is a zip with a manifest,
+TypeScript source, and a SHA-256 pin in the registry.
 
-## how it works
+## Install flow
 
-a plugin is a zip with a manifest and source. when you install one
+1. The store fetches the registry from `sonariumapp/sonarium-plugins`.
+2. The zip is downloaded into app-private storage under `plugins/.downloads`.
+3. The SHA-256 is compared with the registry entry. A mismatch refuses the
+   install.
+4. The zip is extracted, registered, and compiled with esbuild inside the
+   WebView.
+5. The compiled module is evaluated with the plugin API injected.
 
-1. the zip is downloaded into the app's private data dir, under
-   `plugins/.downloads`
-2. its sha256 is computed and compared against the sha256 pinned in
-   the marketplace registry entry. mismatch means the install is
-   refused
-3. it is extracted, registered in your local plugin registry, and
-   compiled with esbuild wasm inside the webview
-4. the compiled module is evaluated with the plugin api injected:
-   settings, queue, ui components, metadata, lyrics providers and so
-   on
+Plugins can register metadata, streaming, lyrics, dashboard, playlist, and
+discovery providers, plus custom views, widgets, and navigation entries.
 
-plugins can register views, panels and navigation entries, provide
-streaming and metadata and lyrics providers, and react to playback.
-the sdk types live in the `@nuclearplayer/plugin-sdk` package.
+## Registry and community plugins
 
-see [[security-model]] for how marketplace installs are verified.
+The app reads `sonariumapp/sonarium-plugins`. That registry ships only
+mobile-capable entries, hides desktop-only plugins, and merges the community
+registry from
+[sonarium-community-plugins](https://github.com/sonariumapp/sonarium-community-plugins).
 
-## marketplace
+Community submissions are built and checked in that repo: manifest, categories
+and permissions, forbidden native and browser APIs, esbuild bundle, size limits,
+and the SHA-256 of the exact zip. Passing CI is not automatic acceptance. A
+maintainer still reviews the code.
 
-the store reads `plugins.json` from the nuclear plugin registry,
-served over jsdelivr from the NuclearPlayer/plugin-registry repo.
-same registry upstream nuclear uses. entries carry id, name, repo,
-version, download url and sha256.
+## Write a plugin
 
-install happens only through the store flow above. an entry without a
-version, download url and sha256 cannot be installed from the store.
+```sh
+npm install
+npm run new -- --id=nuclear-plugin-my-plugin --name="My Plugin" \
+  --author=your-name --description="What it does." --category=metadata
+npm run validate
+```
 
-## updating
+The scaffold lives in `template/`. Use `api.Http.fetch` for network access. Raw
+`fetch`, Tauri APIs, Node builtins, `eval`, cookies, and web storage are
+rejected by CI. The SDK types live in `@nuclearplayer/plugin-sdk`.
 
-auto update of installed plugins is a setting, on by default. updates
-go through the same download and hash check.
+Custom views should fit a 392 px Android viewport. Test on a phone, not only in
+a desktop window.
 
-## writing your own
+## Updates
 
-load a plugin from a local path instead of the store if you are
-developing. the docs for plugin surface live in the repo under
-`packages/docs/plugins/`. read nuclear's plugin docs too, the manifest
-format is the same.
+Plugin auto-update is on by default and goes through the same download and hash
+check. The registry is pinned and mobile-filtered.
 
-if you write a streaming provider you are writing the interesting
-part of the app. see [[playback]] for how resolution consumes it.
+See [the security model](/docs/security-model/) and
+[the HTTP API](/docs/api/) for the host boundary.

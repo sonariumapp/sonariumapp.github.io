@@ -1,42 +1,49 @@
-# security model
+# Security model
 
-this fork drops or hardens a few things from nuclear. here is the
-honest list.
+This fork drops or hardens several things from Nuclear. Here is the honest
+list.
 
-## removed
+## Removed
 
-- telemetry. there is none in nuclear and none here either. no
-  analytics or crash reporting libraries in the deps at all
-- in app apk installs. the android build has no download and install
-  apk path. when an update shows up the app opens the release page in
-  your browser instead. you install it yourself
-- desktop servers. mpd and discord rich presence are compiled out of
-  the android build. the library code is behind cfg gates and never
-  initialized on android
-- p2p sync and spotify sync. both are removed. the lan sync server is
-  gone too
+- **Telemetry.** There is none in Nuclear and none here. No analytics or crash
+  reporting libraries are in the dependencies.
+- **In-app APK installs.** The Android build has no download-and-install path.
+  When an update is available, the app opens the release page in your browser
+  and you install it yourself.
+- **Desktop servers.** MPD and Discord rich presence are compiled out of the
+  Android build. The library code is behind cfg gates and never initialized on
+  Android.
+- **P2P and Spotify sync.** Both are removed. The LAN sync server is gone too.
 
-## scoped writes
+## Scoped writes
 
-the webview downloads things (music, plugin zips). the download
-command resolves the target path and refuses anything outside the
-app's private data directory. it canonicalizes the parent and checks
-it starts with the app data dir. so a compromised ui cannot write into
-shared storage or overwrite arbitrary files. exporting a finished
-download to your public downloads folder goes through the one
-android bridge method that uses MediaStore, not raw file writes.
+The WebView downloads things: music and plugin zips. The download command
+resolves the target path and refuses anything outside the app's private data
+directory. It canonicalizes the parent and checks that it starts with the app
+data directory. A compromised UI cannot write into shared storage or overwrite
+arbitrary files. Exporting a finished download to your public Downloads folder
+goes through the one Android bridge method that uses MediaStore, not raw file
+writes.
 
-## sonarium jam
+## Sonarium Jam
 
-the http remote control server. see [[sonarium-jam]]. opt in, off by
-default, no auth today. it filters callers by source ip and host
-header: private, loopback and link local addresses only, and the host
-header must be an ip or localhost. a public ip or a dns name gets a
-403. that is a boundary, not a lock. do not assume it is auth.
+The HTTP remote control server. See [Sonarium Jam](/docs/sonarium-jam/). It is
+opt-in and off by default. Every browser pairs with a QR code or 6-digit code
+and receives a per-device bearer token. Only SHA-256 hashes of tokens are
+stored, pairing is limited to 5 attempts per minute per address, and devices can
+be revoked from the QR popover or with `DELETE /api/v1/auth/revoke-all`.
 
-## plugins
+It also filters callers by source IP and host header: private, loopback, and
+link-local addresses only, and the host header must be an IP, localhost, or a
+private DNS name such as `.lan`, `.local`, `.home`, `.internal`, or
+`.localdomain`. A public domain gets a 403.
 
-install plugins from the marketplace. each release is pinned with a
-sha256 and the app refuses to extract a zip whose hash does not match.
-themes work the same way and run as styles and limited react trees.
+Pairing is auth, but the transport is still plain HTTP on the LAN, and a hostile
+device on the same Wi-Fi can reach the pairing endpoint. Do not enable Jam on
+public Wi-Fi.
 
+## Plugins
+
+Install plugins from the marketplace. Each release is pinned with a SHA-256 and
+the app refuses to extract a zip whose hash does not match. Themes work the same
+way and run as styles and limited React trees.
