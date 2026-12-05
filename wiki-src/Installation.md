@@ -6,10 +6,12 @@ no account to sign into.
 ## Direct download
 
 The newest signed APK is always at [/download/](/download/). That page points
-at the current GitHub release, so it does not go stale between builds.
+at the current release and falls back between GitCafe and GitHub, so it does not
+go stale between builds.
 
 You can also browse
-[GitHub Releases](https://github.com/sonariumapp/sonarium/releases) directly.
+[GitCafe Releases](https://git.cafe/sonariumapp/sonarium/releases) or the
+[GitHub mirror](https://github.com/sonariumapp/sonarium/releases) directly.
 
 1. Download the APK.
 2. Open it. Android asks once whether your browser or file manager may install

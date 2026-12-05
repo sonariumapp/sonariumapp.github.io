@@ -13,7 +13,7 @@ working baseline that defines what the native app has to beat.
 Keeping the Nuclear backend also keeps the selective upstream sync relevant. We
 take playback, resolver, plugin, and security fixes from Nuclear and skip
 desktop-only work. See
-[the upstream sync policy](https://github.com/sonariumapp/sonarium/blob/master/docs/upstream-sync-policy.md).
+[the upstream sync policy](https://git.cafe/sonariumapp/sonarium/blob/HEAD/docs/upstream-sync-policy.md).
 
 ## Two distributions
 

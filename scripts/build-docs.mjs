@@ -96,7 +96,7 @@ const navItems = [
   { label: 'API', href: '/docs/api/', slug: 'api' },
   { label: 'FAQ', href: '/docs/faq/', slug: 'faq' },
   { label: 'Changelog', href: '/changelog/', slug: 'changelog' },
-  { label: 'Source', href: 'https://github.com/sonariumapp/sonarium', external: true },
+  { label: 'Source', href: 'https://git.cafe/sonariumapp/sonarium', external: true },
 ];
 
 const nav = (active) => `
@@ -128,7 +128,8 @@ ${nav(active)}
   <main class="docs-page">
 ${body}
     <footer class="docs-footer">
-      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">Edit these docs</a>
+      <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
       <a href="/changelog/">Changelog</a>
     </footer>
   </main>

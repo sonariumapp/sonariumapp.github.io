@@ -54,9 +54,10 @@ per-app VPN setup is fine.
 
 Plugins are store-only on Android, pinned by SHA-256, and reviewed. Community
 plugins and themes go through the checked registries in
-[sonarium-community-plugins](https://github.com/sonariumapp/sonarium-community-plugins)
+[sonarium-community-plugins](https://git.cafe/sonariumapp/sonarium-community-plugins)
 and
-[sonarium-community-themes](https://github.com/sonariumapp/sonarium-community-themes).
+[sonarium-community-themes](https://git.cafe/sonariumapp/sonarium-community-themes),
+with GitHub mirrors.
 Passing CI is not automatic acceptance. See [Plugins](/docs/plugins/) and
 [Themes](/docs/themes/).
 

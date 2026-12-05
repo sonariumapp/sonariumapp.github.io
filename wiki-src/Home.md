@@ -37,11 +37,11 @@ lyrics, plugins.
 beta.8 is the current development line: themes and plugin styles render
 correctly, local files survive restarts, the phone library can be scanned, and
 jam uses paired devices. apk releases are on
-[github releases](https://github.com/sonariumapp/sonarium/releases). no f-droid
-yet.
+[gitcafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
+[github](https://github.com/sonariumapp/sonarium/releases). no f-droid yet.
 
 ## upstream
 
 we track nuclear selectively. see
-[docs/upstream-sync-policy.md](https://github.com/sonariumapp/sonarium/blob/master/docs/upstream-sync-policy.md)
+[docs/upstream-sync-policy.md](https://git.cafe/sonariumapp/sonarium/blob/HEAD/docs/upstream-sync-policy.md)
 in the app repo.

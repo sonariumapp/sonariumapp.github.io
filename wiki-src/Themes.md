@@ -7,7 +7,7 @@ system, light, or dark mode you pick.
 ## The curated registry
 
 The app reads `v2/themes.json` from
-[sonarium-themes](https://github.com/sonariumapp/sonarium-themes). That repo is
+[sonarium-themes](https://git.cafe/sonariumapp/sonarium-themes). That repo is
 the filter: a theme is only listed if it is complete enough for the phone shell.
 
 `theme-registry` is the upstream mirror. It is not what the app reads.
@@ -36,7 +36,7 @@ reviews the result.
 ## Community themes
 
 Community submissions live in
-[sonarium-community-themes](https://github.com/sonariumapp/sonarium-community-themes).
+[sonarium-community-themes](https://git.cafe/sonariumapp/sonarium-community-themes).
 
 ```sh
 npm run new -- --id=my-theme --name="My Theme" --author=your-name

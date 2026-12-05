@@ -21,7 +21,7 @@ discovery providers, plus custom views, widgets, and navigation entries.
 The app reads `sonariumapp/sonarium-plugins`. That registry ships only
 mobile-capable entries, hides desktop-only plugins, and merges the community
 registry from
-[sonarium-community-plugins](https://github.com/sonariumapp/sonarium-community-plugins).
+[sonarium-community-plugins](https://git.cafe/sonariumapp/sonarium-community-plugins).
 
 Community submissions are built and checked in that repo: manifest, categories
 and permissions, forbidden native and browser APIs, esbuild bundle, size limits,
