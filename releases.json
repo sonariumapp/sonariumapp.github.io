@@ -1,28 +1,28 @@
 {
   "version": "1.0.0-beta.8.2",
   "tag": "v1.0.0-beta.8.2",
-  "apkName": "Sonarium-1.0.0-beta.8.2-universalGithub-release.apk",
-  "apkUrl": "https://git.cafe/api/repos/sonariumapp/sonarium/releases/release_01m93nddxzfh49hfj8t75z2wg0/assets/relasset_01m93nde5xecst7h26b5c4356q/download",
-  "size": 54194073,
-  "sha256": "ec23f07a7df22a8c26d2d2185083eb2622e0cfeb026057a91e0f29545136cdb9",
-  "publishedAt": "2026-12-05T17:54:38.156Z",
+  "apkName": "sonarium-1.0.0-beta.8.2.apk",
+  "apkUrl": "https://git.cafe/api/repos/sonariumapp/sonarium/releases/release_01m93rytk9f7wt8mkh0s5r3pwq/assets/relasset_01m93rytvzfztsrgazhh2hmzzm/download",
+  "size": 54185691,
+  "sha256": "8c271cdf6d0604e3917e9837d84bcf0246f3c0e04279d51ad3ae6ab812db694a",
+  "publishedAt": "2026-12-05T18:56:36.947Z",
   "pageUrl": "https://git.cafe/sonariumapp/sonarium/releases/tag/v1.0.0-beta.8.2",
   "gitcafe": {
     "releaseUrl": "https://git.cafe/sonariumapp/sonarium/releases/tag/v1.0.0-beta.8.2",
-    "apkUrl": "https://git.cafe/api/repos/sonariumapp/sonarium/releases/release_01m93nddxzfh49hfj8t75z2wg0/assets/relasset_01m93nde5xecst7h26b5c4356q/download"
+    "apkUrl": "https://git.cafe/api/repos/sonariumapp/sonarium/releases/release_01m93rytk9f7wt8mkh0s5r3pwq/assets/relasset_01m93rytvzfztsrgazhh2hmzzm/download"
   },
   "github": {
     "releaseUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.0-beta.8.2",
-    "apkUrl": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.0-beta.8.2/Sonarium-1.0.0-beta.8.2-universalGithub-release.apk"
+    "apkUrl": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.0-beta.8.2/sonarium-1.0.0-beta.8.2.apk"
   },
   "mirrors": [
     {
       "name": "GitCafe",
-      "url": "https://git.cafe/api/repos/sonariumapp/sonarium/releases/release_01m93nddxzfh49hfj8t75z2wg0/assets/relasset_01m93nde5xecst7h26b5c4356q/download"
+      "url": "https://git.cafe/api/repos/sonariumapp/sonarium/releases/release_01m93rytk9f7wt8mkh0s5r3pwq/assets/relasset_01m93rytvzfztsrgazhh2hmzzm/download"
     },
     {
       "name": "GitHub",
-      "url": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.0-beta.8.2/Sonarium-1.0.0-beta.8.2-universalGithub-release.apk"
+      "url": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.0-beta.8.2/sonarium-1.0.0-beta.8.2.apk"
     }
   ]
 }
