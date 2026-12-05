@@ -64,7 +64,7 @@ const fetchFirst = async (label, sources) => {
 
 const betaOf = (entry) => {
   const tag = (entry.tags ?? []).find((tag) =>
-    /^beta\.\d+$/.test(tag.label ?? ''),
+    /^beta\.\d+(?:\.\d+)?$/.test(tag.label ?? ''),
   );
   return tag?.label ?? null;
 };
