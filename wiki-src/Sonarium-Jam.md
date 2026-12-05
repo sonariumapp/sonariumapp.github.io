@@ -37,6 +37,7 @@ the API under `/api/v1`. The old `/api` paths remain as aliases.
 - queue add, remove, jump, clear
 - search and add results to the queue
 - lyrics, favorites, and save queue as playlist
+- view downloads, start downloading the queue, retry or cancel downloads
 - theme, language, and a few playback settings
 
 ## Limits

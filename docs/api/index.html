@@ -63,6 +63,9 @@ Pairing allows 5 attempts per minute per source address.</p>
 <code>GET /navigation/current</code></li>
 <li><code>GET /playlists</code>, <code>POST /playlists/from-queue</code></li>
 <li><code>POST /favorites/tracks/add</code>, <code>/remove</code></li>
+<li><code>GET /downloads</code>, <code>POST /downloads/queue</code>, <code>POST /downloads/cancel</code>,
+<code>DELETE /downloads</code></li>
+<li><code>DELETE /downloads/{key}</code>, <code>POST /downloads/{key}/retry</code></li>
 <li><code>GET /auth/devices</code>, <code>DELETE /auth/revoke-all</code></li>
 </ul>
 <h2 id="errors">Errors</h2>
