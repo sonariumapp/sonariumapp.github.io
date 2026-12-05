@@ -52,7 +52,15 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.8</h2><span class="tag">latest</span><span class="date">2026-12-05</span></div>
+      <div class="release-head"><h2>1.0.0-beta.8.1</h2><span class="tag">latest</span><span class="date">2026-12-05</span></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>plugins and themes load from git.cafe first, with github as the fallback</li>
+        <li>release builds are mirrored to git.cafe and github, and publishing one publishes the other</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.8</h2><span class="date">2026-12-05</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>one broken plugin can no longer block startup, and album deep links wait for plugins to load</li>
         <li>marketplace themes, toasts and plugin styles now render on Android; the WebView was dropping runtime stylesheets</li>
