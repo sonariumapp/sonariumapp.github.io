@@ -64,3 +64,13 @@ Keep the release keystore private and backed up.
 - If Gradle complains about Java, check that `JAVA_HOME` points at JDK 21.
 - Turbo builds the webview bundles before the Android build. The pnpm filter
   handles that automatically.
+
+## Forking Nuclear mobile
+
+Sonarium's fork delta, notes and regeneration scripts live in a separate repo:
+
+- GitHub: https://github.com/sonariumapp/sonarium-patches
+- GitCafe: https://git.cafe/sonariumapp/sonarium-patches
+
+Apply the delta on a new branch, not on `main`, and keep a clean checkout or
+backup. The repo is archived once Sonarium 1.0.0 ships.
