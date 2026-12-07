@@ -6,33 +6,109 @@
   <title>Roadmap — Sonarium Docs</title>
   <meta name="description" content="Where Sonarium goes next.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs/docs.css">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
 </head>
 <body>
 
   <nav class="nav"><div class="wrap nav-inner">
     <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
     <div class="nav-links">
+      <a href="/">Home</a>
       <a href="/docs/">Docs</a>
-      <a href="/docs/installation/">Install</a>
-      <a href="/docs/plugins/">Plugins</a>
-      <a href="/docs/themes/">Themes</a>
-      <a href="/docs/sonarium-jam/">Jam</a>
-      <a href="/docs/api/">API</a>
-      <a href="/docs/faq/">FAQ</a>
       <a href="/changelog/">Changelog</a>
       <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
     </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
   </div></nav>
   <main class="docs-page">
-      <h1>Roadmap</h1>
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/" class="active" aria-current="page">Roadmap</a>
+            <ul class="docs-subnav">
+              <li><a href="#native-app">Native app</a></li>
+              <li><a href="#two-distributions">Two distributions</a></li>
+              <li><a href="#beta-releases">Beta releases</a></li>
+              <li><a href="#jam-hardening">Jam hardening</a></li>
+              <li><a href="#not-planned">Not planned</a></li>
+            </ul></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/" class="active" aria-current="page">Roadmap</a>
+            <ul class="docs-subnav">
+              <li><a href="#native-app">Native app</a></li>
+              <li><a href="#two-distributions">Two distributions</a></li>
+              <li><a href="#beta-releases">Beta releases</a></li>
+              <li><a href="#jam-hardening">Jam hardening</a></li>
+              <li><a href="#not-planned">Not planned</a></li>
+            </ul></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Roadmap</span></div>
+      <header class="docs-article-head">
+        <h1>Roadmap</h1>
+        <p class="docs-lede">Where Sonarium goes next.</p>
+      </header>
 <p>In order of intent, not in order of promises. This is a hobby-scale project,
 and things move when they move.</p>
-      <nav class="docs-toc" aria-label="Contents">
-        <h2>Contents</h2>
-        <ul><li><a href="#native-app">Native app</a></li><li><a href="#two-distributions">Two distributions</a></li><li><a href="#beta-releases">Beta releases</a></li><li><a href="#jam-hardening">Jam hardening</a></li><li><a href="#not-planned">Not planned</a></li></ul>
-      </nav>
 <h2 id="native-app">Native app</h2>
 <p>The current app is a Tauri WebView UI over a Rust core. The plan is a fully
 native Jetpack Compose app that keeps the Nuclear backend: same streaming, same
@@ -71,12 +147,18 @@ LAN. Keep it off on shared Wi-Fi, and revoke devices you no longer use.</p>
 <li>app store distribution</li>
 <li>desktop support beyond what the fork inherited. Android only.</li>
 </ul>
-
-    <footer class="docs-footer">
-      <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
-      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
-      <a href="/changelog/">Changelog</a>
-    </footer>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/security-model/">
+          <span>Previous</span>
+          <strong>Security model</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
   </main>
   <script>
     (function () {
@@ -96,6 +178,28 @@ LAN. Keep it off on shared Wi-Fi, and revoke devices you no longer use.</p>
         update();
       });
       update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
     })();
   </script>
 </body>

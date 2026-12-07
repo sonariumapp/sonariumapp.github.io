@@ -1,14 +1,19 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 
 const ROOT = process.cwd();
 const WIKI = join(ROOT, 'wiki-src');
+const CSS_HREF = `/docs/docs.css?v=${createHash('sha1')
+  .update(readFileSync(join(ROOT, 'docs/docs.css')))
+  .digest('hex')
+  .slice(0, 10)}`;
 
 const pages = [
   { file: 'Installation.md', slug: 'installation', title: 'Installation', group: 'start', description: 'Get the APK or update with Obtainium.' },
   { file: 'Building.md', slug: 'building', title: 'Building', group: 'start', description: 'Build Sonarium from source.' },
-  { file: 'Playback.md', slug: 'playback', title: 'Playback', group: 'using', description: 'How streams are resolved and played.' },
+  { file: 'Playback.md', slug: 'playback', title: 'Playback', group: 'using', description: 'How a track gets from a search result to sound on Android.' },
   { file: 'Plugins.md', slug: 'plugins', title: 'Plugins', group: 'using', description: 'Install plugins and write your own.' },
   { file: 'Themes.md', slug: 'themes', title: 'Themes', group: 'using', description: 'Curated themes and the community route.' },
   { file: 'Sonarium-Jam.md', slug: 'sonarium-jam', title: 'Sonarium Jam', group: 'using', description: 'Control playback from another device.' },
@@ -69,32 +74,9 @@ const renderMarkdown = (markdown) => {
   return { html, headings };
 };
 
-const renderToc = (headings) => {
-  const top = headings.filter((heading) => heading.depth === 2);
-  if (top.length < 2) return '';
-  const items = [];
-  for (const heading of headings) {
-    if (heading.depth === 2) {
-      items.push(`<li><a href="#${heading.id}">${heading.text}</a>`);
-    } else if (heading.depth === 3 && items.length > 0) {
-      items[items.length - 1] += `\n<ul><li><a href="#${heading.id}">${heading.text}</a></li></ul>`;
-    }
-  }
-  return `      <nav class="docs-toc" aria-label="Contents">
-        <h2>Contents</h2>
-        <ul>${items.map((item) => `${item}</li>`).join('')}</ul>
-      </nav>
-`;
-};
-
 const navItems = [
+  { label: 'Home', href: '/', slug: 'home' },
   { label: 'Docs', href: '/docs/', slug: '' },
-  { label: 'Install', href: '/docs/installation/', slug: 'installation' },
-  { label: 'Plugins', href: '/docs/plugins/', slug: 'plugins' },
-  { label: 'Themes', href: '/docs/themes/', slug: 'themes' },
-  { label: 'Jam', href: '/docs/sonarium-jam/', slug: 'sonarium-jam' },
-  { label: 'API', href: '/docs/api/', slug: 'api' },
-  { label: 'FAQ', href: '/docs/faq/', slug: 'faq' },
   { label: 'Changelog', href: '/changelog/', slug: 'changelog' },
   { label: 'Source', href: 'https://git.cafe/sonariumapp/sonarium', external: true },
 ];
@@ -104,16 +86,83 @@ const nav = (active) => `
     <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
     <div class="nav-links">
 ${navItems
-  .map(
-    (item) =>
-      `      <a href="${item.href}"${active === item.slug ? ' class="active"' : ''}${item.external ? ' class="hide-mobile"' : ''}>${item.label}</a>`,
-  )
+  .map((item) => {
+    const current = active === item.slug;
+    const classes = [current && 'active', item.external && 'hide-mobile'].filter(Boolean);
+    const classAttr = classes.length ? ` class="${classes.join(' ')}"` : '';
+    const currentAttr = current ? ' aria-current="page"' : '';
+    return `      <a href="${item.href}"${classAttr}${currentAttr}>${item.label}</a>`;
+  })
   .join('\n')}
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
     </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
   </div></nav>`;
 
-const shell = ({ title, active, body, description = '' }) => `<!doctype html>
+const navGroups = (active, headings) =>
+  groups
+    .map(
+      (group) => `        <div class="docs-nav-group">
+          <p class="docs-nav-label">${group.label}</p>
+          <ul class="docs-nav">
+${pages
+  .filter((page) => page.group === group.id)
+  .map((page) => {
+    const current = page.slug === active;
+    const sub =
+      current && headings.length
+        ? `            <ul class="docs-subnav">
+${headings
+  .filter((heading) => heading.depth === 2)
+  .map((heading) => `              <li><a href="#${heading.id}">${heading.text}</a></li>`)
+  .join('\n')}
+            </ul>`
+        : '';
+    return `            <li><a href="/docs/${page.slug}/"${current ? ' class="active" aria-current="page"' : ''}>${page.title}</a>${sub ? `\n${sub}` : ''}</li>`;
+  })
+  .join('\n')}
+          </ul>
+        </div>`,
+    )
+    .join('\n');
+
+const sidebar = (active, headings) => `
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/"${active === '' ? ' aria-current="page"' : ''}>Documentation</a>
+${navGroups(active, headings)}
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>`;
+
+const mobileNav = (active, headings) => `
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+${navGroups(active, headings)}
+      </div>
+    </details>`;
+
+const pager = (active) => {
+  const index = pages.findIndex((page) => page.slug === active);
+  if (index === -1) return '';
+  const previous = pages[index - 1];
+  const next = pages[index + 1];
+  const link = (page, direction) =>
+    page
+      ? `        <a class="docs-pager-link docs-pager-${direction}" href="/docs/${page.slug}/">
+          <span>${direction === 'prev' ? 'Previous' : 'Next'}</span>
+          <strong>${page.title}</strong>
+        </a>`
+      : '';
+  return `      <nav class="docs-pager" aria-label="Pages">
+${[link(previous, 'prev'), link(next, 'next')].filter(Boolean).join('\n')}
+      </nav>`;
+};
+
+const shell = ({ title, active, body, description = '', headings = [], wide = false }) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -121,17 +170,20 @@ const shell = ({ title, active, body, description = '' }) => `<!doctype html>
   <title>${title} — Sonarium Docs</title>
   <meta name="description" content="${description}">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs/docs.css">
+  <link rel="stylesheet" href="${CSS_HREF}">
 </head>
 <body>
 ${nav(active)}
-  <main class="docs-page">
+  <main class="docs-page${wide ? ' docs-page-wide' : ''}">
+${wide ? '' : `${mobileNav(active, headings)}\n${sidebar(active, headings)}`}
+    <div class="docs-main">
 ${body}
-    <footer class="docs-footer">
-      <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
-      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
-      <a href="/changelog/">Changelog</a>
-    </footer>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
   </main>
   <script>
     (function () {
@@ -152,6 +204,28 @@ ${body}
       });
       update();
     })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
+    })();
   </script>
 </body>
 </html>
@@ -160,10 +234,6 @@ ${body}
 for (const page of pages) {
   const markdown = readFileSync(join(WIKI, page.file), 'utf8');
   const { html, headings } = renderMarkdown(markdown);
-  const toc = renderToc(headings);
-  const withToc = toc
-    ? html.replace(/(<h2[^>]*>)/, `${toc}$1`)
-    : html;
   const dir = join(ROOT, 'docs', page.slug);
   mkdirSync(dir, { recursive: true });
   writeFileSync(
@@ -171,38 +241,65 @@ for (const page of pages) {
     shell({
       title: page.title,
       active: page.slug,
-      body: `      <h1>${page.title}</h1>\n${withToc}`,
+      headings,
       description: page.description,
+      body: `      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>${page.title}</span></div>
+      <header class="docs-article-head">
+        <h1>${page.title}</h1>
+        <p class="docs-lede">${page.description}</p>
+      </header>
+${html}${pager(page.slug)}`,
     }),
   );
 }
 
-const lists = groups
-  .map(
-    (group) => `      <h2>${group.label}</h2>
-      <ul class="docs-index">
+const cards = (group) => `      <section class="docs-group">
+        <h2>${group.label}</h2>
+        <div class="docs-cards">
 ${pages
   .filter((page) => page.group === group.id)
   .map(
-    (page) =>
-      `        <li><a href="/docs/${page.slug}/">${page.title}</a> — ${page.description}</li>`,
+    (page) => `          <a class="docs-card" href="/docs/${page.slug}/">
+            <strong>${page.title}</strong>
+            <span>${page.description}</span>
+          </a>`,
   )
   .join('\n')}
-      </ul>`,
-  )
-  .join('\n');
+        </div>
+      </section>`;
 
 writeFileSync(
   join(ROOT, 'docs', 'index.html'),
   shell({
     title: 'Documentation',
     active: '',
+    wide: true,
     description: 'Install, use and build Sonarium.',
-    body: `      <h1>Documentation</h1>
-      <p class="docs-intro">Sonarium is a mobile first music player for Android.
-        Local files, downloads, playlists, lyrics and plugins. Start with
-        installation, then use the sections below.</p>
-${lists}`,
+    body: `      <header class="docs-landing-head">
+        <h1>Documentation</h1>
+        <p class="docs-lede">Sonarium is an Android music player built on the Nuclear backend. Install it, use it, and build it yourself.</p>
+      </header>
+
+      <div class="docs-quick">
+        <a class="docs-quick-card" href="/docs/installation/">
+          <strong>Install the APK</strong>
+          <span>Download the signed release, or update with Obtainium.</span>
+        </a>
+        <a class="docs-quick-card" href="/docs/building/">
+          <strong>Build from source</strong>
+          <span>Node, Rust, JDK 21, Android SDK and NDK.</span>
+        </a>
+      </div>
+
+      <label class="docs-search">
+        <span>Search docs</span>
+        <input id="docs-filter" type="search" placeholder="Filter pages by name or topic" autocomplete="off">
+      </label>
+
+      <div class="docs-groups">
+${groups.map(cards).join('\n')}
+      </div>
+      <p class="docs-empty" id="docs-empty" hidden>No pages match that search.</p>`,
   }),
 );
 

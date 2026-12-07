@@ -1,10 +1,8 @@
 # FAQ
 
-Short answers to common questions.
-
 ## Is Sonarium free?
 
-Yes. Sonarium is free, open source, and licensed under AGPL-3.0-only.
+Yes. Sonarium is free, open source.
 
 ## Does it track me?
 

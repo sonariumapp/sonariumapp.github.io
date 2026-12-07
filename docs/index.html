@@ -6,54 +6,108 @@
   <title>Documentation — Sonarium Docs</title>
   <meta name="description" content="Install, use and build Sonarium.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs/docs.css">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
 </head>
 <body>
 
   <nav class="nav"><div class="wrap nav-inner">
     <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
     <div class="nav-links">
-      <a href="/docs/" class="active">Docs</a>
-      <a href="/docs/installation/">Install</a>
-      <a href="/docs/plugins/">Plugins</a>
-      <a href="/docs/themes/">Themes</a>
-      <a href="/docs/sonarium-jam/">Jam</a>
-      <a href="/docs/api/">API</a>
-      <a href="/docs/faq/">FAQ</a>
+      <a href="/">Home</a>
+      <a href="/docs/" class="active" aria-current="page">Docs</a>
       <a href="/changelog/">Changelog</a>
       <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
     </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
   </div></nav>
-  <main class="docs-page">
-      <h1>Documentation</h1>
-      <p class="docs-intro">Sonarium is a mobile first music player for Android.
-        Local files, downloads, playlists, lyrics and plugins. Start with
-        installation, then use the sections below.</p>
-      <h2>Start here</h2>
-      <ul class="docs-index">
-        <li><a href="/docs/installation/">Installation</a> — Get the APK or update with Obtainium.</li>
-        <li><a href="/docs/building/">Building</a> — Build Sonarium from source.</li>
-      </ul>
-      <h2>Using Sonarium</h2>
-      <ul class="docs-index">
-        <li><a href="/docs/playback/">Playback</a> — How streams are resolved and played.</li>
-        <li><a href="/docs/plugins/">Plugins</a> — Install plugins and write your own.</li>
-        <li><a href="/docs/themes/">Themes</a> — Curated themes and the community route.</li>
-        <li><a href="/docs/sonarium-jam/">Sonarium Jam</a> — Control playback from another device.</li>
-        <li><a href="/docs/api/">HTTP API</a> — The Jam API, pairing and endpoints.</li>
-      </ul>
-      <h2>Reference</h2>
-      <ul class="docs-index">
-        <li><a href="/docs/faq/">FAQ</a> — Short answers to common questions.</li>
-        <li><a href="/docs/security-model/">Security model</a> — What was removed and why.</li>
-        <li><a href="/docs/roadmap/">Roadmap</a> — Where Sonarium goes next.</li>
-      </ul>
-    <footer class="docs-footer">
-      <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
-      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
-      <a href="/changelog/">Changelog</a>
-    </footer>
+  <main class="docs-page docs-page-wide">
+
+    <div class="docs-main">
+      <header class="docs-landing-head">
+        <h1>Documentation</h1>
+        <p class="docs-lede">Sonarium is an Android music player built on the Nuclear backend. Install it, use it, and build it yourself.</p>
+      </header>
+
+      <div class="docs-quick">
+        <a class="docs-quick-card" href="/docs/installation/">
+          <strong>Install the APK</strong>
+          <span>Download the signed release, or update with Obtainium.</span>
+        </a>
+        <a class="docs-quick-card" href="/docs/building/">
+          <strong>Build from source</strong>
+          <span>Node, Rust, JDK 21, Android SDK and NDK.</span>
+        </a>
+      </div>
+
+      <label class="docs-search">
+        <span>Search docs</span>
+        <input id="docs-filter" type="search" placeholder="Filter pages by name or topic" autocomplete="off">
+      </label>
+
+      <div class="docs-groups">
+      <section class="docs-group">
+        <h2>Start here</h2>
+        <div class="docs-cards">
+          <a class="docs-card" href="/docs/installation/">
+            <strong>Installation</strong>
+            <span>Get the APK or update with Obtainium.</span>
+          </a>
+          <a class="docs-card" href="/docs/building/">
+            <strong>Building</strong>
+            <span>Build Sonarium from source.</span>
+          </a>
+        </div>
+      </section>
+      <section class="docs-group">
+        <h2>Using Sonarium</h2>
+        <div class="docs-cards">
+          <a class="docs-card" href="/docs/playback/">
+            <strong>Playback</strong>
+            <span>How a track gets from a search result to sound on Android.</span>
+          </a>
+          <a class="docs-card" href="/docs/plugins/">
+            <strong>Plugins</strong>
+            <span>Install plugins and write your own.</span>
+          </a>
+          <a class="docs-card" href="/docs/themes/">
+            <strong>Themes</strong>
+            <span>Curated themes and the community route.</span>
+          </a>
+          <a class="docs-card" href="/docs/sonarium-jam/">
+            <strong>Sonarium Jam</strong>
+            <span>Control playback from another device.</span>
+          </a>
+          <a class="docs-card" href="/docs/api/">
+            <strong>HTTP API</strong>
+            <span>The Jam API, pairing and endpoints.</span>
+          </a>
+        </div>
+      </section>
+      <section class="docs-group">
+        <h2>Reference</h2>
+        <div class="docs-cards">
+          <a class="docs-card" href="/docs/faq/">
+            <strong>FAQ</strong>
+            <span>Short answers to common questions.</span>
+          </a>
+          <a class="docs-card" href="/docs/security-model/">
+            <strong>Security model</strong>
+            <span>What was removed and why.</span>
+          </a>
+          <a class="docs-card" href="/docs/roadmap/">
+            <strong>Roadmap</strong>
+            <span>Where Sonarium goes next.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+      <p class="docs-empty" id="docs-empty" hidden>No pages match that search.</p>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
   </main>
   <script>
     (function () {
@@ -73,6 +127,28 @@
         update();
       });
       update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
     })();
   </script>
 </body>

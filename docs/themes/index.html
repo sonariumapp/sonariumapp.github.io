@@ -6,34 +6,108 @@
   <title>Themes — Sonarium Docs</title>
   <meta name="description" content="Curated themes and the community route.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs/docs.css">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
 </head>
 <body>
 
   <nav class="nav"><div class="wrap nav-inner">
     <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
     <div class="nav-links">
+      <a href="/">Home</a>
       <a href="/docs/">Docs</a>
-      <a href="/docs/installation/">Install</a>
-      <a href="/docs/plugins/">Plugins</a>
-      <a href="/docs/themes/" class="active">Themes</a>
-      <a href="/docs/sonarium-jam/">Jam</a>
-      <a href="/docs/api/">API</a>
-      <a href="/docs/faq/">FAQ</a>
       <a href="/changelog/">Changelog</a>
       <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
     </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
   </div></nav>
   <main class="docs-page">
-      <h1>Themes</h1>
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/" class="active" aria-current="page">Themes</a>
+            <ul class="docs-subnav">
+              <li><a href="#the-curated-registry">The curated registry</a></li>
+              <li><a href="#install-and-apply">Install and apply</a></li>
+              <li><a href="#what-a-mobile-theme-needs">What a mobile theme needs</a></li>
+              <li><a href="#community-themes">Community themes</a></li>
+            </ul></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/" class="active" aria-current="page">Themes</a>
+            <ul class="docs-subnav">
+              <li><a href="#the-curated-registry">The curated registry</a></li>
+              <li><a href="#install-and-apply">Install and apply</a></li>
+              <li><a href="#what-a-mobile-theme-needs">What a mobile theme needs</a></li>
+              <li><a href="#community-themes">Community themes</a></li>
+            </ul></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Themes</span></div>
+      <header class="docs-article-head">
+        <h1>Themes</h1>
+        <p class="docs-lede">Curated themes and the community route.</p>
+      </header>
 <p>Sonarium ships a small set of basic themes and a marketplace of advanced
 themes. Both are applied before the first screen paints, and both follow the
 system, light, or dark mode you pick.</p>
-      <nav class="docs-toc" aria-label="Contents">
-        <h2>Contents</h2>
-        <ul><li><a href="#the-curated-registry">The curated registry</a></li><li><a href="#install-and-apply">Install and apply</a></li><li><a href="#what-a-mobile-theme-needs">What a mobile theme needs</a></li><li><a href="#community-themes">Community themes</a></li></ul>
-      </nav>
 <h2 id="the-curated-registry">The curated registry</h2>
 <p>The app reads <code>v2/themes.json</code> from
 <a href="https://git.cafe/sonariumapp/sonarium-themes">sonarium-themes</a>. That repo is
@@ -66,12 +140,22 @@ npm run validate
 </code></pre>
 <p>After review, a maintainer imports the theme into <code>sonarium-themes</code> with
 <code>scripts/import-community.mjs</code>. That keeps the app on one curated registry.</p>
-
-    <footer class="docs-footer">
-      <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
-      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
-      <a href="/changelog/">Changelog</a>
-    </footer>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/plugins/">
+          <span>Previous</span>
+          <strong>Plugins</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/sonarium-jam/">
+          <span>Next</span>
+          <strong>Sonarium Jam</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
   </main>
   <script>
     (function () {
@@ -91,6 +175,28 @@ npm run validate
         update();
       });
       update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
     })();
   </script>
 </body>

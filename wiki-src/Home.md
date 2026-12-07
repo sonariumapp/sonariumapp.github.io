@@ -10,8 +10,8 @@ lyrics, plugins.
   audio with local eq and replaygain.
 - **your music.** local files, offline downloads, playlists, lyrics and
   plugins. scan music already on the phone.
-- **plugins and themes.** store-only installs on android, hash-pinned and
-  reviewed. community submissions go through the curated registries.
+- **plugins and themes.** store-only installs on android, reviewed before they
+  reach the curated registries.
 - **nuclear backend.** uses the nuclear backend and api packages. no unrelated
   third-party services.
 - **private by default.** no telemetry, no tracking, no accounts, no google
@@ -34,9 +34,9 @@ lyrics, plugins.
 
 ## status
 
-beta.8 is the current development line: themes and plugin styles render
-correctly, local files survive restarts, the phone library can be scanned, and
-jam uses paired devices. apk releases are on
+beta.9 is the current release: themes and plugin styles render correctly, local
+files survive restarts, the phone library can be scanned, and jam uses paired
+devices. beta.10 is the next ui pass. apk releases are on
 [gitcafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
 [github](https://github.com/sonariumapp/sonarium/releases). no f-droid yet.
 

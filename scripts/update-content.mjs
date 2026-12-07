@@ -131,6 +131,60 @@ ${groupHtml}
   return sections.join('\n\n');
 };
 
+const renderDownloadPage = (data, mirrors) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0;url=${escape(data.apkUrl)}">
+<title>Download Sonarium ${escape(data.version)}</title>
+<link rel="canonical" href="${escape(data.apkUrl)}">
+<link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+<style>
+  @font-face{font-family:'Bricolage Grotesque';src:url('/assets/fonts/bricolage-grotesque-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+  @font-face{font-family:'DM Sans';src:url('/assets/fonts/dm-sans-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'DM Sans';src:url('/assets/fonts/dm-sans-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+  :root{--bg:#0b111b;--bg-card:#141f2f;--text:#eef4fc;--muted:#9fb0c4;--line:#2a3a52;--edge:#05080d;--accent:#d7263d;--radius:8px}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--text);display:grid;place-items:center;min-height:100vh;padding:24px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .card{width:min(560px,100%);background:var(--bg-card);border:2px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:8px 8px 0 var(--edge)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:22px;color:var(--text);text-decoration:none}
+  .brand img{width:30px;height:30px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1;letter-spacing:-.035em;margin-bottom:10px}
+  p{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+  .mirrors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  .mirrors a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:2px solid var(--line);border-radius:var(--radius);font-weight:700;font-size:.9rem;text-decoration:none;color:var(--text);background:transparent}
+  .mirrors a:first-child{background:var(--accent);border-color:var(--edge);color:#fff;box-shadow:4px 4px 0 var(--edge)}
+  .mirrors a:hover{transform:translate(2px,2px)}
+  .mirrors a:first-child:hover{box-shadow:none}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em;background:var(--bg);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--text)}
+  small{color:var(--muted);font-size:.78rem;line-height:1.6;display:block}
+  a{color:var(--accent)}
+  .footer{margin-top:20px;font-size:.82rem;color:var(--muted)}
+  @media(max-width:520px){.card{padding:24px}.mirrors{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="card">
+  <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+  <h1>Download Sonarium</h1>
+  <p>Your download should start automatically. If it does not, use a direct link.</p>
+  <div class="mirrors">
+${mirrors
+  .map(
+    (mirror) =>
+      `    <a href="${escape(mirror.url)}">Download from ${escape(mirror.name)}</a>`,
+  )
+  .join('\n')}
+  </div>
+  <small>${escape(data.apkName)} · ${Math.round(data.size / 1024 / 1024)} MB${data.sha256 ? ` · sha256 <code>${escape(data.sha256.slice(0, 16))}…</code>` : ''}</small>
+  <div class="footer"><a href="${escape(data.gitcafe.releaseUrl ?? data.pageUrl)}">Release notes on GitCafe</a>${
+    data.github.releaseUrl
+      ? ` · <a href="${escape(data.github.releaseUrl)}">GitHub mirror</a>`
+      : ''
+  } · <a href="/">Home</a></div>
+</main></body></html>
+`;
+
 const updateChangelog = async () => {
   const { source, data: entries } = await fetchFirst(
     'changelog',
@@ -332,36 +386,7 @@ const updateDownload = async () => {
   };
 
   writeFileSync(join(ROOT, 'releases.json'), JSON.stringify(data, null, 2) + '\n');
-  writeFileSync(
-    join(ROOT, 'download/index.html'),
-    `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0;url=${escape(data.apkUrl)}">
-<title>Download Sonarium ${escape(data.version)}</title>
-<link rel="canonical" href="${escape(data.apkUrl)}">
-<style>body{font-family:Inter,system-ui,sans-serif;background:#0b111b;color:#edf3fb;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}main{max-width:560px;padding:32px}a{color:#7de3ff}code{background:#121b29;padding:2px 6px;border-radius:4px}p{color:#9aabbe}.mirrors{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}.mirrors a{border:1px solid #223149;border-radius:8px;padding:8px 12px;text-decoration:none}</style>
-</head>
-<body><main>
-<h1>Download Sonarium ${escape(data.version)}</h1>
-<p>Your download should start automatically. If it does not, use a direct link.</p>
-<div class="mirrors">${mirrors
-  .map(
-    (mirror) =>
-      `<a href="${escape(mirror.url)}">Download from ${escape(mirror.name)}</a>`,
-  )
-  .join('')}</div>
-<p><small>${escape(data.apkName)} · ${Math.round(data.size / 1024 / 1024)} MB${data.sha256 ? ` · sha256 <code>${escape(data.sha256.slice(0, 16))}…</code>` : ''}</small></p>
-<p><a href="${escape(data.gitcafe.releaseUrl ?? data.pageUrl)}">Release notes on GitCafe</a>${
-      data.github.releaseUrl
-        ? ` · <a href="${escape(data.github.releaseUrl)}">GitHub mirror</a>`
-        : ''
-    }</p>
-</main></body></html>
-`,
-  );
+  writeFileSync(join(ROOT, 'download/index.html'), renderDownloadPage(data, mirrors));
   console.log(
     `download points at ${data.tag} (${primary.name}, ${primary.source})`,
   );

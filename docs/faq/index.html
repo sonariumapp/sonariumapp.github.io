@@ -6,34 +6,121 @@
   <title>FAQ — Sonarium Docs</title>
   <meta name="description" content="Short answers to common questions.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs/docs.css">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
 </head>
 <body>
 
   <nav class="nav"><div class="wrap nav-inner">
     <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
     <div class="nav-links">
+      <a href="/">Home</a>
       <a href="/docs/">Docs</a>
-      <a href="/docs/installation/">Install</a>
-      <a href="/docs/plugins/">Plugins</a>
-      <a href="/docs/themes/">Themes</a>
-      <a href="/docs/sonarium-jam/">Jam</a>
-      <a href="/docs/api/">API</a>
-      <a href="/docs/faq/" class="active">FAQ</a>
       <a href="/changelog/">Changelog</a>
       <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
     </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
   </div></nav>
   <main class="docs-page">
-      <h1>FAQ</h1>
-<p>Short answers to common questions.</p>
-      <nav class="docs-toc" aria-label="Contents">
-        <h2>Contents</h2>
-        <ul><li><a href="#is-sonarium-free">Is Sonarium free?</a></li><li><a href="#does-it-track-me">Does it track me?</a></li><li><a href="#why-does-it-need-internet">Why does it need internet?</a></li><li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li><li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li><li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li><li><a href="#are-plugins-and-themes-safe">Are plugins and themes safe?</a></li><li><a href="#is-jam-open-to-anyone-on-my-network">Is Jam open to anyone on my network?</a></li><li><a href="#why-is-it-called-sonarium-if-it-is-based-on-nuclear">Why is it called Sonarium if it is based on Nuclear?</a></li><li><a href="#can-i-build-it-myself">Can I build it myself?</a></li><li><a href="#is-there-an-ios-version">Is there an iOS version?</a></li></ul>
-      </nav>
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/" class="active" aria-current="page">FAQ</a>
+            <ul class="docs-subnav">
+              <li><a href="#is-sonarium-free">Is Sonarium free?</a></li>
+              <li><a href="#does-it-track-me">Does it track me?</a></li>
+              <li><a href="#why-does-it-need-internet">Why does it need internet?</a></li>
+              <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
+              <li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li>
+              <li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li>
+              <li><a href="#are-plugins-and-themes-safe">Are plugins and themes safe?</a></li>
+              <li><a href="#is-jam-open-to-anyone-on-my-network">Is Jam open to anyone on my network?</a></li>
+              <li><a href="#why-is-it-called-sonarium-if-it-is-based-on-nuclear">Why is it called Sonarium if it is based on Nuclear?</a></li>
+              <li><a href="#can-i-build-it-myself">Can I build it myself?</a></li>
+              <li><a href="#is-there-an-ios-version">Is there an iOS version?</a></li>
+            </ul></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/" class="active" aria-current="page">FAQ</a>
+            <ul class="docs-subnav">
+              <li><a href="#is-sonarium-free">Is Sonarium free?</a></li>
+              <li><a href="#does-it-track-me">Does it track me?</a></li>
+              <li><a href="#why-does-it-need-internet">Why does it need internet?</a></li>
+              <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
+              <li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li>
+              <li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li>
+              <li><a href="#are-plugins-and-themes-safe">Are plugins and themes safe?</a></li>
+              <li><a href="#is-jam-open-to-anyone-on-my-network">Is Jam open to anyone on my network?</a></li>
+              <li><a href="#why-is-it-called-sonarium-if-it-is-based-on-nuclear">Why is it called Sonarium if it is based on Nuclear?</a></li>
+              <li><a href="#can-i-build-it-myself">Can I build it myself?</a></li>
+              <li><a href="#is-there-an-ios-version">Is there an iOS version?</a></li>
+            </ul></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>FAQ</span></div>
+      <header class="docs-article-head">
+        <h1>FAQ</h1>
+        <p class="docs-lede">Short answers to common questions.</p>
+      </header>
 <h2 id="is-sonarium-free">Is Sonarium free?</h2>
-<p>Yes. Sonarium is free, open source, and licensed under AGPL-3.0-only.</p>
+<p>Yes. Sonarium is free, open source.</p>
 <h2 id="does-it-track-me">Does it track me?</h2>
 <p>No. There is no telemetry, analytics, crash reporting, or account endpoint.</p>
 <p>Network requests go only to the providers and plugins you enable: searches,
@@ -83,12 +170,22 @@ Credit belongs to nukeop and Nuclear contributors.</p>
 <p>Yes. See <a href="/docs/building/">Building</a>.</p>
 <h2 id="is-there-an-ios-version">Is there an iOS version?</h2>
 <p>No. Android only.</p>
-
-    <footer class="docs-footer">
-      <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
-      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
-      <a href="/changelog/">Changelog</a>
-    </footer>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/api/">
+          <span>Previous</span>
+          <strong>HTTP API</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/security-model/">
+          <span>Next</span>
+          <strong>Security model</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
   </main>
   <script>
     (function () {
@@ -108,6 +205,28 @@ Credit belongs to nukeop and Nuclear contributors.</p>
         update();
       });
       update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
     })();
   </script>
 </body>

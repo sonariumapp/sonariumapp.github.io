@@ -18,9 +18,9 @@ You can also browse
    apps. Grant that permission.
 3. Install.
 
-Release builds are arm64 and signed with the Sonarium release key. If you
-installed an early beta signed with a different key, uninstall it once before
-upgrading.
+Release builds ship arm64-v8a and armeabi-v7a and are signed with the Sonarium
+release key. If you installed an early beta signed with a different key,
+uninstall it once before upgrading.
 
 Some file managers refuse the download when the browser renames it. Rename the
 file so it ends in `.apk` and try again.

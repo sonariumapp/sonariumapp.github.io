@@ -30,7 +30,7 @@ corepack pnpm install
 export ANDROID_HOME=/path/to/android-sdk
 export ANDROID_SDK_ROOT=$ANDROID_HOME
 export NDK_HOME=$ANDROID_HOME/ndk-bundle
-corepack pnpm --filter @nuclearplayer/player tauri android build --apk
+corepack pnpm --filter @nuclearplayer/player tauri android build --apk --target aarch64 armv7
 ```
 
 The APK lands in

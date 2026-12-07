@@ -6,33 +6,109 @@
   <title>Installation — Sonarium Docs</title>
   <meta name="description" content="Get the APK or update with Obtainium.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs/docs.css">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
 </head>
 <body>
 
   <nav class="nav"><div class="wrap nav-inner">
     <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
     <div class="nav-links">
+      <a href="/">Home</a>
       <a href="/docs/">Docs</a>
-      <a href="/docs/installation/" class="active">Install</a>
-      <a href="/docs/plugins/">Plugins</a>
-      <a href="/docs/themes/">Themes</a>
-      <a href="/docs/sonarium-jam/">Jam</a>
-      <a href="/docs/api/">API</a>
-      <a href="/docs/faq/">FAQ</a>
       <a href="/changelog/">Changelog</a>
       <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
     </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
   </div></nav>
   <main class="docs-page">
-      <h1>Installation</h1>
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/" class="active" aria-current="page">Installation</a>
+            <ul class="docs-subnav">
+              <li><a href="#direct-download">Direct download</a></li>
+              <li><a href="#obtainium">Obtainium</a></li>
+              <li><a href="#f-droid">F-Droid</a></li>
+              <li><a href="#platforms">Platforms</a></li>
+              <li><a href="#first-run">First run</a></li>
+            </ul></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/" class="active" aria-current="page">Installation</a>
+            <ul class="docs-subnav">
+              <li><a href="#direct-download">Direct download</a></li>
+              <li><a href="#obtainium">Obtainium</a></li>
+              <li><a href="#f-droid">F-Droid</a></li>
+              <li><a href="#platforms">Platforms</a></li>
+              <li><a href="#first-run">First run</a></li>
+            </ul></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Installation</span></div>
+      <header class="docs-article-head">
+        <h1>Installation</h1>
+        <p class="docs-lede">Get the APK or update with Obtainium.</p>
+      </header>
 <p>Sonarium ships as a signed APK for Android. There is no Play Store listing and
 no account to sign into.</p>
-      <nav class="docs-toc" aria-label="Contents">
-        <h2>Contents</h2>
-        <ul><li><a href="#direct-download">Direct download</a></li><li><a href="#obtainium">Obtainium</a></li><li><a href="#f-droid">F-Droid</a></li><li><a href="#platforms">Platforms</a></li><li><a href="#first-run">First run</a></li></ul>
-      </nav>
 <h2 id="direct-download">Direct download</h2>
 <p>The newest signed APK is always at <a href="/download/">/download/</a>. That page points
 at the current release and falls back between GitCafe and GitHub, so it does not
@@ -46,9 +122,9 @@ go stale between builds.</p>
 apps. Grant that permission.</li>
 <li>Install.</li>
 </ol>
-<p>Release builds are arm64 and signed with the Sonarium release key. If you
-installed an early beta signed with a different key, uninstall it once before
-upgrading.</p>
+<p>Release builds ship arm64-v8a and armeabi-v7a and are signed with the Sonarium
+release key. If you installed an early beta signed with a different key,
+uninstall it once before upgrading.</p>
 <p>Some file managers refuse the download when the browser renames it. Rename the
 file so it ends in <code>.apk</code> and try again.</p>
 <p>You can verify the download first. See <a href="/docs/faq/">the FAQ</a>.</p>
@@ -74,12 +150,18 @@ reports otherwise.</li>
 registry checks, and update checks. Local files work offline. On the first
 streaming request the app fetches its yt-dlp helper into private storage. See
 <a href="/docs/playback/">Playback</a>.</p>
-
-    <footer class="docs-footer">
-      <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
-      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
-      <a href="/changelog/">Changelog</a>
-    </footer>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-next" href="/docs/building/">
+          <span>Next</span>
+          <strong>Building</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
   </main>
   <script>
     (function () {
@@ -99,6 +181,28 @@ streaming request the app fetches its yt-dlp helper into private storage. See
         update();
       });
       update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
     })();
   </script>
 </body>

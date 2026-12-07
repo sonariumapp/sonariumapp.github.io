@@ -4,34 +4,109 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Playback — Sonarium Docs</title>
-  <meta name="description" content="How streams are resolved and played.">
+  <meta name="description" content="How a track gets from a search result to sound on Android.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs/docs.css">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
 </head>
 <body>
 
   <nav class="nav"><div class="wrap nav-inner">
     <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
     <div class="nav-links">
+      <a href="/">Home</a>
       <a href="/docs/">Docs</a>
-      <a href="/docs/installation/">Install</a>
-      <a href="/docs/plugins/">Plugins</a>
-      <a href="/docs/themes/">Themes</a>
-      <a href="/docs/sonarium-jam/">Jam</a>
-      <a href="/docs/api/">API</a>
-      <a href="/docs/faq/">FAQ</a>
       <a href="/changelog/">Changelog</a>
       <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
     </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
   </div></nav>
   <main class="docs-page">
-      <h1>Playback</h1>
-<p>How a track gets from a search result to sound on Android.</p>
-      <nav class="docs-toc" aria-label="Contents">
-        <h2>Contents</h2>
-        <ul><li><a href="#stream-resolution">Stream resolution</a></li><li><a href="#expiry">Expiry</a></li><li><a href="#recovery">Recovery</a></li><li><a href="#native-audio-on-android">Native audio on Android</a></li><li><a href="#yt-dlp">yt-dlp</a></li></ul>
-      </nav>
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/" class="active" aria-current="page">Playback</a>
+            <ul class="docs-subnav">
+              <li><a href="#stream-resolution">Stream resolution</a></li>
+              <li><a href="#expiry">Expiry</a></li>
+              <li><a href="#recovery">Recovery</a></li>
+              <li><a href="#audio-on-android">Audio on Android</a></li>
+              <li><a href="#yt-dlp">yt-dlp</a></li>
+            </ul></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/" class="active" aria-current="page">Playback</a>
+            <ul class="docs-subnav">
+              <li><a href="#stream-resolution">Stream resolution</a></li>
+              <li><a href="#expiry">Expiry</a></li>
+              <li><a href="#recovery">Recovery</a></li>
+              <li><a href="#audio-on-android">Audio on Android</a></li>
+              <li><a href="#yt-dlp">yt-dlp</a></li>
+            </ul></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Playback</span></div>
+      <header class="docs-article-head">
+        <h1>Playback</h1>
+        <p class="docs-lede">How a track gets from a search result to sound on Android.</p>
+      </header>
 <h2 id="stream-resolution">Stream resolution</h2>
 <p>When a queue item needs to play:</p>
 <ol>
@@ -58,12 +133,10 @@ that timestamp minus a 60-second margin.</li>
 <p>If playback dies with a 403 or a media element error, the queue item is
 re-resolved with fresh candidates. The stale candidate list is thrown away
 entirely so recovery does not keep hitting the same dead URL.</p>
-<h2 id="native-audio-on-android">Native audio on Android</h2>
-<p>Audio does not play in the WebView. The WebView owns the UI and the queue and
-hands the resolved URL to <code>NuclearMediaService</code> through the Android bridge. That
-service runs Media3/ExoPlayer, so you get real Android background playback,
-media session, notification controls, and audio focus handled natively. The UI
-keeps the queue and state in sync with the service.</p>
+<h2 id="audio-on-android">Audio on Android</h2>
+<p>In beta.9, audio decodes in the WebView <code>&lt;audio&gt;</code> element. A foreground Media3
+service mirrors the session for the lock screen, notification, Bluetooth and
+headset controls, and the widget. It does not own the audio.</p>
 <h2 id="yt-dlp">yt-dlp</h2>
 <p>Provider plugins can resolve through the yt-dlp host the app exposes. The binary
 is not shipped inside the APK. On first need it is downloaded from the yt-dlp
@@ -72,12 +145,22 @@ yt-dlp&#39;s published checksums and signing key before use. It re-checks on lat
 launches and updates when needed.</p>
 <p>This is why the app needs internet even for things that might seem local, and
 why it works fine over a VPN or proxy.</p>
-
-    <footer class="docs-footer">
-      <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
-      <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
-      <a href="/changelog/">Changelog</a>
-    </footer>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/building/">
+          <span>Previous</span>
+          <strong>Building</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/plugins/">
+          <span>Next</span>
+          <strong>Plugins</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
   </main>
   <script>
     (function () {
@@ -97,6 +180,28 @@ why it works fine over a VPN or proxy.</p>
         update();
       });
       update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
     })();
   </script>
 </body>

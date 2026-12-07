@@ -1,7 +1,5 @@
 # Playback
 
-How a track gets from a search result to sound on Android.
-
 ## Stream resolution
 
 When a queue item needs to play:
@@ -33,13 +31,11 @@ If playback dies with a 403 or a media element error, the queue item is
 re-resolved with fresh candidates. The stale candidate list is thrown away
 entirely so recovery does not keep hitting the same dead URL.
 
-## Native audio on Android
+## Audio on Android
 
-Audio does not play in the WebView. The WebView owns the UI and the queue and
-hands the resolved URL to `NuclearMediaService` through the Android bridge. That
-service runs Media3/ExoPlayer, so you get real Android background playback,
-media session, notification controls, and audio focus handled natively. The UI
-keeps the queue and state in sync with the service.
+In beta.9, audio decodes in the WebView `<audio>` element. A foreground Media3
+service mirrors the session for the lock screen, notification, Bluetooth and
+headset controls, and the widget. It does not own the audio.
 
 ## yt-dlp
 
