@@ -33,9 +33,14 @@ entirely so recovery does not keep hitting the same dead URL.
 
 ## Audio on Android
 
-In beta.9, audio decodes in the WebView `<audio>` element. A foreground Media3
+By default, audio decodes in the WebView `<audio>` element. A foreground Media3
 service mirrors the session for the lock screen, notification, Bluetooth and
-headset controls, and the widget. It does not own the audio.
+headset controls, and the widget.
+
+`core.playback.nativeAudio` (off by default) switches audible playback to an
+ExoPlayer inside that service. It removes the WebView decode step but skips the
+WebView DSP, and it plays one item at a time. Making it the default is the 1.0.0
+audio workstream.
 
 ## yt-dlp
 

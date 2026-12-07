@@ -34,9 +34,11 @@ lyrics, plugins.
 
 ## status
 
-beta.9 is the current release: themes and plugin styles render correctly, local
-files survive restarts, the phone library can be scanned, and jam uses paired
-devices. beta.10 is the next ui pass. apk releases are on
+beta.10 is the current release: a design pass on the dense mobile screens,
+download integrity, plugin icons, dual-ABI apks and an experimental native
+Media3 engine. new installs start with the default plugin stack: monochrome,
+soundcloud and youtube for sound, spotify metadata with apple artwork, and the
+deezer dashboard. apk releases are on
 [gitcafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
 [github](https://github.com/sonariumapp/sonarium/releases). no f-droid yet.
 

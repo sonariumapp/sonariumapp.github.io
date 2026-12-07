@@ -15,6 +15,21 @@ list.
   Android.
 - **P2P and Spotify sync.** Both are removed. The LAN sync server is gone too.
 
+## Stream proxy
+
+The local stream proxy binds `127.0.0.1` only and refuses non-loopback cleartext
+upstreams, ad and tracker hosts, and private or loopback proxy targets. Without
+that last check any local app could use the port as an SSRF bridge into other
+loopback services. Local files are served separately and are limited to audio
+extensions under shared storage.
+
+## Media session lyrics
+
+The current track's lyrics are published as MediaSession extras
+(`lyrics.lrc`, `lyrics.plain`, `lyrics.offset_ms`) so controllers can sync
+them. Any app with media-control or notification-listener access can read
+them. They stay in the local session and are never uploaded by Sonarium.
+
 ## Scoped writes
 
 The WebView downloads things: music and plugin zips. The download command
