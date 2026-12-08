@@ -182,6 +182,11 @@
     .what-list code { font-size: 0.9em; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
     [data-theme="light"] .what-list code { background: #fff; }
 
+    .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .desktop-grid .what-list { margin-top: 12px; }
+    .desktop-panel h3 { font-size: 1.15rem; }
+    .desktop-panel .platform-note { margin-top: 22px; }
+
     .panel {
       background: var(--bg-card); border: 2px solid var(--line); border-radius: var(--radius);
       padding: 32px;
@@ -249,6 +254,7 @@
       .brand { flex: 1; }
       .nav-links { width: 100%; justify-content: space-between; gap: 10px; font-size: 0.82rem; }
       .theme-btn { padding: 6px 9px; }
+      .desktop-grid { grid-template-columns: 1fr; gap: 24px; }
     }
     @media (max-width: 640px) {
       .nav-links a.hide-mobile { display: none; }
@@ -269,6 +275,7 @@
       <div class="nav-links">
         <a href="#features" class="hide-mobile">Features</a>
         <a href="#screenshots" class="hide-mobile">Screenshots</a>
+        <a href="/docs/desktop/" class="hide-mobile">Desktop</a>
         <a href="#download" class="hide-mobile">Download</a>
         <a href="/docs/">Docs</a>
         <a href="/changelog/">Changelog</a>
@@ -333,11 +340,42 @@
     </div>
   </section>
 
+  <section id="desktop">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Desktop</h2>
+        <p>Sonarium for desktop is in progress. Private for now, not released.</p>
+      </div>
+      <div class="panel desktop-panel">
+        <div class="desktop-grid">
+          <div>
+            <h3>In the tree</h3>
+            <ul class="what-list">
+              <li><strong>your library:</strong> local files, downloads, queue, playlists, favorites, history and lyrics.</li>
+              <li><strong>the same ecosystem:</strong> Sonarium plugins and themes from the curated registries, Jam, MPRIS and Discord rich presence.</li>
+              <li><strong>desktop audio:</strong> 5 band eq, preamp, replaygain, limiter, crossfade and a bit perfect bypass.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Status</h3>
+            <ul class="what-list">
+              <li><strong>private:</strong> no public build or download.</li>
+              <li><strong>not released:</strong> no download, package, installer or update channel.</li>
+              <li><strong>no screenshots:</strong> there is no build to show.</li>
+              <li><strong>no date:</strong> Linux is first, then Windows. macOS is not a focus.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="platform-note">Read the <a href="/docs/desktop/">desktop notes</a> for what is in the tree and what is missing. The Android app is the current release.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="download">
     <div class="wrap">
       <div class="panel download-panel">
         <h3>Download</h3>
-        <p>Get the APK from GitCafe Releases, mirrored on GitHub.</p>
+        <p>Get the Android APK from GitCafe Releases, mirrored on GitHub.</p>
         <div class="actions" style="margin-top:18px; margin-bottom:0;">
           <a id="download-apk" class="btn btn-primary" href="/download/">Download Sonarium</a>
           <a class="btn btn-secondary" href="https://git.cafe/sonariumapp/sonarium/releases">Latest Release</a>
@@ -352,10 +390,10 @@
           </div>
           <div class="platform is-unavailable">
             <span class="platform-name">Desktop</span>
-            <span class="platform-state">coming soon</span>
+            <span class="platform-state">private, not released</span>
           </div>
         </div>
-        <p class="platform-note">a desktop port is in progress, built on the nuclear desktop codebase. it is not available yet. see the <a href="/docs/roadmap/">roadmap</a>.</p>
+        <p class="platform-note">a desktop port is in progress, built on the nuclear desktop codebase. it is private and not released yet, with no download. see the <a href="/docs/desktop/">desktop notes</a> and the <a href="/docs/roadmap/">roadmap</a>.</p>
       </div>
     </div>
   </section>
@@ -377,7 +415,7 @@
         </details>
         <details>
           <summary>Is there a desktop version?</summary>
-          <p>Not yet. A desktop port is in progress, built on the nuclear desktop codebase.</p>
+          <p>Not yet. The desktop port is private and in progress, with no download or release date. See the <a href="/docs/desktop/">desktop notes</a>.</p>
         </details>
         <details>
           <summary>Does it track me?</summary>
@@ -399,6 +437,7 @@
         <a href="https://github.com/sonariumapp/sonarium">GitHub</a>
         <a href="https://git.cafe/sonariumapp/sonarium/releases">Releases</a>
         <a href="/docs/">Docs</a>
+        <a href="/docs/desktop/">Desktop</a>
         <a href="/changelog/">Changelog</a>
       </div>
     </div>

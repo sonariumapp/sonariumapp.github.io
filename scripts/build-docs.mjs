@@ -13,6 +13,7 @@ const CSS_HREF = `/docs/docs.css?v=${createHash('sha1')
 const pages = [
   { file: 'Installation.md', slug: 'installation', title: 'Installation', group: 'start', description: 'Get the APK or update with Obtainium.' },
   { file: 'Building.md', slug: 'building', title: 'Building', group: 'start', description: 'Build Sonarium from source.' },
+  { file: 'Desktop.md', slug: 'desktop', title: 'Desktop', group: 'start', description: 'The desktop port, still private and unreleased.' },
   { file: 'Playback.md', slug: 'playback', title: 'Playback', group: 'using', description: 'How a track gets from a search result to sound on Android.' },
   { file: 'Plugins.md', slug: 'plugins', title: 'Plugins', group: 'using', description: 'Install plugins and write your own.' },
   { file: 'Themes.md', slug: 'themes', title: 'Themes', group: 'using', description: 'Curated themes and the community route.' },

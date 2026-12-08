@@ -17,8 +17,9 @@ desktop-only work in the android app. See
 
 ## Desktop
 
-A desktop port is in progress, built on the nuclear desktop codebase. It is not
-available yet and there is no release date.
+A desktop port is in progress, built on the nuclear desktop codebase. It is
+private and not available yet, with no download and no release date. See
+[Desktop](/docs/desktop/).
 
 ## Two distributions
 

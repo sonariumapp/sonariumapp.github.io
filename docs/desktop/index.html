@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop — Sonarium Docs</title>
+  <meta name="description" content="The desktop port, still private and unreleased.">
+  <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
+</head>
+<body>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/docs/">Docs</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </div></nav>
+  <main class="docs-page">
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+            <li><a href="/docs/desktop/" class="active" aria-current="page">Desktop</a>
+            <ul class="docs-subnav">
+              <li><a href="#what-it-is">What it is</a></li>
+              <li><a href="#what-is-in-the-tree">What is in the tree</a></li>
+              <li><a href="#what-it-is-not">What it is not</a></li>
+              <li><a href="#status">Status</a></li>
+            </ul></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+            <li><a href="/docs/desktop/" class="active" aria-current="page">Desktop</a>
+            <ul class="docs-subnav">
+              <li><a href="#what-it-is">What it is</a></li>
+              <li><a href="#what-is-in-the-tree">What is in the tree</a></li>
+              <li><a href="#what-it-is-not">What it is not</a></li>
+              <li><a href="#status">Status</a></li>
+            </ul></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Desktop</span></div>
+      <header class="docs-article-head">
+        <h1>Desktop</h1>
+        <p class="docs-lede">The desktop port, still private and unreleased.</p>
+      </header>
+<p>Sonarium for desktop is in progress. It is private for now: not packaged, not
+released, and there is no download. There are no desktop screenshots either,
+because there is no build to show.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>A desktop music player built on the Nuclear desktop codebase, wired to the
+Sonarium plugin and theme registries. The goal is the same library, queue,
+playlists, lyrics and plugins as the Android app, in a layout that uses a
+desktop window.</p>
+<p>Linux is the first target. Windows follows. macOS is inherited from Nuclear
+and is not a focus.</p>
+<h2 id="what-is-in-the-tree">What is in the tree</h2>
+<ul>
+<li>local files, downloads and offline playback</li>
+<li>queue, playlists, favorites, history and lyrics</li>
+<li>Sonarium plugins and themes from the curated registries</li>
+<li>a desktop player bar, a multi-column library and a collapsible queue</li>
+<li>5 band eq, preamp, replaygain, limiter, crossfade and a bit perfect bypass</li>
+<li>Sonarium Jam remote control, MPRIS media controls and Discord rich presence</li>
+<li>no telemetry, no accounts and no tracking, with the ad and tracker host
+blocklist in the HTTP layer and stream proxy</li>
+</ul>
+<p>This is code, not a shipped product. No desktop build has been hardware
+verified yet. Linux on Wayland, X11 and Xwayland is the target. Windows with
+WebView2, MSI/NSIS and SMTC is the target. macOS is inherited and untested.</p>
+<h2 id="what-it-is-not">What it is not</h2>
+<ul>
+<li>not a public beta and not a stable release</li>
+<li>no working download, package or installer</li>
+<li>no update channel and no signed desktop artifacts</li>
+<li>no release date</li>
+</ul>
+<p><code>install.sh</code> on Linux and <code>install.ps1</code> on Windows exist for the first release,
+but they stop until a public release asset exists.</p>
+<h2 id="status">Status</h2>
+<p>The Android app is the current release. Desktop work stays private until the
+first build is ready to show. Watch the <a href="/docs/roadmap/">roadmap</a> and the
+<a href="/changelog/">changelog</a> for the public milestone. There is nothing to
+download from this page.</p>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/building/">
+          <span>Previous</span>
+          <strong>Building</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/playback/">
+          <span>Next</span>
+          <strong>Playback</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
+    })();
+  </script>
+</body>
+</html>

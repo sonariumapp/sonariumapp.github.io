@@ -25,8 +25,9 @@ new feature), update the bullets here in the same commit.
 
 ## platforms
 
-the site covers the android app. a desktop port is in progress and is listed as
-coming soon, with no download link.
+the site covers the android app. the desktop port has a status page at
+`/docs/desktop/`, generated from `wiki-src/Desktop.md`. it is private, not
+packaged and not released, and the page carries no download link or screenshot.
 
 
 ## content updates

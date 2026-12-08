@@ -77,6 +77,19 @@ const versionNumber = (label) => {
   return 1000 + major * 100 + (minor || 0) * 10 + (patch || 0);
 };
 
+const displayVersion = (label) =>
+  label.startsWith('beta.') ? `1.0.0-${label}` : label;
+
+const releasedVersions = () => {
+  try {
+    const release = JSON.parse(readFileSync(join(ROOT, 'releases.json'), 'utf8'));
+    const tag = release.tag?.replace(/^v/, '');
+    return new Set(tag ? [tag] : []);
+  } catch {
+    return new Set();
+  }
+};
+
 const renderChangelog = (entries) => {
   const groups = new Map();
   for (const entry of entries) {
@@ -95,7 +108,13 @@ const renderChangelog = (entries) => {
     }))
     .sort((a, b) => b.number - a.number);
 
-  const sections = versions.map((version, index) => {
+  const published = releasedVersions();
+  const current = versions.find((version) =>
+    published.has(displayVersion(version.beta)),
+  );
+  const currentNumber = current?.number ?? versions[0]?.number;
+
+  const sections = versions.map((version) => {
     const groupsByType = new Map();
     for (const entry of version.items) {
       const type =
@@ -130,8 +149,15 @@ ${groupsByType
       </ul></div>`,
       )
       .join('\n');
+    const isUnreleased = version.number > currentNumber;
+    const isCurrent = current ? version === current : version === versions[0];
+    const label = isCurrent
+      ? '<span class="tag">latest</span>'
+      : isUnreleased
+        ? '<span class="tag">unreleased</span>'
+        : '';
     return `    <section class="release">
-      <div class="release-head"><h2>${version.beta.startsWith('beta.') ? `1.0.0-${version.beta}` : version.beta}</h2>${index === 0 ? '<span class="tag">latest</span>' : ''}<span class="date">${version.date}</span></div>
+      <div class="release-head"><h2>${displayVersion(version.beta)}</h2>${label}<span class="date">${isUnreleased ? 'in progress' : version.date}</span></div>
 ${groupHtml}
     </section>`;
   });
@@ -401,12 +427,12 @@ const updateDownload = async () => {
 };
 
 try {
-  await updateChangelog();
-} catch (error) {
-  console.error(`changelog update failed: ${error.message}`);
-}
-try {
   await updateDownload();
 } catch (error) {
   console.error(`download update failed: ${error.message}`);
+}
+try {
+  await updateChangelog();
+} catch (error) {
+  console.error(`changelog update failed: ${error.message}`);
 }
