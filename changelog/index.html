@@ -33,6 +33,9 @@
     .release h2{font-family:var(--font-heading);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
     .tag{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
     .tag.latest{border-color:var(--accent);background:var(--accent);color:#fff}
+    .tag.platform{background:var(--bg-soft);border-color:var(--line);color:var(--muted)}
+    .tag.mobile{color:var(--text)}
+    .tag.desktop{border-style:dashed}
     .date{font-size:.82rem;color:var(--muted)}
     .group{margin:18px 0 0}
     .group h3{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px;color:var(--muted);display:flex;align-items:center;gap:8px}
@@ -69,9 +72,20 @@
     <h1>Changelog</h1>
     <p class="lede">1.0.0 is in progress and has no tag or release date. 1.0.0-beta.10 is the current release. See <a href="/docs/whats-coming/">what is coming in 1.0.0</a> for the release notes.</p>
 
+    <!-- DESKTOP-CHANGELOG:START (kept outside AUTO-CHANGELOG: the feed is mobile-only) -->
+    <section class="release desktop">
+      <div class="release-head"><h2>Desktop</h2><span class="tag platform desktop">desktop</span><span class="tag">unreleased</span></div>
+      <div class="group"><h3>Status</h3><ul>
+        <li>the desktop port is in private development and is not released</li>
+        <li>there is no desktop download, package, version tag or release date yet</li>
+        <li>public desktop notes land here when the port is ready</li>
+      </ul></div>
+    </section>
+    <!-- DESKTOP-CHANGELOG:END -->
+
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.0</h2><span class="tag">unreleased</span><span class="date">in progress</span></div>
+      <div class="release-head"><h2>1.0.0</h2><span class="tag platform mobile">mobile</span><span class="tag">unreleased</span><span class="date">in progress</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>git.cafe registry fetches no longer carry a cache buster that returned 400</li>
         <li>restoring a backup reloads the app so in-memory stores cannot overwrite the restored files</li>
@@ -92,7 +106,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.10</h2><span class="tag">latest</span><span class="date">2026-12-07</span></div>
+      <div class="release-head"><h2>1.0.0-beta.10</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-07</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>downloads are checked against the local file at startup and at play time, and a missing or partial file clears the offline badge and offers a re-download</li>
         <li>the media service survives teardown without the artwork executor crash</li>
@@ -122,7 +136,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.9</h2><span class="date">2026-12-06</span></div>
+      <div class="release-head"><h2>1.0.0-beta.9</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-06</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>album, artist and search views show one clear message and a retry button when a provider fails</li>
         <li>the downloads drawer keeps its last row above the Android gesture bar</li>
@@ -139,7 +153,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.8.2</h2><span class="date">2026-12-05</span></div>
+      <div class="release-head"><h2>1.0.0-beta.8.2</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-05</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>failed downloads persist across restarts and can be retried or dismissed</li>
       </ul></div>
@@ -150,7 +164,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.8.1</h2><span class="date">2026-12-05</span></div>
+      <div class="release-head"><h2>1.0.0-beta.8.1</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-05</span></div>
       <div class="group added"><h3>Added</h3><ul>
         <li>plugins and themes load from git.cafe first, with github as the fallback</li>
         <li>release builds are mirrored to git.cafe and github, and publishing one publishes the other</li>
@@ -158,7 +172,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.8</h2><span class="date">2026-12-05</span></div>
+      <div class="release-head"><h2>1.0.0-beta.8</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-05</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>one broken plugin can no longer block startup, and album deep links wait for plugins to load</li>
         <li>marketplace themes, toasts and plugin styles now render on Android; the WebView was dropping runtime stylesheets</li>
@@ -173,7 +187,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.7</h2><span class="date">2026-12-04</span></div>
+      <div class="release-head"><h2>1.0.0-beta.7</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-04</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>imported local files start playing immediately and no longer fall back to a provider song with the same title</li>
         <li>playback no longer stays silent after a track change, and logs can be saved to Documents/sonarium-logs with an opt-in toggle</li>
@@ -198,7 +212,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.6</h2><span class="date">2026-12-04</span></div>
+      <div class="release-head"><h2>1.0.0-beta.6</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-04</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>notification, lock screen, bluetooth and headset transport controls now drive the webview player, the media session mirrors the real playing state, and unplugging headphones pauses playback</li>
         <li>a fresh install seeds a metadata and a streaming plugin, so search and playback work without opening the plugin store first</li>
@@ -225,7 +239,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.5</h2><span class="date">2026-12-03</span></div>
+      <div class="release-head"><h2>1.0.0-beta.5</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-03</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>the seek slider now draws a visible track, played fill and thumb</li>
         <li>the search view no longer repeats its heading and query subtitle above the results</li>
@@ -239,7 +253,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.4</h2><span class="date">2026-12-03</span></div>
+      <div class="release-head"><h2>1.0.0-beta.4</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-03</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>notification artwork is decoded with bounds and sample size so pressing play no longer crashes</li>
         <li>the local stream server sends files in bounded chunks with http range support so offline music no longer crashes</li>
@@ -262,7 +276,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.3</h2><span class="date">2026-12-02</span></div>
+      <div class="release-head"><h2>1.0.0-beta.3</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-02</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>failed hls streams go through stream recovery, decode failures get one in-place attempt and remaining errors surface as playback errors</li>
         <li>release builds allow cleartext http only for 127.0.0.1 and localhost so the local stream proxy can start</li>
@@ -273,7 +287,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.2</h2><span class="date">2026-12-02</span></div>
+      <div class="release-head"><h2>1.0.0-beta.2</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-02</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>the artist bio header gets a retry button and its test is repointed at the sound store</li>
         <li>sonarium labels are restored in the android manifest and strings after a rebase dropped them</li>
@@ -289,7 +303,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.1</h2><span class="date">2026-12-02</span></div>
+      <div class="release-head"><h2>1.0.0-beta.1</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-02</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>queue errors show the real reason instead of a generic badge</li>
         <li>local file playback, artwork and metadata extraction are fixed</li>
