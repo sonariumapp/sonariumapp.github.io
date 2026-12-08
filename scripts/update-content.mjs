@@ -114,6 +114,9 @@ const renderChangelog = (entries) => {
   );
   const currentNumber = current?.number ?? versions[0]?.number;
 
+  // The changelog feed comes from the mobile app, so every generated entry is mobile.
+  const platform = '<span class="tag platform mobile">mobile</span>';
+
   const sections = versions.map((version) => {
     const groupsByType = new Map();
     for (const entry of version.items) {
@@ -157,7 +160,7 @@ ${groupsByType
         ? '<span class="tag">unreleased</span>'
         : '';
     return `    <section class="release">
-      <div class="release-head"><h2>${displayVersion(version.beta)}</h2>${label}<span class="date">${isUnreleased ? 'in progress' : version.date}</span></div>
+      <div class="release-head"><h2>${displayVersion(version.beta)}</h2>${platform}${label}<span class="date">${isUnreleased ? 'in progress' : version.date}</span></div>
 ${groupHtml}
     </section>`;
   });
