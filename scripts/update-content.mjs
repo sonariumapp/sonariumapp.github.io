@@ -95,6 +95,9 @@ const renderChangelog = (entries) => {
     }))
     .sort((a, b) => b.number - a.number);
 
+  // The changelog feed comes from the mobile app, so every generated entry is mobile.
+  const platform = '<span class="tag platform mobile">mobile</span>';
+
   const sections = versions.map((version, index) => {
     const groupsByType = new Map();
     for (const entry of version.items) {
@@ -131,7 +134,7 @@ ${groupsByType
       )
       .join('\n');
     return `    <section class="release">
-      <div class="release-head"><h2>${version.beta.startsWith('beta.') ? `1.0.0-${version.beta}` : version.beta}</h2>${index === 0 ? '<span class="tag">latest</span>' : ''}<span class="date">${version.date}</span></div>
+      <div class="release-head"><h2>${version.beta.startsWith('beta.') ? `1.0.0-${version.beta}` : version.beta}</h2>${platform}${index === 0 ? '<span class="tag">latest</span>' : ''}<span class="date">${version.date}</span></div>
 ${groupHtml}
     </section>`;
   });
