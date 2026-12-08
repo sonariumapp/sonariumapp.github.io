@@ -50,6 +50,7 @@
               <li><a href="#is-sonarium-free">Is Sonarium free?</a></li>
               <li><a href="#does-it-track-me">Does it track me?</a></li>
               <li><a href="#why-does-it-need-internet">Why does it need internet?</a></li>
+              <li><a href="#why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</a></li>
               <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
               <li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li>
               <li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li>
@@ -61,6 +62,7 @@
               <li><a href="#is-there-an-ios-version">Is there an iOS version?</a></li>
             </ul></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
         </div>
@@ -95,6 +97,7 @@
               <li><a href="#is-sonarium-free">Is Sonarium free?</a></li>
               <li><a href="#does-it-track-me">Does it track me?</a></li>
               <li><a href="#why-does-it-need-internet">Why does it need internet?</a></li>
+              <li><a href="#why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</a></li>
               <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
               <li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li>
               <li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li>
@@ -106,6 +109,7 @@
               <li><a href="#is-there-an-ios-version">Is there an iOS version?</a></li>
             </ul></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
         </div>
@@ -133,6 +137,14 @@ and stats stay on the device.</p>
 <p>Because it is a streaming player. The app talks to the Nuclear-related metadata
 and streaming APIs to search, resolve stream URLs, fetch lyrics, and check for
 updates. The yt-dlp helper binary is downloaded once. Local files work offline.</p>
+<h2 id="why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</h2>
+<p>They were removed on purpose. P2P/LAN sync duplicated Jam&#39;s listener and kept
+peer state for a feature that does not help one phone. Spotify account sync
+needed cookies or a loopback OAuth handoff, which breaks the no-accounts rule.
+Stream verification sent artist, title and a generated ID to a third-party
+mapping service. The self-updater, SponsorBlock, telemetry, wrapped stats, MCP
+and LSP are gone for the same kind of reason: less attack surface, no hidden
+accounts or external lookups. See <a href="/docs/removed-features/">Removed features</a>.</p>
 <h2 id="will-it-be-on-f-droid">Will it be on F-Droid?</h2>
 <p>Planned, not yet. F-Droid builds everything from source, so the build has to be
 reproducible from their infrastructure first. See

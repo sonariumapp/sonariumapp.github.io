@@ -19,7 +19,8 @@ const pages = [
   { file: 'Sonarium-Jam.md', slug: 'sonarium-jam', title: 'Sonarium Jam', group: 'using', description: 'Control playback from another device.' },
   { file: 'API.md', slug: 'api', title: 'HTTP API', group: 'using', description: 'The Jam API, pairing and endpoints.' },
   { file: 'FAQ.md', slug: 'faq', title: 'FAQ', group: 'reference', description: 'Short answers to common questions.' },
-  { file: 'Security-Model.md', slug: 'security-model', title: 'Security model', group: 'reference', description: 'What was removed and why.' },
+  { file: 'Security-Model.md', slug: 'security-model', title: 'Security model', group: 'reference', description: 'The trust boundary and what it enforces.' },
+  { file: 'Removed-Features.md', slug: 'removed-features', title: 'Removed features', group: 'reference', description: 'What was removed from upstream and why.' },
   { file: 'Roadmap.md', slug: 'roadmap', title: 'Roadmap', group: 'reference', description: 'Where Sonarium goes next.' },
 ];
 

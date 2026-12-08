@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Removed features — Sonarium Docs</title>
+  <meta name="description" content="What was removed from upstream and why.">
+  <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
+</head>
+<body>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/docs/">Docs</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </div></nav>
+  <main class="docs-page">
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/removed-features/" class="active" aria-current="page">Removed features</a>
+            <ul class="docs-subnav">
+              <li><a href="#p2p-and-lan-sync">P2P and LAN sync</a></li>
+              <li><a href="#spotify-account-sync">Spotify account sync</a></li>
+              <li><a href="#stream-verification">Stream verification</a></li>
+              <li><a href="#sponsorblock">SponsorBlock</a></li>
+              <li><a href="#self-updater-and-in-app-apk-install">Self-updater and in-app APK install</a></li>
+              <li><a href="#telemetry-wrapped-stats-and-vibe-cards">Telemetry, wrapped stats and vibe cards</a></li>
+              <li><a href="#mcp-and-lsp">MCP and LSP</a></li>
+              <li><a href="#desktop-services">Desktop services</a></li>
+              <li><a href="#what-this-is-not">What this is not</a></li>
+            </ul></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/removed-features/" class="active" aria-current="page">Removed features</a>
+            <ul class="docs-subnav">
+              <li><a href="#p2p-and-lan-sync">P2P and LAN sync</a></li>
+              <li><a href="#spotify-account-sync">Spotify account sync</a></li>
+              <li><a href="#stream-verification">Stream verification</a></li>
+              <li><a href="#sponsorblock">SponsorBlock</a></li>
+              <li><a href="#self-updater-and-in-app-apk-install">Self-updater and in-app APK install</a></li>
+              <li><a href="#telemetry-wrapped-stats-and-vibe-cards">Telemetry, wrapped stats and vibe cards</a></li>
+              <li><a href="#mcp-and-lsp">MCP and LSP</a></li>
+              <li><a href="#desktop-services">Desktop services</a></li>
+              <li><a href="#what-this-is-not">What this is not</a></li>
+            </ul></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Removed features</span></div>
+      <header class="docs-article-head">
+        <h1>Removed features</h1>
+        <p class="docs-lede">What was removed from upstream and why.</p>
+      </header>
+<p>Sonarium keeps the Nuclear engine and the parts that make listening better on
+Android. It does not carry every upstream surface. This page records what was
+removed and why. The file-level boundary is in the repository&#39;s
+<code>docs/fork-boundary.md</code>.</p>
+<h2 id="p2p-and-lan-sync">P2P and LAN sync</h2>
+<p>Removed in beta.6, together with the LAN sync server and its pairing flow. The
+server let two devices replicate library and queue state over the local
+network. It duplicated Jam&#39;s pairing and listener surface, kept peer state and
+token material around, and did not improve listening on one phone. Jam stays
+for remote control, not for library replication.</p>
+<h2 id="spotify-account-sync">Spotify account sync</h2>
+<p>Removed. It needed account cookies or a loopback OAuth handoff, which breaks the
+no-accounts rule and adds a credential path to a music player. Public Spotify
+playlists can still be imported read-only by URL.</p>
+<h2 id="stream-verification">Stream verification</h2>
+<p>Removed, including the third-party mapping service. The check sent artist,
+title and a generated author ID to an external service on every track. It was a
+privacy leak and unreliable. The app now retries candidates and resolves a
+fresh URL on 403 or stale streams, with the local host blocklist.</p>
+<h2 id="sponsorblock">SponsorBlock</h2>
+<p>Removed. It looked up segments per track on an external service. The local host
+blocklist covers ad and tracker hosts without a per-track third-party call.</p>
+<h2 id="self-updater-and-in-app-apk-install">Self-updater and in-app APK install</h2>
+<p>Removed. There is no updater plugin, no updater artifact and no APK installer
+bridge. Updates come from the signed release page, Obtainium or F-Droid. An app
+that can silently replace itself is a much larger attack surface.</p>
+<h2 id="telemetry-wrapped-stats-and-vibe-cards">Telemetry, wrapped stats and vibe cards</h2>
+<p>Removed. No analytics, crash reporting or server-side listening profile.
+History and stats stay on the device.</p>
+<h2 id="mcp-and-lsp">MCP and LSP</h2>
+<p>Not ported. Desktop and LLM developer surfaces with no mobile listening value,
+and extra dependencies and code paths to maintain and secure.</p>
+<h2 id="desktop-services">Desktop services</h2>
+<p>MPD, Discord Rich Presence, the Windows mixer and desktop media controls remain
+in the inherited tree, but they compile for desktop and are never initialized on
+Android.</p>
+<h2 id="what-this-is-not">What this is not</h2>
+<p>This is not a claim that upstream is bad. Nuclear is the engine and the upstream
+we sync from; playback, resolver, plugin and security fixes still flow in
+selectively. The removals are product and threat-model decisions for a private,
+account-free Android player.</p>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/security-model/">
+          <span>Previous</span>
+          <strong>Security model</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/roadmap/">
+          <span>Next</span>
+          <strong>Roadmap</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
+    })();
+  </script>
+</body>
+</html>

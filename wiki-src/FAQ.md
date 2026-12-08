@@ -19,6 +19,16 @@ Because it is a streaming player. The app talks to the Nuclear-related metadata
 and streaming APIs to search, resolve stream URLs, fetch lyrics, and check for
 updates. The yt-dlp helper binary is downloaded once. Local files work offline.
 
+## Why are P2P sync, Spotify sync and stream verification gone?
+
+They were removed on purpose. P2P/LAN sync duplicated Jam's listener and kept
+peer state for a feature that does not help one phone. Spotify account sync
+needed cookies or a loopback OAuth handoff, which breaks the no-accounts rule.
+Stream verification sent artist, title and a generated ID to a third-party
+mapping service. The self-updater, SponsorBlock, telemetry, wrapped stats, MCP
+and LSP are gone for the same kind of reason: less attack surface, no hidden
+accounts or external lookups. See [Removed features](/docs/removed-features/).
+
 ## Will it be on F-Droid?
 
 Planned, not yet. F-Droid builds everything from source, so the build has to be
