@@ -21,6 +21,7 @@ const pages = [
   { file: 'FAQ.md', slug: 'faq', title: 'FAQ', group: 'reference', description: 'Short answers to common questions.' },
   { file: 'Security-Model.md', slug: 'security-model', title: 'Security model', group: 'reference', description: 'The trust boundary and what it enforces.' },
   { file: 'Removed-Features.md', slug: 'removed-features', title: 'Removed features', group: 'reference', description: 'What was removed from upstream and why.' },
+  { file: 'Whats-Coming.md', slug: 'whats-coming', title: "What's coming in 1.0.0", group: 'reference', description: 'The 1.0.0 release, still in progress.' },
   { file: 'Roadmap.md', slug: 'roadmap', title: 'Roadmap', group: 'reference', description: 'Where Sonarium goes next.' },
 ];
 

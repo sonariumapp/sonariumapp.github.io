@@ -3,6 +3,11 @@
 In order of intent, not in order of promises. This is a hobby-scale project,
 and things move when they move.
 
+## 1.0.0
+
+The next Android release is 1.0.0. It is in progress and has no tag or release
+date. See [what is coming in 1.0.0](/docs/whats-coming/) for the release notes.
+
 ## Native app
 
 The current app is a Tauri WebView UI over a Rust core. The plan is a fully
