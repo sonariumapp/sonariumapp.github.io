@@ -1,9 +1,10 @@
 # sonarium
 
-sonarium is an android music player built on the nuclear backend and api
+sonarium is a mobile and desktop first music player. local files, downloads,
+playlists, lyrics, plugins. built on the nuclear backend and api
 ecosystem. same idea, rebuilt for phones.
 
-a mobile first music player for android. local files, downloads, playlists,
+the android app is the current release. local files, downloads, playlists,
 lyrics, plugins.
 
 - **android first.** a flat phone ui, a foreground media service and webview
