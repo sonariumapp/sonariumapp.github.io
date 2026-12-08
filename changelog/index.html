@@ -71,7 +71,28 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.0-beta.10</h2><span class="tag">latest</span><span class="date">2026-12-07</span></div>
+      <div class="release-head"><h2>1.0.0</h2><span class="tag">latest</span><span class="date">2026-12-08</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>git.cafe registry fetches no longer carry a cache buster that returned 400</li>
+        <li>restoring a backup reloads the app so in-memory stores cannot overwrite the restored files</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>encrypted local backups with argon2id and aes-256-gcm for settings, playlists, queue, favorites, downloads metadata and history</li>
+        <li>a privacy dashboard shows the last local requests and strict offline mode blocks non-loopback requests at the plugin and app api boundaries</li>
+        <li>an experimental native media3 queue window plays contiguous resolved tracks gaplessly behind <code>core.playback.nativeAudio</code></li>
+        <li>the native engine mirrors the 5-band eq, bass boost and loudness onto the android audio session</li>
+        <li>public spotify playlists can be imported by url without an account</li>
+        <li>release builds publish a sha256 file, a release manifest and sigstore provenance</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>settings category shortcuts show icons above their labels</li>
+        <li>installed plugins compile in a small parallel pool at startup</li>
+        <li>the plugin registry audit checks icons and pinned hashes in ci</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.0-beta.10</h2><span class="date">2026-12-07</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>downloads are checked against the local file at startup and at play time, and a missing or partial file clears the offline badge and offers a re-download</li>
         <li>the media service survives teardown without the artwork executor crash</li>
