@@ -64,9 +64,17 @@ const fetchFirst = async (label, sources) => {
 
 const betaOf = (entry) => {
   const tag = (entry.tags ?? []).find((tag) =>
-    /^beta\.\d+(?:\.\d+)?$/.test(tag.label ?? ''),
+    /^(?:beta\.\d+(?:\.\d+)?|\d+\.\d+\.\d+)$/.test(tag.label ?? ''),
   );
   return tag?.label ?? null;
+};
+
+const versionNumber = (label) => {
+  if (label.startsWith('beta.')) {
+    return Number(label.slice('beta.'.length));
+  }
+  const [major, minor, patch] = label.split('.').map(Number);
+  return 1000 + major * 100 + (minor || 0) * 10 + (patch || 0);
 };
 
 const renderChangelog = (entries) => {
@@ -83,7 +91,7 @@ const renderChangelog = (entries) => {
       beta,
       items,
       date: items.map((item) => item.date).sort().at(-1),
-      number: Number(beta.replace('beta.', '')),
+      number: versionNumber(beta),
     }))
     .sort((a, b) => b.number - a.number);
 
@@ -123,7 +131,7 @@ ${groupsByType
       )
       .join('\n');
     return `    <section class="release">
-      <div class="release-head"><h2>1.0.0-${version.beta}</h2>${index === 0 ? '<span class="tag">latest</span>' : ''}<span class="date">${version.date}</span></div>
+      <div class="release-head"><h2>${version.beta.startsWith('beta.') ? `1.0.0-${version.beta}` : version.beta}</h2>${index === 0 ? '<span class="tag">latest</span>' : ''}<span class="date">${version.date}</span></div>
 ${groupHtml}
     </section>`;
   });
