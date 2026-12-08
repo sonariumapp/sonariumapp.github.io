@@ -42,6 +42,9 @@ deezer dashboard. apk releases are on
 [gitcafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
 [github](https://github.com/sonariumapp/sonarium/releases). no f-droid yet.
 
+a desktop port is in progress, built on the nuclear desktop codebase. it is not
+available yet and there is no release date.
+
 ## upstream
 
 we track nuclear selectively. see

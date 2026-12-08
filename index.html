@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sonarium</title>
-  <meta name="description" content="Sonarium is an Android-only fork of Nuclear. A mobile-first music player with a Media3 media session and an experimental native engine, local files, downloads, lyrics, plugins, and no telemetry.">
+  <meta name="description" content="Sonarium is an Android music player built on Nuclear, with a desktop port in progress. Mobile-first, with a Media3 media session and an experimental native engine, local files, downloads, lyrics, plugins, and no telemetry.">
   <meta property="og:title" content="Sonarium">
-  <meta property="og:description" content="An Android-only fork of Nuclear. Mobile-first, private, fast.">
+  <meta property="og:description" content="An Android music player built on Nuclear, with a desktop port in progress. Mobile-first, private, no telemetry.">
   <meta property="og:image" content="https://sonariumapp.github.io/og-card.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -197,6 +197,23 @@
     .download-panel .btn-secondary { background: transparent; color: #fff; border-color: #fff; box-shadow: 4px 4px 0 rgba(0,0,0,0.35); }
     .download-panel .btn-secondary:hover, .download-panel .btn-secondary:active { transform: translate(4px, 4px); box-shadow: none; }
 
+    .platforms { margin-top: 22px; }
+    .platforms h3 {
+      font-family: var(--font-heading); font-weight: 800;
+      font-size: 1.1rem; letter-spacing: -0.02em; margin-bottom: 10px;
+    }
+    .platform-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .platform {
+      display: flex; align-items: baseline; gap: 8px;
+      border: 2px solid var(--line); border-radius: var(--radius);
+      background: var(--bg-card); padding: 8px 12px;
+    }
+    .platform-name { font-weight: 700; }
+    .platform-state { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .platform.is-unavailable { border-style: dashed; }
+    .platform.is-unavailable .platform-name { color: var(--muted); }
+    .platform-note { color: var(--muted); font-size: 0.9rem; margin-top: 10px; max-width: 62ch; }
+
     .faq { display: grid; gap: 10px; max-width: 900px; }
     details {
       background: var(--bg-card); border: 2px solid var(--line);
@@ -265,7 +282,7 @@
     <div class="wrap hero-grid">
       <div>
         <h1>Sonarium</h1>
-        <p class="lede">A mobile first music player for Android. Local files, downloads, playlists, lyrics, plugins.</p>
+        <p class="lede">A mobile first music player for Android. Local files, downloads, playlists, lyrics, plugins. A desktop port is in progress.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/download/">Download Sonarium</a>
           <a class="btn btn-secondary" href="https://git.cafe/sonariumapp/sonarium">Source</a>
@@ -326,6 +343,20 @@
           <a class="btn btn-secondary" href="https://git.cafe/sonariumapp/sonarium/releases">Latest Release</a>
         </div>
       </div>
+      <div class="platforms">
+        <h3>Platforms</h3>
+        <div class="platform-row">
+          <div class="platform">
+            <span class="platform-name">Android</span>
+            <span class="platform-state">available now</span>
+          </div>
+          <div class="platform is-unavailable">
+            <span class="platform-name">Desktop</span>
+            <span class="platform-state">coming soon</span>
+          </div>
+        </div>
+        <p class="platform-note">a desktop port is in progress, built on the nuclear desktop codebase. it is not available yet. see the <a href="/docs/roadmap/">roadmap</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -343,6 +374,10 @@
         <details>
           <summary>Where does the music come from?</summary>
           <p>Nuclear backends and APIs, plus local files and downloads.</p>
+        </details>
+        <details>
+          <summary>Is there a desktop version?</summary>
+          <p>Not yet. A desktop port is in progress, built on the nuclear desktop codebase.</p>
         </details>
         <details>
           <summary>Does it track me?</summary>

@@ -23,6 +23,12 @@ when the app changes in a way users can see (f-droid live, new flavor,
 new feature), update the bullets here in the same commit.
 
 
+## platforms
+
+the site covers the android app. a desktop port is in progress and is listed as
+coming soon, with no download link.
+
+
 ## content updates
 
 `node scripts/update-content.mjs` regenerates the changelog from the app's

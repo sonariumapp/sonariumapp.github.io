@@ -76,6 +76,11 @@ Credit belongs to nukeop and Nuclear contributors.
 
 Yes. See [Building](/docs/building/).
 
+## Is there a desktop version?
+
+Not yet. A desktop port is in progress, built on the nuclear desktop codebase.
+There is no download and no release date.
+
 ## Is there an iOS version?
 
-No. Android only.
+No. Android for now.

@@ -48,6 +48,7 @@ to be reproducible on their infrastructure first. There is no date promised.
   services.
 - **Waydroid:** expected to work, but treat it as untested until someone
   reports otherwise.
+- **Desktop:** not available yet. A port is in progress.
 
 ## First run
 

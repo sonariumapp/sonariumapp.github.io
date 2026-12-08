@@ -50,6 +50,7 @@
             <li><a href="/docs/roadmap/" class="active" aria-current="page">Roadmap</a>
             <ul class="docs-subnav">
               <li><a href="#native-app">Native app</a></li>
+              <li><a href="#desktop">Desktop</a></li>
               <li><a href="#two-distributions">Two distributions</a></li>
               <li><a href="#beta-releases">Beta releases</a></li>
               <li><a href="#jam-hardening">Jam hardening</a></li>
@@ -88,6 +89,7 @@
             <li><a href="/docs/roadmap/" class="active" aria-current="page">Roadmap</a>
             <ul class="docs-subnav">
               <li><a href="#native-app">Native app</a></li>
+              <li><a href="#desktop">Desktop</a></li>
               <li><a href="#two-distributions">Two distributions</a></li>
               <li><a href="#beta-releases">Beta releases</a></li>
               <li><a href="#jam-hardening">Jam hardening</a></li>
@@ -116,8 +118,11 @@ plugin ideas, same data model. The WebView version is not a detour. It is the
 working baseline that defines what the native app has to beat.</p>
 <p>Keeping the Nuclear backend also keeps the selective upstream sync relevant. We
 take playback, resolver, plugin, and security fixes from Nuclear and skip
-desktop-only work. See
+desktop-only work in the android app. See
 <a href="https://git.cafe/sonariumapp/sonarium/blob/HEAD/docs/upstream-sync-policy.md">the upstream sync policy</a>.</p>
+<h2 id="desktop">Desktop</h2>
+<p>A desktop port is in progress, built on the nuclear desktop codebase. It is not
+available yet and there is no release date.</p>
 <h2 id="two-distributions">Two distributions</h2>
 <p>The current single release APK will split into two:</p>
 <ul>
@@ -145,7 +150,6 @@ LAN. Keep it off on shared Wi-Fi, and revoke devices you no longer use.</p>
 <li>telemetry, ever</li>
 <li>AI features, LLM integrations, chatbots</li>
 <li>app store distribution</li>
-<li>desktop support beyond what the fork inherited. Android only.</li>
 </ul>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-prev" href="/docs/security-model/">

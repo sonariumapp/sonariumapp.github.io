@@ -12,8 +12,13 @@ working baseline that defines what the native app has to beat.
 
 Keeping the Nuclear backend also keeps the selective upstream sync relevant. We
 take playback, resolver, plugin, and security fixes from Nuclear and skip
-desktop-only work. See
+desktop-only work in the android app. See
 [the upstream sync policy](https://git.cafe/sonariumapp/sonarium/blob/HEAD/docs/upstream-sync-policy.md).
+
+## Desktop
+
+A desktop port is in progress, built on the nuclear desktop codebase. It is not
+available yet and there is no release date.
 
 ## Two distributions
 
@@ -48,4 +53,3 @@ LAN. Keep it off on shared Wi-Fi, and revoke devices you no longer use.
 - telemetry, ever
 - AI features, LLM integrations, chatbots
 - app store distribution
-- desktop support beyond what the fork inherited. Android only.
