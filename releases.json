@@ -3,8 +3,8 @@
   "tag": "v1.0.0",
   "apkName": "sonarium-1.0.0.apk",
   "apkUrl": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.0/sonarium-1.0.0.apk",
-  "size": null,
-  "sha256": null,
+  "size": 93759800,
+  "sha256": "7ca966267e17e74cf4ff772d985733f2e077dd90e199c730116b6e3506f0971b",
   "publishedAt": null,
   "pageUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.0",
   "gitcafe": {
