@@ -8,8 +8,8 @@
   "publishedAt": "2026-12-09T00:24:33Z",
   "pageUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.0",
   "gitcafe": {
-    "releaseUrl": "https://git.cafe/sonariumapp/sonarium/releases/tag/v1.0.0",
-    "apkUrl": "https://git.cafe/sonariumapp/sonarium/releases/tag/v1.0.0"
+    "releaseUrl": null,
+    "apkUrl": null
   },
   "github": {
     "releaseUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.0",

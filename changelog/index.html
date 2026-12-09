@@ -85,8 +85,9 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.0</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-08</span></div>
+      <div class="release-head"><h2>1.0.0</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-09</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>playback falls back to youtube when the active streaming provider returns 401 or 403, so a dead provider no longer blocks the track</li>
         <li>git.cafe registry fetches no longer carry a cache buster that returned 400</li>
         <li>restoring a backup reloads the app so in-memory stores cannot overwrite the restored files</li>
       </ul></div>
