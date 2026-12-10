@@ -1,24 +1,24 @@
 {
-  "version": "1.0.0",
-  "tag": "v1.0.0",
-  "apkName": "sonarium-1.0.0.apk",
-  "apkUrl": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.0/sonarium-1.0.0.apk",
-  "size": 93759800,
-  "sha256": "7ca966267e17e74cf4ff772d985733f2e077dd90e199c730116b6e3506f0971b",
-  "publishedAt": "2026-12-09T00:24:33Z",
-  "pageUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.0",
+  "version": "1.0.1",
+  "tag": "v1.0.1",
+  "apkName": "sonarium-1.0.1.apk",
+  "apkUrl": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.1/sonarium-1.0.1.apk",
+  "size": 94869284,
+  "sha256": "cd2ad64e92a21aebe79e357dd8df9fdd654f6420c91cf7d91631c0d7ca3d0ef4",
+  "publishedAt": "2026-12-10T14:26:22Z",
+  "pageUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.1",
   "gitcafe": {
     "releaseUrl": null,
     "apkUrl": null
   },
   "github": {
-    "releaseUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.0",
-    "apkUrl": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.0/sonarium-1.0.0.apk"
+    "releaseUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.1",
+    "apkUrl": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.1/sonarium-1.0.1.apk"
   },
   "mirrors": [
     {
       "name": "GitHub",
-      "url": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.0/sonarium-1.0.0.apk"
+      "url": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.1/sonarium-1.0.1.apk"
     }
   ]
 }
