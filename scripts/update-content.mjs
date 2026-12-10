@@ -77,7 +77,7 @@ const versionNumber = (label) => {
   return 1000 + major * 100 + (minor || 0) * 10 + (patch || 0);
 };
 
-const renderChangelog = (entries) => {
+const renderChangelog = (entries, publishedVersion = null) => {
   const groups = new Map();
   for (const entry of entries) {
     const beta = betaOf(entry);
@@ -97,8 +97,11 @@ const renderChangelog = (entries) => {
 
   // The changelog feed comes from the mobile app, so every generated entry is mobile.
   const platform = '<span class="tag platform mobile">mobile</span>';
+  const publishedNumber = publishedVersion
+    ? versionNumber(publishedVersion)
+    : null;
 
-  const sections = versions.map((version, index) => {
+  const sections = versions.map((version) => {
     const groupsByType = new Map();
     for (const entry of version.items) {
       const type =
@@ -133,8 +136,14 @@ ${groupsByType
       </ul></div>`,
       )
       .join('\n');
+    const status =
+      publishedVersion && version.beta === publishedVersion
+        ? '<span class="tag">latest</span>'
+        : publishedNumber !== null && version.number > publishedNumber
+          ? '<span class="tag">unreleased</span>'
+          : '';
     return `    <section class="release">
-      <div class="release-head"><h2>${version.beta.startsWith('beta.') ? `1.0.0-${version.beta}` : version.beta}</h2>${platform}${index === 0 ? '<span class="tag">latest</span>' : ''}<span class="date">${version.date}</span></div>
+      <div class="release-head"><h2>${version.beta.startsWith('beta.') ? `1.0.0-${version.beta}` : version.beta}</h2>${platform}${status}<span class="date">${version.date}</span></div>
 ${groupHtml}
     </section>`;
   });
@@ -196,7 +205,7 @@ ${mirrors
 </main></body></html>
 `;
 
-const updateChangelog = async () => {
+const updateChangelog = async (publishedVersion = null) => {
   const { source, data: entries } = await fetchFirst(
     'changelog',
     CHANGELOG_SOURCES,
@@ -210,7 +219,7 @@ const updateChangelog = async () => {
   if (startIndex === -1 || endIndex === -1) {
     throw new Error('changelog page is missing AUTO-CHANGELOG markers');
   }
-  const body = renderChangelog(entries);
+  const body = renderChangelog(entries, publishedVersion);
   const next = `${html.slice(0, startIndex + start.length)}\n${body}\n${html.slice(endIndex)}`;
   if (next !== html) {
     writeFileSync(page, next);
@@ -401,15 +410,17 @@ const updateDownload = async () => {
   console.log(
     `download points at ${data.tag} (${primary.name}, ${primary.source})`,
   );
+  return data.version;
 };
 
+let publishedVersion = null;
 try {
-  await updateChangelog();
-} catch (error) {
-  console.error(`changelog update failed: ${error.message}`);
-}
-try {
-  await updateDownload();
+  publishedVersion = await updateDownload();
 } catch (error) {
   console.error(`download update failed: ${error.message}`);
+}
+try {
+  await updateChangelog(publishedVersion);
+} catch (error) {
+  console.error(`changelog update failed: ${error.message}`);
 }
