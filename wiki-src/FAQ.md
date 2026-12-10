@@ -13,11 +13,25 @@ streams, lyrics, artwork, plugin and theme registry checks, and update checks.
 The built-in host blocklist drops known ad and tracker hosts. Listening history
 and stats stay on the device.
 
+## Is Sonarium a RAT or malware? Why did my antivirus warn me?
+
+No. Sonarium is an AGPL music player, not a remote access tool. It is not on
+the Play Store yet, so every sideloaded build triggers the same Play Protect
+"unknown app" prompt that F-Droid apps get. An antivirus can also flag a
+self-signed player that uses a WebView and a media service; that is a
+heuristic, not evidence.
+
+It does not request accessibility, device admin, overlay, SMS, contacts,
+location, camera or screen capture, and it has no remote shell or self-updater.
+The source and the APK hashes are public. See the [trust notes](https://github.com/sonariumapp/sonarium/blob/dev/docs/TRUST.md)
+for the permission table and the verification steps.
+
 ## Why does it need internet?
 
-Because it is a streaming player. The app talks to the Nuclear-related metadata
-and streaming APIs to search, resolve stream URLs, fetch lyrics, and check for
-updates. The yt-dlp helper binary is downloaded once. Local files work offline.
+Because it is a streaming player. The app talks to the metadata and streaming
+sources you enable to search, resolve stream URLs, fetch lyrics and artwork,
+and check the public plugin and theme registries. There is no update check and
+no self-updater. Local files work offline.
 
 ## Why are P2P sync, Spotify sync and stream verification gone?
 
@@ -49,8 +63,9 @@ Then check that the signature matches our release key:
 apksigner verify --print-certs sonarium-*.apk
 ```
 
-The certificate fingerprint should match across releases. Building from source
-skips the trust question entirely.
+The certificate fingerprint should match across releases:
+`c246983b70bf9958620ee8c2c4432d37909bdb63980ef600652831c3ced349d6`.
+Building from source skips the trust question entirely.
 
 ## Does it work with a VPN or proxy?
 

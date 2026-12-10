@@ -137,12 +137,18 @@ re-resolved with fresh candidates. The stale candidate list is thrown away
 entirely so recovery does not keep hitting the same dead URL.</p>
 <h2 id="audio-on-android">Audio on Android</h2>
 <p>By default, audio decodes in the WebView <code>&lt;audio&gt;</code> element. A foreground Media3
-service mirrors the session for the lock screen, notification, Bluetooth and
+service owns the system session for the lock screen, notification, Bluetooth and
 headset controls, and the widget.</p>
-<p><code>core.playback.nativeAudio</code> (off by default) switches audible playback to an
-ExoPlayer inside that service. It removes the WebView decode step but skips the
-WebView DSP, and it plays one item at a time. Making it the default is the 1.0.0
-audio workstream.</p>
+<p><code>core.playback.nativeAudio</code> switches audible playback to an ExoPlayer inside
+that service. It gives gapless advance through a native queue window, native
+audio focus and transport, and removes the WebView decode step. It skips the
+WebView DSP, so pick the engine that matches the track and the device.</p>
+<h2 id="lossless">Lossless streaming</h2>
+<p>The built-in Monochrome provider streams FLAC, including 24-bit / 96 kHz
+masters. Sonarium reads the FLAC STREAMINFO header before playback and shows the
+real bit depth and sample rate in the stream picker, next to the provider name.
+If a track has no lossless candidate, the picker falls through the other
+installed streaming providers instead of ending playback.</p>
 <h2 id="yt-dlp">yt-dlp</h2>
 <p>Provider plugins can resolve through the yt-dlp host the app exposes. The binary
 is not shipped inside the APK. On first need it is downloaded from the yt-dlp

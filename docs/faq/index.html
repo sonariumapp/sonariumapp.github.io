@@ -49,6 +49,7 @@
             <ul class="docs-subnav">
               <li><a href="#is-sonarium-free">Is Sonarium free?</a></li>
               <li><a href="#does-it-track-me">Does it track me?</a></li>
+              <li><a href="#is-sonarium-a-rat-or-malware">Is Sonarium a RAT or malware?</a></li>
               <li><a href="#why-does-it-need-internet">Why does it need internet?</a></li>
               <li><a href="#why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</a></li>
               <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
@@ -96,6 +97,7 @@
             <ul class="docs-subnav">
               <li><a href="#is-sonarium-free">Is Sonarium free?</a></li>
               <li><a href="#does-it-track-me">Does it track me?</a></li>
+              <li><a href="#is-sonarium-a-rat-or-malware">Is Sonarium a RAT or malware?</a></li>
               <li><a href="#why-does-it-need-internet">Why does it need internet?</a></li>
               <li><a href="#why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</a></li>
               <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
@@ -133,10 +135,22 @@
 streams, lyrics, artwork, plugin and theme registry checks, and update checks.
 The built-in host blocklist drops known ad and tracker hosts. Listening history
 and stats stay on the device.</p>
+<h2 id="is-sonarium-a-rat-or-malware">Is Sonarium a RAT or malware? Why did my antivirus warn me?</h2>
+<p>No. Sonarium is an AGPL music player, not a remote access tool. It is not on
+the Play Store yet, so every sideloaded build triggers the same Play Protect
+&#34;unknown app&#34; prompt that F-Droid apps get. An antivirus can also flag a
+self-signed player that uses a WebView and a media service; that is a heuristic,
+not evidence.</p>
+<p>It does not request accessibility, device admin, overlay, SMS, contacts,
+location, camera or screen capture, and it has no remote shell or self-updater.
+The source and the APK hashes are public. The permission table and verification
+steps are in the
+<a href="https://github.com/sonariumapp/sonarium/blob/master/docs/wiki/TRUST.md">trust notes</a>.</p>
 <h2 id="why-does-it-need-internet">Why does it need internet?</h2>
-<p>Because it is a streaming player. The app talks to the Nuclear-related metadata
-and streaming APIs to search, resolve stream URLs, fetch lyrics, and check for
-updates. The yt-dlp helper binary is downloaded once. Local files work offline.</p>
+<p>Because it is a streaming player. The app talks to the metadata and streaming
+sources you enable to search, resolve stream URLs, and fetch lyrics and artwork.
+It also checks the public plugin and theme registries. There is no update check
+and no self-updater. Local files work offline.</p>
 <h2 id="why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</h2>
 <p>They were removed on purpose. P2P/LAN sync duplicated Jam&#39;s listener and kept
 peer state for a feature that does not help one phone. Spotify account sync
