@@ -374,15 +374,36 @@ const updateDownload = async () => {
     return;
   }
 
-  const { release, primary } = picked;
+  const { release } = picked;
+  let primary = picked.primary;
+  // GitCafe can hold a draft while GitHub is already published; a 404 there
+  // must not become the site's download button.
+  const reachable = async (url) => {
+    try {
+      const response = await fetch(url, {
+        method: 'HEAD',
+        redirect: 'follow',
+        signal: AbortSignal.timeout(15000),
+      });
+      return response.ok;
+    } catch {
+      return false;
+    }
+  };
+  if (primary.source === 'git.cafe' && !(await reachable(primary.url))) {
+    const github = release.assets.find((asset) => asset.source === 'github');
+    if (github) {
+      primary = github;
+    }
+  }
   const mirrors = [];
   for (const asset of release.assets) {
-    if (!mirrors.some((mirror) => mirror.url === asset.url)) {
-      mirrors.push({
-        name: asset.source === 'git.cafe' ? 'GitCafe' : 'GitHub',
-        url: asset.url,
-      });
-    }
+    if (mirrors.some((mirror) => mirror.url === asset.url)) continue;
+    if (!(await reachable(asset.url))) continue;
+    mirrors.push({
+      name: asset.source === 'git.cafe' ? 'GitCafe' : 'GitHub',
+      url: asset.url,
+    });
   }
 
   const data = {
@@ -393,7 +414,10 @@ const updateDownload = async () => {
     size: primary.size,
     sha256: primary.sha256,
     publishedAt: release.publishedAt,
-    pageUrl: release.pages['git.cafe'] ?? release.pages.github,
+    pageUrl:
+      primary.source === 'github'
+        ? release.pages.github
+        : (release.pages['git.cafe'] ?? release.pages.github),
     gitcafe: {
       releaseUrl: release.pages['git.cafe'] ?? null,
       apkUrl: release.assets.find((asset) => asset.source === 'git.cafe')?.url ?? null,

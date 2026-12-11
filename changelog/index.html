@@ -85,7 +85,24 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.1</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-10</span></div>
+      <div class="release-head"><h2>1.0.2</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-11</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>settings is full-bleed behind the system bars, plugin store metadata is readable, and the artwork is larger</li>
+        <li>theme mode only offers light on themes that ship a light palette</li>
+        <li>android 8.1 is the floor; performance mode defaults on below android 10</li>
+        <li>performance mode flattens shadows, gradients and motion, and now wins over theme gradients</li>
+        <li>end of queue pauses at zero so play restarts the track, and a single-item queue stops instead of looping</li>
+        <li>a failed stream falls through the other installed streaming providers instead of ending playback, and the picker shows lossless, codec and bitrate</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>spotify and apple music themes, a spotify light palette, and apple word-by-word lyrics</li>
+        <li>archive.org joins the signed registry and prefers flac</li>
+        <li>native monochrome lossless streams without the downloaded plugin: source picker, turnstile session and flac mapping verified on the phone</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.1</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-10</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>youtube playback resolves through the newpipe extractor and the visionos client, which is not throttled</li>
         <li>monochrome metadata skips the legacy redirect and caches responses for five minutes</li>
