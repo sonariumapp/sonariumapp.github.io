@@ -1,14 +1,15 @@
 # sonarium
 
-sonarium is a mobile and desktop first music player. local files, downloads,
-playlists, lyrics, plugins. built on the nuclear backend and api
-ecosystem. same idea, rebuilt for phones.
+sonarium is an android-first music player with native audio and lossless
+flac streaming. local files, downloads, playlists, lyrics and plugins, built
+on the nuclear backend and api ecosystem.
 
 the android app is the current release. local files, downloads, playlists,
 lyrics, plugins.
 
-- **android first.** a flat phone ui, a foreground media service and webview
-  audio with local eq and replaygain.
+- **native audio and lossless.** a media3/exoplayer engine with a gapless
+  queue window and native audio focus, plus monochrome flac up to 24-bit /
+  96 khz with the real depth and rate in the stream picker.
 - **your music.** local files, offline downloads, playlists, lyrics and
   plugins. scan music already on the phone.
 - **plugins and themes.** store-only installs on android, reviewed before they
