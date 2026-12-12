@@ -3,13 +3,13 @@
   "tag": "v1.0.3",
   "apkName": "sonarium-1.0.3.apk",
   "apkUrl": "https://github.com/sonariumapp/sonarium/releases/download/v1.0.3/sonarium-1.0.3.apk",
-  "size": 94989394,
-  "sha256": "cdf6de72a21d23463944cecc882330ce4ac38d026a400d2d19efe5d6adba3d6a",
-  "publishedAt": "2026-12-12T21:17:51.093Z",
+  "size": 95029648,
+  "sha256": "c8de8eee5ebcb785ec8821cc0610bb0def54ccf5a6c70c57a36252a4a5b4ac79",
+  "publishedAt": "2026-12-12T23:07:21.487Z",
   "pageUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.3",
   "gitcafe": {
     "releaseUrl": "https://git.cafe/sonariumapp/sonarium/releases/tag/v1.0.3",
-    "apkUrl": "https://git.cafe/api/repos/sonariumapp/sonarium/releases/release_01m9p1th2dfdvbx6ywffegb4pv/assets/relasset_01m9p1th88fzysh042qj6m593g/download"
+    "apkUrl": "https://git.cafe/api/repos/sonariumapp/sonarium/releases/release_01m9p857b9fwb9e5mj5r7frhq0/assets/relasset_01m9p857vtfexr0pvcxb48p141/download"
   },
   "github": {
     "releaseUrl": "https://github.com/sonariumapp/sonarium/releases/tag/v1.0.3",

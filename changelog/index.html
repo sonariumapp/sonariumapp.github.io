@@ -85,8 +85,13 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.3</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-12</span></div>
+      <div class="release-head"><h2>1.0.3</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-13</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>native monochrome playback streams directly from the provider instead of the loopback proxy, removing stutter and the long start delay on high-bitrate flac</li>
+        <li>audio effects are created only when active, screen-off playback holds a network wake mode, and bluetooth or usb route changes rebuild the dsp without a glitch</li>
+        <li>next and previous keep the current track audible until the next source resolves, and a transient empty queue no longer stops the media service</li>
+        <li>monochrome matching weighs duration and version tags so remixes, live cuts and covers are not chosen over the real track</li>
+        <li>duplicate monochrome recordings are collapsed into one picker entry</li>
         <li>the native player mirrors play/pause changes back to the interface, so a restored session shows the correct transport state</li>
         <li>background audio keeps playing when android reclaims the activity; only leaving the task stops the service</li>
         <li>the now playing source label names the provider that is actually streaming, including monochrome, soundcloud and youtube</li>
@@ -99,6 +104,7 @@
         <li>a track blocked on the active source falls back to the other installed streaming sources before showing an error</li>
       </ul></div>
       <div class="group improved"><h3>Improved</h3><ul>
+        <li>tighter search timeouts and a failure cache stop a slow provider search from stacking retries</li>
         <li>the cloudflare playback check follows the active theme, reports verifying and retry states, and completes or cancels within 45 seconds</li>
         <li>playback errors now show a retry affordance instead of leaving a silent loading state</li>
       </ul></div>
