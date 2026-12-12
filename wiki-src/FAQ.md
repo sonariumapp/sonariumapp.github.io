@@ -73,6 +73,18 @@ Yes. Streams resolve over normal HTTP(S) requests and yt-dlp, and there is no
 telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy in an Android
 per-app VPN setup is fine.
 
+## What if an artist is blocked in my country?
+
+Sonarium keeps several sources, and a track that the active source cannot
+serve falls through to the other streaming sources you have installed. That
+covers the common case where one catalogue is missing a creator in your
+region but another has it.
+
+If every configured source is blocked, import the album or track as a local
+file; local playback never touches a provider. Sonarium does not ship a VPN or
+proxy and does not bypass a provider's geo-block by itself, but the app works
+normally when you route it through your own VPN or per-app proxy.
+
 ## Are plugins and themes safe?
 
 Plugins are store-only on Android, pinned by SHA-256, and reviewed. Community

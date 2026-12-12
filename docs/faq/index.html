@@ -55,6 +55,7 @@
               <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
               <li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li>
               <li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li>
+              <li><a href="#what-if-an-artist-is-blocked-in-my-country">What if an artist is blocked in my country?</a></li>
               <li><a href="#are-plugins-and-themes-safe">Are plugins and themes safe?</a></li>
               <li><a href="#is-jam-open-to-anyone-on-my-network">Is Jam open to anyone on my network?</a></li>
               <li><a href="#why-is-it-called-sonarium-if-it-is-based-on-nuclear">Why is it called Sonarium if it is based on Nuclear?</a></li>
@@ -103,6 +104,7 @@
               <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
               <li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li>
               <li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li>
+              <li><a href="#what-if-an-artist-is-blocked-in-my-country">What if an artist is blocked in my country?</a></li>
               <li><a href="#are-plugins-and-themes-safe">Are plugins and themes safe?</a></li>
               <li><a href="#is-jam-open-to-anyone-on-my-network">Is Jam open to anyone on my network?</a></li>
               <li><a href="#why-is-it-called-sonarium-if-it-is-based-on-nuclear">Why is it called Sonarium if it is based on Nuclear?</a></li>
@@ -176,6 +178,15 @@ Building from source skips the trust question entirely.</p>
 <p>Yes. Streams resolve over normal HTTP(S) requests and yt-dlp, and there is no
 telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy in an Android
 per-app VPN setup is fine.</p>
+<h2 id="what-if-an-artist-is-blocked-in-my-country">What if an artist is blocked in my country?</h2>
+<p>Sonarium keeps several sources, and a track that the active source cannot
+serve falls through to the other streaming sources you have installed. That
+covers the common case where one catalogue is missing a creator in your
+region but another has it.</p>
+<p>If every configured source is blocked, import the album or track as a local
+file; local playback never touches a provider. Sonarium does not ship a VPN or
+proxy and does not bypass a provider&#39;s geo-block by itself, but the app works
+normally when you route it through your own VPN or per-app proxy.</p>
 <h2 id="are-plugins-and-themes-safe">Are plugins and themes safe?</h2>
 <p>Plugins are store-only on Android, pinned by SHA-256, and reviewed. Community
 plugins and themes go through the checked registries in

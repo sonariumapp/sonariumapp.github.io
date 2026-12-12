@@ -9,7 +9,9 @@ When a queue item needs to play:
 2. Local files and blob or data URLs play directly.
 3. Otherwise the active streaming provider plugin is asked for candidates.
 4. Candidates are tried in order. One that fails is dropped and the next is
-   tried. If all fail, the item errors out.
+   tried. If the active source has nothing playable (region block, licensing
+   gap or a removed upload), the other installed streaming sources are asked
+   before the item errors out.
 5. Only one resolution runs at a time. Picking a new track aborts the old
    resolution and cleans up the abandoned item's state.
 
