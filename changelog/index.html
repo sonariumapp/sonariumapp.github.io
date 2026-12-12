@@ -87,6 +87,7 @@
     <section class="release">
       <div class="release-head"><h2>1.0.3</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-13</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>bluetooth and cast route changes no longer pause playback through the noisy broadcast</li>
         <li>native monochrome playback streams directly from the provider instead of the loopback proxy, removing stutter and the long start delay on high-bitrate flac</li>
         <li>audio effects are created only when active, screen-off playback holds a network wake mode, and bluetooth or usb route changes rebuild the dsp without a glitch</li>
         <li>next and previous keep the current track audible until the next source resolves, and a transient empty queue no longer stops the media service</li>
