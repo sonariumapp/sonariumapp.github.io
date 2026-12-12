@@ -85,7 +85,27 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.2</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-11</span></div>
+      <div class="release-head"><h2>1.0.3</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-12</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>the native player mirrors play/pause changes back to the interface, so a restored session shows the correct transport state</li>
+        <li>background audio keeps playing when android reclaims the activity; only leaving the task stops the service</li>
+        <li>the now playing source label names the provider that is actually streaming, including monochrome, soundcloud and youtube</li>
+        <li>a stuck monochrome resolution can no longer leave a queue item loading forever; retries back off and release the item</li>
+        <li>flac bit depth is read from both camelcase and snakecase payloads</li>
+        <li>android 8.1 and 9 downloads and backup exports request the legacy write permission</li>
+        <li>dark-only themes reject a light-mode override from the theme control</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>a track blocked on the active source falls back to the other installed streaming sources before showing an error</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>the cloudflare playback check follows the active theme, reports verifying and retry states, and completes or cancels within 45 seconds</li>
+        <li>playback errors now show a retry affordance instead of leaving a silent loading state</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.2</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-11</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>settings is full-bleed behind the system bars, plugin store metadata is readable, and the artwork is larger</li>
         <li>theme mode only offers light on themes that ship a light palette</li>
