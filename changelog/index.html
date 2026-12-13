@@ -85,7 +85,33 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.3</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-13</span></div>
+      <div class="release-head"><h2>1.0.4</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-13</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>the next track is prefetched while the current one plays, and a cached candidate is reused, so next and auto-advance no longer wait for a provider round trip</li>
+        <li>the native stall watchdog only fires after ten seconds without new data, so a slow flac stream is not swapped for another provider and a seek during buffering does not look like a stall</li>
+        <li>restored android tracks resolve only after the user presses play, so a cold start no longer opens the monochrome challenge</li>
+        <li>a verified local download wins over a cached remote url, and pressing play on a loading or failed track no longer starts a second resolve</li>
+        <li>a dismissed monochrome playback check is not retried, 404 is final, and 429 or 5xx back off for eight seconds with two attempts</li>
+        <li>short provider previews are rejected for full-length tracks, and a monochrome pick that is a different same-length sibling track is refused instead of playing the wrong recording</li>
+        <li>strict offline blocks monochrome search, session, pick, probe and report before they reach the kotlin http client</li>
+        <li>the flac header read is capped at 64 bytes and metadata starts before the pick, so a cdn that ignores range cannot load a whole file into memory</li>
+        <li>a clean install selects monochrome instead of a soundcloud preview, including when the metadata plugin advertises another streamer</li>
+        <li>the battery exemption prompt re-reads its state when the drawer opens or the app returns</li>
+        <li>low-ram devices auto-enable performance mode once, decode 384 px artwork and keep a smaller native buffer; lan access defaults to off</li>
+        <li>signed media urls are reduced to the host in logs, the document language follows the locale, and the file provider only exposes the app pictures directory</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>a new sonarium theme built from the site palette, in light and dark</li>
+        <li>hide slop, on by default: hides ai-generated tracks, ai covers and suno or udio uploads from search and recommendations</li>
+        <li>the freedroidwarn google developer verification notice is shown once per app version</li>
+      </ul></div>
+      <div class="group improved"><h3>Thanks</h3><ul>
+        <li>Jecka (<a href="https://github.com/jecka22lr">github.com/jecka22lr</a>) for reviewing the playback and monochrome paths and helping find and fix the bugs in this release.</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.3</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-13</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>bluetooth and cast route changes no longer pause playback through the noisy broadcast</li>
         <li>native monochrome playback streams directly from the provider instead of the loopback proxy, removing stutter and the long start delay on high-bitrate flac</li>
