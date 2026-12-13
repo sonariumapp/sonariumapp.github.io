@@ -62,6 +62,7 @@
               <li><a href="#can-i-build-it-myself">Can I build it myself?</a></li>
               <li><a href="#is-there-a-desktop-version">Is there a desktop version?</a></li>
               <li><a href="#is-there-an-ios-version">Is there an iOS version?</a></li>
+              <li><a href="#what-is-the-google-developer-verification-warning">What is the Google developer verification warning?</a></li>
             </ul></li>
             <li><a href="/docs/security-model/">Security model</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
@@ -111,6 +112,7 @@
               <li><a href="#can-i-build-it-myself">Can I build it myself?</a></li>
               <li><a href="#is-there-a-desktop-version">Is there a desktop version?</a></li>
               <li><a href="#is-there-an-ios-version">Is there an iOS version?</a></li>
+              <li><a href="#what-is-the-google-developer-verification-warning">What is the Google developer verification warning?</a></li>
             </ul></li>
             <li><a href="/docs/security-model/">Security model</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
@@ -212,6 +214,16 @@ Credit belongs to nukeop and Nuclear contributors.</p>
 There is no download and no release date.</p>
 <h2 id="is-there-an-ios-version">Is there an iOS version?</h2>
 <p>No. Android for now.</p>
+<h2 id="what-is-the-google-developer-verification-warning">What is the Google developer verification warning?</h2>
+<p>Starting in 2026/2027 Google will require every developer to submit personal
+identity details before an app can run on a certified Android device with Play
+Services. Sonarium uses the
+<a href="https://github.com/woheller69/FreeDroidWarn">FreeDroidWarn</a> library to show
+that notice once per app version, with links to the alternatives.</p>
+<p>The practical options are: use a free Android system without Play Services
+(LineageOS, /e/OS, CalyxOS, GrapheneOS), remove Play Services if it is a system
+app, or keep installing apps over ADB. A device without Play Services, like
+LineageOS, is not subject to the certified-device requirement.</p>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-prev" href="/docs/api/">
           <span>Previous</span>
