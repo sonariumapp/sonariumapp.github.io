@@ -85,6 +85,35 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
+      <div class="release-head"><h2>1.0.5</h2><span class="tag platform mobile">mobile</span><span class="tag">unreleased</span><span class="date">2026-12-15</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>the UI no longer shows a false playing state when a background foreground-service start is denied; native start failures emit paused and unconfirmed play requests revert safely without cancelling delayed focus</li>
+        <li>style-src keeps its explicit inline-style policy without conflicting with Tauri's style nonce injection, restoring inline layout and toast styles and clearing the WebView console</li>
+        <li>backup restore validates and migrates the history database before replacing live files, swaps the live SQLite pool safely, clears stale WAL/SHM sidecars, rejects malformed, truncated, duplicate or backslash archives, and snapshots WAL state under concurrent writes</li>
+        <li>SSRF hardening now rejects IPv4-mapped, numeric IPv4 and tunnel IPv6 forms, filters mixed public/private DNS answers, revalidates redirects across all native clients and runs the stream proxy through the same URL validator</li>
+        <li>rapid skipping keeps the previous source audible, coalesces queue persistence and provider resolution around the chosen track, and prefetches two upcoming tracks; auto-advance stays immediate</li>
+        <li>native Media3 service hardened background/focus recovery, pending playback, queue cleanup, strict-offline artwork loading and JNI/WebView navigation guards</li>
+        <li>cancelled or removed items can no longer start later, recovery retries the failed provider with fresh candidates, single-item repeat-all loops correctly, and shuffle order/play-next survive restarts</li>
+        <li>native play/pause state events are no longer echoed back as commands, preventing quick resume from being cancelled by a stale pause</li>
+        <li>download cancellation, clear-all, queueing and metadata writes are serialized behind run tokens so stale work cannot resurrect or corrupt newer state</li>
+        <li>backup restore reloads immediately under an operation lock, route params are encoded safely for IDs with special characters, and empty search arrays no longer render empty tabs</li>
+        <li>invalid locales fall back to English, missing locale keys are filled, mobile settings/dialogs are localized, the settings scroll spy no longer crashes, and textarea settings use a real multiline textarea</li>
+        <li>downloads, now playing and stream switcher sheets expose dialog semantics, and dashboard albums, mixes, history and top artists respect Hide Slop with translated labels</li>
+        <li>native HTTP clients reject private-network, DNS-rebinding and unsafe redirect targets, bound response sizes, redact signed URLs and restrict Jam from reading or changing protected settings</li>
+        <li>plugin directories enforce separator-safe confinement, backup archives validate entry limits and allowed paths, and the native service validates bridge state and foreground lifecycles</li>
+        <li>sonarium pauses when another app takes audio focus, including ads and videos, and resumes once that audio finishes</li>
+        <li>system media button and lock screen pauses update the in-app playback icon immediately, and a buffer underrun no longer pauses the track</li>
+        <li>downloads win over prefetched remote URLs, prefetch skips downloaded tracks, and stream recovery keeps the current position and tries the provider that actually failed</li>
+        <li>stream retry, failure memo, abort handling and queue shuffle races no longer leave tracks loading or overwrite a fresher order</li>
+        <li>stream start skips the extra header probe and rejects track pages from the URL, cutting provider resolution latency</li>
+        <li>usb headphones or speaker disconnects pause cleanly and release audio focus instead of leaving a delayed resume behind</li>
+        <li>the Hide Slop and Performance mode toggles now persist and take effect, and the AI music filter catches more generated upload patterns</li>
+        <li>a corrupt settings file or a failed plugin registry read no longer leaves the app on the startup skeleton</li>
+        <li>HTTP redirects are re-checked against strict offline, adblock and private-network rules, signed URLs are kept out of errors and logs, and the challenge WebView no longer allows mixed content</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
       <div class="release-head"><h2>1.0.4</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-13</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>the native stall watchdog only fires after ten seconds without new data, so a slow flac stream is not swapped for another provider and a seek during buffering does not look like a stall</li>
