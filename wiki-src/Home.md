@@ -5,9 +5,9 @@ nuclear-mobile fork. Same idea, rebuilt for phones.
 
 - **android first.** A Tauri WebView UI with a Media3 media session for the
   notification, lock screen and widget. The native Media3 engine is the default
-  player on Android in the 1.0.5 tree; the WebView player remains available
-  when `playback.nativeAudio` is off. See [Playback](/docs/playback/).
-- **1.0.5 (in preparation).** Native Media3 default with audio focus handling,
+  player on Android; the WebView player remains available when
+  `playback.nativeAudio` is off. See [Playback](/docs/playback/).
+- **1.0.5.** Native Media3 default with audio focus handling,
   synced system controls and native DSP, per-launch stream proxy token,
   strict-offline artwork filtering, plugin `["none"]` default-deny capability
   mode, safer backup restore and Monochrome wrong-version reporting.
@@ -43,18 +43,19 @@ nuclear-mobile fork. Same idea, rebuilt for phones.
 
 ## status
 
-1.0.4 is the current published release: prefetched next tracks, a native stall
-watchdog, a clean install selecting Monochrome, strict offline for Monochrome,
-low-RAM mode, LAN access off by default, the Sonarium theme and Hide Slop. New
-Android installs seed the default plugin stack when online: Monochrome,
-SoundCloud and YouTube for sound, Spotify metadata with Apple artwork, and the
-Deezer dashboard. APK releases are on
-[GitCafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
+1.0.5 is the current published release (2026-12-16): native Media3 by default
+with native DSP and position restore, a per-launch token on the local stream
+proxy, strict-offline artwork filtering, validated backup restore, enforced
+plugin capabilities with legacy compatibility, faster Monochrome starts with
+challenge recovery and wrong-version reporting, and stream picker
+error/retry/cross-source actions. 1.0.4 added next-track prefetch, the native
+stall watchdog, a clean install selecting Monochrome, low-RAM mode, LAN access
+off by default, the Sonarium theme and Hide Slop. New Android installs seed the
+default plugin stack when online: Monochrome, SoundCloud and YouTube for sound,
+Spotify metadata with Apple artwork, and the Deezer dashboard. APK releases are
+on [GitCafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
 [GitHub](https://github.com/sonariumapp/sonarium/releases). No F-Droid yet.
-
-1.0.5 is in preparation on `dev` with the hardening and native playback changes
-listed in [Roadmap](/docs/roadmap/). Desktop builds stay private and are not
-published.
+Desktop builds stay private and are not published.
 
 ## upstream
 

@@ -3,10 +3,10 @@
 In order of intent, not in order of promises. This is a hobby-scale project,
 and things move when they move.
 
-## 1.0.5 - hardening and native playback polish (in preparation)
+## 1.0.5 - hardening and native playback polish
 
-The 1.0.5 tree is unreleased at the time of writing. It focuses on trust and
-reliability rather than new surface area:
+Released on 2026-12-16. It focused on trust and reliability rather than new
+surface area:
 
 - Native Media3 is the default audible engine with native DSP: EQ, bass boost,
   loudness, preamp, playback speed/pitch, ReplayGain and limiter; DSP bypass
@@ -63,8 +63,8 @@ itself.
 
 ## Stable releases
 
-1.0.0 shipped in December 2026. 1.0.4 is the current published release and
-1.0.5 is in preparation. Patch releases follow the same signing key, so they
+1.0.0 shipped in December 2026. 1.0.5 is the current published release
+(2026-12-16). Patch releases follow the same signing key, so they
 upgrade in place. Hotfixes are patch releases with a short changelog; a
 published version is never replaced again.
 
