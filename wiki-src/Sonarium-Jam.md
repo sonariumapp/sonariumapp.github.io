@@ -6,7 +6,8 @@ queue, search, and lyrics.
 
 ## Enable and pair
 
-1. Open **Settings → Integrations → Jam** and enable it.
+1. Open **Settings → Integrations → Jam** and enable it. The settings page shows
+   the remote URL and the API URL.
 2. Open the QR button in the top bar. The QR contains the Jam URL and a short
    pairing code.
 3. Scan it, or open the URL and enter the 6-digit code. The browser receives a
@@ -15,7 +16,8 @@ queue, search, and lyrics.
    popover at any time.
 
 The server binds one of the ports 4120–4129 and serves the app at the root and
-the API under `/api/v1`. The old `/api` paths remain as aliases.
+the API under `/api/v1`. The old `/api` paths remain as aliases. The pairing
+code is regenerated when the server starts.
 
 ## Authentication
 

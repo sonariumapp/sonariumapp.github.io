@@ -1,20 +1,27 @@
 # Plugins
 
-Sonarium keeps Nuclear's plugin model: a plugin is a zip with a manifest,
-TypeScript source, and a SHA-256 pin in the registry.
+Sonarium keeps Nuclear's plugin model: a plugin is a zip with a manifest and
+source, pinned by a SHA-256 in the registry.
 
-## Install flow
+## How it works
 
-1. The store fetches the registry from `sonariumapp/sonarium-plugins`.
+When you install a plugin:
+
+1. The store reads `plugins.json` and `plugins.json.sig` from
+   `sonariumapp/sonarium-plugins`, fetched from GitCafe first with raw GitHub
+   as the fallback so registry changes land within minutes instead of sitting
+   in a CDN cache for half a day. The registry is verified with a pinned
+   Ed25519 signature.
 2. The zip is downloaded into app-private storage under `plugins/.downloads`.
-3. The SHA-256 is compared with the registry entry. A mismatch refuses the
-   install.
-4. The zip is extracted, registered, and compiled with esbuild inside the
-   WebView.
+3. The SHA-256 is computed and compared with the registry entry. A mismatch
+   refuses the install.
+4. The zip is extracted, registered in your local plugin registry, and
+   compiled with esbuild wasm inside the WebView.
 5. The compiled module is evaluated with the plugin API injected.
 
-Plugins can register metadata, streaming, lyrics, dashboard, playlist, and
-discovery providers, plus custom views, widgets, and navigation entries.
+Plugins can register metadata, streaming, lyrics, dashboard, playlist and
+discovery providers, plus custom views, widgets, navigation entries, settings
+and playback hooks. The SDK types live in `@nuclearplayer/plugin-sdk`.
 
 ## Registry and community plugins
 
@@ -22,11 +29,52 @@ The app reads `sonariumapp/sonarium-plugins`. That registry ships only
 mobile-capable entries, hides desktop-only plugins, and merges the community
 registry from
 [sonarium-community-plugins](https://git.cafe/sonariumapp/sonarium-community-plugins).
+An entry without a version, download URL and SHA-256 cannot be installed from
+the store.
 
 Community submissions are built and checked in that repo: manifest, categories
 and permissions, forbidden native and browser APIs, esbuild bundle, size limits,
 and the SHA-256 of the exact zip. Passing CI is not automatic acceptance. A
 maintainer still reviews the code.
+
+## Permissions
+
+Plugins declare capabilities in `package.json` under `nuclear.permissions`. As
+of the 1.0.5 tree the host enforces them; they are no longer informational.
+
+- `network` or `network:*` allows unrestricted network access through
+  `api.Http.fetch`.
+- `network:api.example.com,*.cover.example` scopes network access to those
+  hosts. Loopback is always allowed for the local stream server; ports are
+  ignored.
+- Domain grants: `library`, `history`, `favorites`, `playlists`, `downloads`,
+  `storage`, `credentials`, `shell`. `history:read` is treated as `history`.
+- A missing or empty `permissions` list is legacy: all capabilities are allowed
+  and a warning is logged. Existing registry plugins serialize
+  `"permissions": []`, so treating empty as default-deny broke their network
+  and playback access.
+- `"permissions": ["none"]` opts into default-deny (no network, no guarded
+  domain grants). A new plugin that wants the strict model declares `none` or
+  its explicit capability list.
+
+`api.Ytdlp` needs unrestricted `network`; a host-scoped plugin is denied.
+
+Enforcement lives in `createPluginAPI`, which wraps the hosts:
+
+- `api.Http` checks the network policy before the strict-offline gate.
+- `api.History`, `api.Favorites`, `api.Playlists` and `api.Shell` require their
+  domain grant.
+- `api.Settings.getGlobal` / `setGlobal` require `storage` and cannot touch
+  another plugin's `plugin.<id>.*` namespace.
+- Unknown permissions are ignored for grants and reported as manifest warnings.
+- A denied call throws `PluginCapabilityError` with `plugin-capability-denied`
+  and logs the plugin id.
+
+The sandbox still blocks the raw bridge, storage and global fetch; capability
+grants are a second, independent layer. Plugins still run as compiled
+JavaScript in the WebView realm with shadowed globals, so this is containment,
+not isolation: a malicious plugin is close to app compromise. The installed
+plugin card shows the declared permissions.
 
 ## Write a plugin
 
@@ -39,15 +87,14 @@ npm run validate
 
 The scaffold lives in `template/`. Use `api.Http.fetch` for network access. Raw
 `fetch`, Tauri APIs, Node builtins, `eval`, cookies, and web storage are
-rejected by CI. The SDK types live in `@nuclearplayer/plugin-sdk`.
+rejected by CI. On Android plugins are store-only; load a plugin from a local
+path only in development on desktop. Custom views should fit a 392 px Android
+viewport. Test on a phone, not only in a desktop window.
 
-Custom views should fit a 392 px Android viewport. Test on a phone, not only in
-a desktop window.
+See [the security model](/docs/security-model/) and
+[the HTTP API](/docs/api/) for the host boundary.
 
 ## Updates
 
 Plugin auto-update is on by default and goes through the same download and hash
 check. The registry is pinned and mobile-filtered.
-
-See [the security model](/docs/security-model/) and
-[the HTTP API](/docs/api/) for the host boundary.

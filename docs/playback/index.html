@@ -40,7 +40,9 @@
               <li><a href="#stream-resolution">Stream resolution</a></li>
               <li><a href="#expiry">Expiry</a></li>
               <li><a href="#recovery">Recovery</a></li>
+              <li><a href="#loopback-proxy">Loopback proxy</a></li>
               <li><a href="#audio-on-android">Audio on Android</a></li>
+              <li><a href="#lossless">Lossless</a></li>
               <li><a href="#yt-dlp">yt-dlp</a></li>
             </ul></li>
             <li><a href="/docs/plugins/">Plugins</a></li>
@@ -54,6 +56,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -79,7 +82,9 @@
               <li><a href="#stream-resolution">Stream resolution</a></li>
               <li><a href="#expiry">Expiry</a></li>
               <li><a href="#recovery">Recovery</a></li>
+              <li><a href="#loopback-proxy">Loopback proxy</a></li>
               <li><a href="#audio-on-android">Audio on Android</a></li>
+              <li><a href="#lossless">Lossless</a></li>
               <li><a href="#yt-dlp">yt-dlp</a></li>
             </ul></li>
             <li><a href="/docs/plugins/">Plugins</a></li>
@@ -93,6 +98,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -109,11 +115,13 @@
         <h1>Playback</h1>
         <p class="docs-lede">How a track gets from a search result to sound on Android.</p>
       </header>
+<p>How a track goes from a search result to sound on Android.</p>
 <h2 id="stream-resolution">Stream resolution</h2>
 <p>When a queue item needs to play:</p>
 <ol>
 <li>If the track was downloaded already, it plays from the local stream server
-over loopback. No network is involved.</li>
+over loopback. No network is involved. Downloads win over prefetched or
+cached remote streams.</li>
 <li>Local files and blob or data URLs play directly.</li>
 <li>Otherwise the active streaming provider plugin is asked for candidates.</li>
 <li>Candidates are tried in order. One that fails is dropped and the next is
@@ -123,6 +131,11 @@ before the item errors out.</li>
 <li>Only one resolution runs at a time. Picking a new track aborts the old
 resolution and cleans up the abandoned item&#39;s state.</li>
 </ol>
+<p>The next track is prefetched while the current one plays, and cached head
+candidates are reused, so next and auto-advance no longer wait for a full
+provider round trip. The stream picker shows resolving and error states with
+retries, cross-source search and a <strong>Wrong version</strong> action for Monochrome and
+other provider plugins.</p>
 <h2 id="expiry">Expiry</h2>
 <p>Stream URLs from YouTube and similar providers are temporary. Two checks decide
 whether a candidate is stale:</p>
@@ -134,25 +147,82 @@ that timestamp minus a 60-second margin.</li>
 </ul>
 <p>Expired candidates are re-resolved instead of replayed.</p>
 <h2 id="recovery">Recovery</h2>
-<p>If playback dies with a 403 or a media element error, the queue item is
-re-resolved with fresh candidates. The stale candidate list is thrown away
-entirely so recovery does not keep hitting the same dead URL.</p>
+<p>If playback dies with a 403, a media element error or a fatal HLS error, the
+queue item is re-resolved with fresh candidates. The stale candidate list is
+thrown away entirely so recovery does not keep hitting the same dead URL. HLS
+streams that fail to decode get one in-place recovery attempt before the item
+is re-resolved.</p>
+<h2 id="loopback-proxy">Loopback proxy</h2>
+<p>Downloaded tracks and provider streams for the WebView engine are served from a
+local HTTP proxy on <code>127.0.0.1</code>. Its <code>/stream/</code>, <code>/local/</code> and <code>/media/</code> routes
+require the random 128-bit per-launch token query parameter returned by the
+<code>stream_server_token</code> command. The token is compared in constant time, and
+persisted local URLs are rebound to the current port and token after a restart.
+Release builds block cleartext HTTP for every host except <code>127.0.0.1</code> and
+<code>localhost</code>, exactly for this. Nothing else is allowed cleartext.</p>
+<p>Since 1.0.3 the native engine streams Monochrome directly from the provider
+(HTTPS, no CORS) instead of through the proxy; that removed the extra hop behind
+the FLAC stutter and the long start delay. Strict offline mode disables the
+direct native provider path so streams go back through the proxy&#39;s checks. HLS
+URLs still play directly in the WebView and are not covered by the proxy gate
+yet.</p>
 <h2 id="audio-on-android">Audio on Android</h2>
-<p>By default, audio decodes in the WebView <code>&lt;audio&gt;</code> element. A foreground Media3
-service mirrors the session for the lock screen, notification, Bluetooth and
-headset controls, and the widget.</p>
-<p><code>core.playback.nativeAudio</code> (off by default) switches audible playback to an
-ExoPlayer inside that service. It removes the WebView decode step but skips the
-WebView DSP, and it plays one item at a time. Making it the default is the 1.0.0
-audio workstream.</p>
+<p>On Android the native Media3/ExoPlayer path is the default:
+<code>core.playback.nativeAudio</code> is on by default. The foreground media service owns
+audible playback through ExoPlayer: a native queue window (current plus up to
+two resolved upcoming tracks) for gapless advance, native audio focus and
+transport. The WebView keeps the queue and the UI. Preamp, speed/pitch, EQ,
+bass, loudness, ReplayGain and limiter are applied natively; <strong>DSP bypass /
+external EQ</strong> neutralises the native chain. Output is non-exclusive Android
+audio and the WebView DSP stays bypassed on this path.</p>
+<p>With <code>core.playback.nativeAudio</code> off (or on non-Android builds) audio plays in
+the WebView: one hidden HTML5 <code>&lt;audio&gt;</code> element with HLS through hls.js/MSE,
+proxied streams through the app&#39;s own fMP4 media source pipeline, and local
+files directly. The Android media service still owns the media session
+(notification, lock screen, widget, transport actions and the noisy pause
+mirrored from WebView state), and the WebView DSP is active.</p>
+<p>1.0.5 native engine behaviour:</p>
+<ul>
+<li>15 second minimum / 50 second maximum buffer, 1.5 second start threshold,
+4 second rebuffer threshold, 6 MB target buffer, network wake mode for
+screen-off playback</li>
+<li>a stalled buffer (10 seconds without new buffered data) reports <code>stalled</code>
+and the item is re-resolved with a fresh URL</li>
+<li>audio focus pauses for other apps, including ads and videos, and resumes
+after they finish; media keys and lock-screen state stay in sync</li>
+<li>Bluetooth/cast route changes no longer pause through the
+<code>ACTION_AUDIO_BECOMING_NOISY</code> broadcast; a move back to a local speaker or a
+USB disconnect pauses cleanly and releases focus</li>
+<li>EQ, bass and loudness effects are created only when active and rebuilt after
+an audio-session change; next/previous keep the current track audible until
+the next source resolves; playback position saves per queue item and restores
+paused after restart, and a live native session is adopted after WebView or
+activity recreation</li>
+</ul>
+<p>Upcoming tracks are prefetched (two by 1.0.5) so next, auto-advance and the
+native lookahead window can start without waiting for a provider round trip.
+Downloads resolve from disk first and prefetch skips them.</p>
+<p>Either engine&#39;s output is still decoded and mixed by Android (non-exclusive).
+There is no bit-perfect claim and no sample-rate negotiation yet. USB DACs are
+detected and their route and sample rate are reported.</p>
+<h2 id="lossless">Lossless</h2>
+<p>The built-in Monochrome provider streams lossless FLAC, reported up to 24-bit /
+96 kHz. The stream picker shows the bit depth and sample rate reported by the
+Monochrome picker response when available (there is no separate FLAC header
+probe in 1.0.5). Matching weighs duration and version tags so a remix, live cut
+or cover is not chosen over the real track, duplicate recordings are collapsed,
+and track pages returned instead of audio are rejected by URL. Signed URLs and
+queries are not written to logs. A failed lossless candidate falls through to
+the other installed streaming providers.</p>
 <h2 id="yt-dlp">yt-dlp</h2>
-<p>Provider plugins can resolve through the yt-dlp host the app exposes. The binary
-is not shipped inside the APK. On first need it is downloaded from the yt-dlp
-nightly releases into the app&#39;s private data directory and verified against
-yt-dlp&#39;s published checksums and signing key before use. It re-checks on later
-launches and updates when needed.</p>
-<p>This is why the app needs internet even for things that might seem local, and
-why it works fine over a VPN or proxy.</p>
+<p>On desktop, provider plugins can resolve through the yt-dlp host the app
+exposes. The binary is not shipped inside the app; on first need it is downloaded
+from the yt-dlp nightly releases into the app&#39;s private data directory and
+verified against yt-dlp&#39;s published checksums and signing key before use.</p>
+<p>Android does not download or update yt-dlp: the built-in YouTube resolver uses
+native InnerTube/NewPipe inside the app and <code>ytdlp_ensure_installed</code> returns
+early. The app still needs internet for streaming and first-run plugin seeding,
+and works fine over a VPN or proxy.</p>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-prev" href="/docs/building/">
           <span>Previous</span>

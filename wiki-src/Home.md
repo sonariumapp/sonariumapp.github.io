@@ -1,54 +1,63 @@
 # sonarium
 
-sonarium is an android-first music player with native audio and lossless
-flac streaming. local files, downloads, playlists, lyrics and plugins, built
-on the nuclear backend and api ecosystem.
+Sonarium is an Android music player based on Nuclear by nukeop, through ivan's
+nuclear-mobile fork. Same idea, rebuilt for phones.
 
-the android app is the current release. local files, downloads, playlists,
-lyrics, plugins.
-
-- **native audio and lossless.** a media3/exoplayer engine with a gapless
-  queue window and native audio focus, plus monochrome flac up to 24-bit /
-  96 khz with the real depth and rate in the stream picker.
-- **your music.** local files, offline downloads, playlists, lyrics and
-  plugins. scan music already on the phone.
-- **plugins and themes.** store-only installs on android, reviewed before they
-  reach the curated registries.
-- **nuclear backend.** uses the nuclear backend and api packages. no unrelated
-  third-party services.
-- **private by default.** no telemetry, no tracking, no accounts, no google
-  play. a small host blocklist drops known ad and tracker requests.
-- **hardened.** no in-app apk sideloading, no p2p or spotify sync server,
-  scoped file access, and jam pairing with revocable tokens.
+- **android first.** A Tauri WebView UI with a Media3 media session for the
+  notification, lock screen and widget. The native Media3 engine is the default
+  player on Android in the 1.0.5 tree; the WebView player remains available
+  when `playback.nativeAudio` is off. See [Playback](/docs/playback/).
+- **1.0.5 (in preparation).** Native Media3 default with audio focus handling,
+  synced system controls and native DSP, per-launch stream proxy token,
+  strict-offline artwork filtering, plugin `["none"]` default-deny capability
+  mode, safer backup restore and Monochrome wrong-version reporting.
+- **lossless streaming.** Monochrome FLAC reported up to 24-bit / 96 kHz, with
+  the provider's reported depth and rate in the stream picker.
+- **your music.** Local files, offline downloads, playlists and lyrics.
+- **plugins.** Plugins work through the Sonarium plugin registry, which syncs
+  upstream Nuclear plugins and enforces declared capabilities.
+- **nuclear backend and APIs only.** No unrelated third-party services.
+- **private by default.** No telemetry, no tracking, no accounts, no Google
+  Play. A generated host blocklist drops known ad and tracker requests, and
+  strict offline mode blocks non-loopback requests at the app boundaries.
+- **hardened.** No in-app APK sideloading, no P2P or Spotify sync server,
+  scoped file access, token-protected local stream proxy and Jam pairing with
+  revocable tokens.
+- **AGPL-3.0-only.** Package `com.sonarium.app`.
+- **honest audio limits.** Android output remains non-exclusive and mixed by
+  Android; there is no bit-perfect claim.
 
 ## start here
 
-- [[installation]] get the apk
+- [[installation]] get the APK
 - [[building]] build it yourself
 - [[plugins]] install plugins or write your own
 - [[themes]] curated themes and the community route
 - [[sonarium-jam]] control the player from a browser
-- [[api]] the jam http api
-- [[playback]] stream resolution and playback
-- [[security-model]] what we removed and why
+- [[api]] the Jam HTTP API
+- [[playback]] stream resolution and native audio
+- [[security-model]] what was removed, hardened and why
+- [[trust]] antivirus warnings and verifying the APK
 - [[roadmap]] where this goes next
 - [[faq]]
 
 ## status
 
-beta.10 is the current release: a design pass on the dense mobile screens,
-download integrity, plugin icons, dual-ABI apks and an experimental native
-Media3 engine. new installs start with the default plugin stack: monochrome,
-soundcloud and youtube for sound, spotify metadata with apple artwork, and the
-deezer dashboard. apk releases are on
-[gitcafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
-[github](https://github.com/sonariumapp/sonarium/releases). no f-droid yet.
+1.0.4 is the current published release: prefetched next tracks, a native stall
+watchdog, a clean install selecting Monochrome, strict offline for Monochrome,
+low-RAM mode, LAN access off by default, the Sonarium theme and Hide Slop. New
+Android installs seed the default plugin stack when online: Monochrome,
+SoundCloud and YouTube for sound, Spotify metadata with Apple artwork, and the
+Deezer dashboard. APK releases are on
+[GitCafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
+[GitHub](https://github.com/sonariumapp/sonarium/releases). No F-Droid yet.
 
-a desktop port is in progress, built on the nuclear desktop codebase. it is not
-available yet and there is no release date.
+1.0.5 is in preparation on `dev` with the hardening and native playback changes
+listed in [Roadmap](/docs/roadmap/). Desktop builds stay private and are not
+published.
 
 ## upstream
 
-we track nuclear selectively. see
-[docs/upstream-sync-policy.md](https://git.cafe/sonariumapp/sonarium/blob/HEAD/docs/upstream-sync-policy.md)
+We track Nuclear selectively. See
+[docs/upstream-sync-policy.md](https://github.com/sonariumapp/sonarium/blob/dev/docs/upstream-sync-policy.md)
 in the app repo.

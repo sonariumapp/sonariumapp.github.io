@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trust — Sonarium Docs</title>
+  <meta name="description" content="Antivirus warnings, permissions and verifying the APK.">
+  <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
+</head>
+<body>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/docs/">Docs</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </div></nav>
+  <main class="docs-page">
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/" class="active" aria-current="page">Trust</a>
+            <ul class="docs-subnav">
+              <li><a href="#why-people-ask">Why people ask</a></li>
+              <li><a href="#what-sonarium-is">What Sonarium is</a></li>
+              <li><a href="#permissions-and-why">Permissions and why</a></li>
+              <li><a href="#where-the-network-goes">Where the network goes</a></li>
+              <li><a href="#the-apk-you-download">The APK you download</a></li>
+              <li><a href="#google-developer-verification">Google developer verification</a></li>
+              <li><a href="#if-an-antivirus-still-complains">If an antivirus still complains</a></li>
+              <li><a href="#what-we-do-not-do">What we do not do</a></li>
+            </ul></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/" class="active" aria-current="page">Trust</a>
+            <ul class="docs-subnav">
+              <li><a href="#why-people-ask">Why people ask</a></li>
+              <li><a href="#what-sonarium-is">What Sonarium is</a></li>
+              <li><a href="#permissions-and-why">Permissions and why</a></li>
+              <li><a href="#where-the-network-goes">Where the network goes</a></li>
+              <li><a href="#the-apk-you-download">The APK you download</a></li>
+              <li><a href="#google-developer-verification">Google developer verification</a></li>
+              <li><a href="#if-an-antivirus-still-complains">If an antivirus still complains</a></li>
+              <li><a href="#what-we-do-not-do">What we do not do</a></li>
+            </ul></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Trust</span></div>
+      <header class="docs-article-head">
+        <h1>Trust</h1>
+        <p class="docs-lede">Antivirus warnings, permissions and verifying the APK.</p>
+      </header>
+<p>Short answer: no. Sonarium is an AGPL music player, not a remote access tool.
+This page explains what it does, what it does not do, and how to check the APK
+yourself instead of trusting a warning dialog.</p>
+<h2 id="why-people-ask">Why people ask</h2>
+<p>Sonarium is not on the Play Store yet. Android therefore treats the APK as an
+unknown app, and Play Protect shows the same &quot;unsafe app blocked&quot; or &quot;app
+scanned&quot; prompt it shows for every sideloaded build, including F-Droid apps. An
+antivirus can also flag a self-signed, sideloaded player because it packs a
+WebView, a native media service, an adblock host list and a plugin loader.
+Those are heuristics, not evidence of a RAT.</p>
+<p>A real RAT needs things Sonarium does not have: accessibility service access,
+device admin, overlay windows, SMS or call access, contacts, location, screen
+capture, or a remote command server. The manifest below does not ask for any of
+them.</p>
+<h2 id="what-sonarium-is">What Sonarium is</h2>
+<ul>
+<li>A fork of Nuclear, AGPL 3.0, with the source public:
+<a href="https://github.com/sonariumapp/sonarium">https://github.com/sonariumapp/sonarium</a></li>
+<li>Local-first: local files, downloads, lyrics and the queue work offline.</li>
+<li>No accounts, no telemetry, no analytics, no crash reporting, no ads.</li>
+<li>No self-updater. The app never downloads and installs another APK.</li>
+</ul>
+<h2 id="permissions-and-why">Permissions and why</h2>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Internet</td>
+<td>Search, stream and fetch artwork/lyrics from the providers you choose.</td>
+</tr>
+<tr>
+<td>Wake lock</td>
+<td>Keep playback alive with the screen off.</td>
+</tr>
+<tr>
+<td>Foreground service (media playback)</td>
+<td>The media notification and lock-screen controls.</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>The playback notification on Android 13+.</td>
+</tr>
+<tr>
+<td>Read media audio</td>
+<td>Only when you scan local music.</td>
+</tr>
+<tr>
+<td>Ignore battery optimizations</td>
+<td>Optional prompt so Android does not freeze playback.</td>
+</tr>
+<tr>
+<td>Vibrate</td>
+<td>Optional haptics.</td>
+</tr>
+</tbody></table>
+<p>It does not request location, camera, microphone, contacts, SMS, call log,
+accessibility, device admin, overlay, or &quot;install unknown apps&quot;.</p>
+<h2 id="where-the-network-goes">Where the network goes</h2>
+<ul>
+<li>Music providers and metadata sources you select (Spotify, YouTube, SoundCloud,
+Monochrome, archive.org, Deezer and the like).</li>
+<li>The public plugin and theme registries on GitHub/GitCafe.</li>
+<li>Nowhere else. There is no Sonarium account backend and no analytics endpoint.</li>
+</ul>
+<p>The privacy dashboard keeps a local, redacted request log. Strict offline mode
+blocks non-loopback requests at the plugin, app API, native HTTP, stream proxy
+and desktop yt-dlp boundaries. Loopback is still allowed. Direct native audio URLs are
+skipped in strict offline mode so the loopback proxy and its policy checks stay
+in the path, and remote artwork is filtered across the UI, player bar and media
+session.</p>
+<h2 id="the-apk-you-download">The APK you download</h2>
+<ul>
+<li>Built from the tagged source and signed with the Sonarium release key
+(<code>CN=Sonarium Release</code>, SHA-256
+<code>c246983b70bf9958620ee8c2c4432d37909bdb63980ef600652831c3ced349d6</code>).</li>
+<li>Every release publishes the APK SHA-256 and a <code>release-manifest.json</code>.</li>
+<li>GitHub releases also carry a build provenance attestation.</li>
+<li>The release workflow refuses a debug signer, a missing ABI or a version
+mismatch.</li>
+</ul>
+<p>Check it:</p>
+<pre><code class="language-bash">sha256sum sonarium-1.0.3.apk
+apksigner verify --print-certs sonarium-1.0.3.apk
+</code></pre>
+<p>Compare the hash with the release page and the certificate with the fingerprint
+above. If they do not match, do not install it.</p>
+<h2 id="google-developer-verification">Google developer verification</h2>
+<p>Android apps on certified devices with Play Services will require developer
+identity verification from 2026/2027. Sonarium is a FOSS/sideloaded app and
+uses the <a href="https://github.com/woheller69/FreeDroidWarn">FreeDroidWarn</a> notice to
+explain this once per version. The app continues to work on LineageOS, /e/OS,
+CalyxOS, GrapheneOS and any device without Play Services, and it can always be
+installed over ADB.</p>
+<h2 id="if-an-antivirus-still-complains">If an antivirus still complains</h2>
+<ol>
+<li>Compare the hash with the release page; a modified APK is the real risk.</li>
+<li>Check the signer certificate, not only the file name.</li>
+<li>Build from source if you want zero trust in binaries:
+see <a href="/docs/building/">Building</a>.</li>
+<li>Report the exact vendor, version and detection name so it can be submitted
+as a false positive; do not install from a mirror that does not publish a
+hash.</li>
+</ol>
+<h2 id="what-we-do-not-do">What we do not do</h2>
+<ul>
+<li>No remote shell, no screen streaming, no keylogging, no background SMS.</li>
+<li>No hidden second APK, no dynamic code download outside curated plugins.</li>
+<li>Plugins are SHA-256 pinned, compiled in the WebView and cannot call native
+bridge methods outside the host surface.</li>
+<li>No &quot;anti-theft&quot; or device-admin features.</li>
+</ul>
+<p>If you find behaviour that contradicts this page, that is a security bug.
+Report it through the security policy in the repository root.</p>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/security-model/">
+          <span>Previous</span>
+          <strong>Security model</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/removed-features/">
+          <span>Next</span>
+          <strong>Removed features</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
+    })();
+  </script>
+</body>
+</html>

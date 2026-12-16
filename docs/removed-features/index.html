@@ -47,6 +47,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/" class="active" aria-current="page">Removed features</a>
             <ul class="docs-subnav">
               <li><a href="#p2p-and-lan-sync">P2P and LAN sync</a></li>
@@ -90,6 +91,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/" class="active" aria-current="page">Removed features</a>
             <ul class="docs-subnav">
               <li><a href="#p2p-and-lan-sync">P2P and LAN sync</a></li>
@@ -120,7 +122,7 @@
 <p>Sonarium keeps the Nuclear engine and the parts that make listening better on
 Android. It does not carry every upstream surface. This page records what was
 removed and why. The file-level boundary is in the repository&#39;s
-<code>docs/fork-boundary.md</code>.</p>
+<a href="https://github.com/sonariumapp/sonarium/blob/dev/docs/fork-boundary.md"><code>docs/fork-boundary.md</code></a>.</p>
 <h2 id="p2p-and-lan-sync">P2P and LAN sync</h2>
 <p>Removed in beta.6, together with the LAN sync server and its pairing flow. The
 server let two devices replicate library and queue state over the local
@@ -130,7 +132,8 @@ for remote control, not for library replication.</p>
 <h2 id="spotify-account-sync">Spotify account sync</h2>
 <p>Removed. It needed account cookies or a loopback OAuth handoff, which breaks the
 no-accounts rule and adds a credential path to a music player. Public Spotify
-playlists can still be imported read-only by URL.</p>
+playlists can still be imported read-only by URL; that covers the migration
+case without an account.</p>
 <h2 id="stream-verification">Stream verification</h2>
 <p>Removed, including the third-party mapping service. The check sent artist,
 title and a generated author ID to an external service on every track. It was a
@@ -138,30 +141,33 @@ privacy leak and unreliable. The app now retries candidates and resolves a
 fresh URL on 403 or stale streams, with the local host blocklist.</p>
 <h2 id="sponsorblock">SponsorBlock</h2>
 <p>Removed. It looked up segments per track on an external service. The local host
-blocklist covers ad and tracker hosts without a per-track third-party call.</p>
+blocklist in the HTTP layer and stream proxy covers ad and tracker hosts
+without a per-track third-party call.</p>
 <h2 id="self-updater-and-in-app-apk-install">Self-updater and in-app APK install</h2>
 <p>Removed. There is no updater plugin, no updater artifact and no APK installer
-bridge. Updates come from the signed release page, Obtainium or F-Droid. An app
-that can silently replace itself is a much larger attack surface.</p>
+bridge. Android updates through the signed release page, Obtainium or F-Droid.
+An app that can download and silently replace itself is a much larger attack
+surface than a signed release the user installs.</p>
 <h2 id="telemetry-wrapped-stats-and-vibe-cards">Telemetry, wrapped stats and vibe cards</h2>
 <p>Removed. No analytics, crash reporting or server-side listening profile.
-History and stats stay on the device.</p>
+History and stats stay on the device. The wrapped and vibe surfaces depended on
+that kind of profile and were not carried over.</p>
 <h2 id="mcp-and-lsp">MCP and LSP</h2>
 <p>Not ported. Desktop and LLM developer surfaces with no mobile listening value,
 and extra dependencies and code paths to maintain and secure.</p>
 <h2 id="desktop-services">Desktop services</h2>
 <p>MPD, Discord Rich Presence, the Windows mixer and desktop media controls remain
 in the inherited tree, but they compile for desktop and are never initialized on
-Android.</p>
+Android. They are not hidden mobile dependencies.</p>
 <h2 id="what-this-is-not">What this is not</h2>
 <p>This is not a claim that upstream is bad. Nuclear is the engine and the upstream
 we sync from; playback, resolver, plugin and security fixes still flow in
 selectively. The removals are product and threat-model decisions for a private,
 account-free Android player.</p>
       <nav class="docs-pager" aria-label="Pages">
-        <a class="docs-pager-link docs-pager-prev" href="/docs/security-model/">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/trust/">
           <span>Previous</span>
-          <strong>Security model</strong>
+          <strong>Trust</strong>
         </a>
         <a class="docs-pager-link docs-pager-next" href="/docs/roadmap/">
           <span>Next</span>

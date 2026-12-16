@@ -3,7 +3,7 @@
 Sonarium keeps the Nuclear engine and the parts that make listening better on
 Android. It does not carry every upstream surface. This page records what was
 removed and why. The file-level boundary is in the repository's
-`docs/fork-boundary.md`.
+[`docs/fork-boundary.md`](https://github.com/sonariumapp/sonarium/blob/dev/docs/fork-boundary.md).
 
 ## P2P and LAN sync
 
@@ -17,7 +17,8 @@ for remote control, not for library replication.
 
 Removed. It needed account cookies or a loopback OAuth handoff, which breaks the
 no-accounts rule and adds a credential path to a music player. Public Spotify
-playlists can still be imported read-only by URL.
+playlists can still be imported read-only by URL; that covers the migration
+case without an account.
 
 ## Stream verification
 
@@ -29,18 +30,21 @@ fresh URL on 403 or stale streams, with the local host blocklist.
 ## SponsorBlock
 
 Removed. It looked up segments per track on an external service. The local host
-blocklist covers ad and tracker hosts without a per-track third-party call.
+blocklist in the HTTP layer and stream proxy covers ad and tracker hosts
+without a per-track third-party call.
 
 ## Self-updater and in-app APK install
 
 Removed. There is no updater plugin, no updater artifact and no APK installer
-bridge. Updates come from the signed release page, Obtainium or F-Droid. An app
-that can silently replace itself is a much larger attack surface.
+bridge. Android updates through the signed release page, Obtainium or F-Droid.
+An app that can download and silently replace itself is a much larger attack
+surface than a signed release the user installs.
 
 ## Telemetry, wrapped stats and vibe cards
 
 Removed. No analytics, crash reporting or server-side listening profile.
-History and stats stay on the device.
+History and stats stay on the device. The wrapped and vibe surfaces depended on
+that kind of profile and were not carried over.
 
 ## MCP and LSP
 
@@ -51,7 +55,7 @@ and extra dependencies and code paths to maintain and secure.
 
 MPD, Discord Rich Presence, the Windows mixer and desktop media controls remain
 in the inherited tree, but they compile for desktop and are never initialized on
-Android.
+Android. They are not hidden mobile dependencies.
 
 ## What this is not
 

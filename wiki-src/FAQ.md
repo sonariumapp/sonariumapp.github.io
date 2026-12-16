@@ -2,16 +2,17 @@
 
 ## Is Sonarium free?
 
-Yes. Sonarium is free, open source.
+Yes. Sonarium is free, open source under AGPL-3.0-only.
 
-## Does it track me?
+## Does it collect data?
 
-No. There is no telemetry, analytics, crash reporting, or account endpoint.
+No. There are no analytics, crash reporting, tracking libraries, accounts or
+account endpoints.
 
 Network requests go only to the providers and plugins you enable: searches,
-streams, lyrics, artwork, plugin and theme registry checks, and update checks.
-The built-in host blocklist drops known ad and tracker hosts. Listening history
-and stats stay on the device.
+streams, lyrics, artwork, and the public plugin and theme registry checks. There
+is no update check. The built-in host blocklist drops known ad and tracker
+hosts. Listening history and stats stay on your device.
 
 ## Is Sonarium a RAT or malware? Why did my antivirus warn me?
 
@@ -23,15 +24,32 @@ heuristic, not evidence.
 
 It does not request accessibility, device admin, overlay, SMS, contacts,
 location, camera or screen capture, and it has no remote shell or self-updater.
-The source and the APK hashes are public. See the [trust notes](https://github.com/sonariumapp/sonarium/blob/dev/docs/TRUST.md)
+The source and the APK hashes are public. See the [trust notes](/docs/trust/)
 for the permission table and the verification steps.
 
 ## Why does it need internet?
 
 Because it is a streaming player. The app talks to the metadata and streaming
 sources you enable to search, resolve stream URLs, fetch lyrics and artwork,
-and check the public plugin and theme registries. There is no update check and
-no self-updater. Local files work offline.
+and check the public plugin and theme registries. The plugin marketplace and first-run default plugin downloads and streaming
+also need network. Android does not download a yt-dlp helper. There is no
+update check and no self-updater. Local files and downloads work offline.
+
+Strict offline mode blocks non-loopback requests at the app API, plugin
+`api.Http`, Monochrome native bridge, stream proxy, desktop yt-dlp and native artwork
+loaders; loopback stays allowed so local files and downloads keep working. It
+is not a full network firewall: raw WebView fetch paths and direct or HLS audio
+stream URLs are not covered yet.
+
+## How does backup restore work?
+
+Backups are encrypted with Argon2id + AES-256-GCM and contain settings,
+playlists, queue, favorites, downloads metadata and history, not audio files or
+plugin code. Restore rejects malformed, truncated, duplicate or unsafe-path
+archives and validates and migrates the SQLite history database before
+replacing live files. It then stops native playback, clears stale WAL/SHM
+sidecars, reloads the app and replaces only the backed-up data files; audio
+downloads and installed plugins are untouched.
 
 ## Why are P2P sync, Spotify sync and stream verification gone?
 
@@ -51,7 +69,9 @@ reproducible from their infrastructure first. See
 
 ## How do I verify an APK?
 
-If the release publishes a SHA-256, compare it:
+From 1.0.0 each release publishes `sonarium-<version>.apk.sha256`, a
+`release-manifest.json` and a build provenance attestation on GitHub. Compare
+the checksum:
 
 ```sh
 sha256sum sonarium-*.apk
@@ -65,11 +85,13 @@ apksigner verify --print-certs sonarium-*.apk
 
 The certificate fingerprint should match across releases:
 `c246983b70bf9958620ee8c2c4432d37909bdb63980ef600652831c3ced349d6`.
-Building from source skips the trust question entirely.
+From beta.3 onward the release key is fixed. beta.1 was signed with a debug key
+and beta.2 was unsigned, so their fingerprints will not match. Building from
+source skips the trust question entirely.
 
 ## Does it work with a VPN or proxy?
 
-Yes. Streams resolve over normal HTTP(S) requests and yt-dlp, and there is no
+Yes. Streams resolve over normal HTTP(S) requests and built-in resolvers (desktop can use yt-dlp), and there is no
 telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy in an Android
 per-app VPN setup is fine.
 
@@ -85,6 +107,21 @@ file; local playback never touches a provider. Sonarium does not ship a VPN or
 proxy and does not bypass a provider's geo-block by itself, but the app works
 normally when you route it through your own VPN or per-app proxy.
 
+## Why does audio pause when I unplug headphones or change Bluetooth?
+
+A move back to the phone speaker or a USB headphone/speaker disconnect pauses
+cleanly and releases audio focus. Since 1.0.3 a change to a Bluetooth or cast
+route no longer pauses, and a brief "not playing" state while a stream starts
+no longer stops playback. Bluetooth hardware coverage is still thin; report the
+headset or car model if something misbehaves.
+
+## Does it run on Android 8.1?
+
+Yes, `minSdk 27`. The Oreo storage, notification and foreground-service paths
+are built and audited, but there is no Oreo device in the test lab yet, so
+treat 8.1 as best-effort until a real run is reported (Android 8.1/9 remain
+pending in the release checklist).
+
 ## Are plugins and themes safe?
 
 Plugins are store-only on Android, pinned by SHA-256, and reviewed. Community
@@ -93,7 +130,8 @@ plugins and themes go through the checked registries in
 and
 [sonarium-community-themes](https://git.cafe/sonariumapp/sonarium-community-themes),
 with GitHub mirrors.
-Passing CI is not automatic acceptance. See [Plugins](/docs/plugins/) and
+Passing CI is not automatic acceptance. Plugin permissions are enforced by the
+host from the 1.0.5 tree. See [Plugins](/docs/plugins/) and
 [Themes](/docs/themes/).
 
 ## Is Jam open to anyone on my network?
@@ -107,7 +145,8 @@ per-device bearer token. You can revoke devices from the QR popover. See
 Because it is a fork with its own identity, not a reskin of Nuclear's name.
 Nuclear is the engine and the upstream we sync from. Sonarium is the Android
 product built on it, with its own decisions about security and mobile behavior.
-Credit belongs to nukeop and Nuclear contributors.
+Credit belongs to nukeop and Nuclear contributors, and to ivan for
+nuclear-mobile, and the license stays AGPL 3.0.
 
 ## Can I build it myself?
 
@@ -115,13 +154,12 @@ Yes. See [Building](/docs/building/).
 
 ## Is there a desktop version?
 
-Not yet. A desktop port is in progress, built on the nuclear desktop codebase.
-There is no download and no release date.
+Not available. Desktop builds stay private and are not published. There is no
+download and no release date.
 
 ## Is there an iOS version?
 
-No. Android for now.
-
+No. Android only.
 
 ## What is the Google developer verification warning?
 

@@ -34,6 +34,7 @@
               <li><a href="#prerequisites">Prerequisites</a></li>
               <li><a href="#build-an-apk">Build an APK</a></li>
               <li><a href="#sign-a-release-build">Sign a release build</a></li>
+              <li><a href="#android-version-code">Android version code</a></li>
               <li><a href="#notes">Notes</a></li>
               <li><a href="#forking-nuclear-mobile">Forking Nuclear mobile</a></li>
             </ul></li>
@@ -54,6 +55,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -73,6 +75,7 @@
               <li><a href="#prerequisites">Prerequisites</a></li>
               <li><a href="#build-an-apk">Build an APK</a></li>
               <li><a href="#sign-a-release-build">Sign a release build</a></li>
+              <li><a href="#android-version-code">Android version code</a></li>
               <li><a href="#notes">Notes</a></li>
               <li><a href="#forking-nuclear-mobile">Forking Nuclear mobile</a></li>
             </ul></li>
@@ -93,6 +96,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -132,30 +136,48 @@ corepack pnpm install
 export ANDROID_HOME=/path/to/android-sdk
 export ANDROID_SDK_ROOT=$ANDROID_HOME
 export NDK_HOME=$ANDROID_HOME/ndk-bundle
-corepack pnpm --filter @nuclearplayer/player tauri android build --apk --target aarch64 armv7
+corepack pnpm --filter @nuclearplayer/player tauri android build --apk
 </code></pre>
 <p>The APK lands in
-<code>packages/player/src-tauri/gen/android/app/build/outputs/apk/</code>.</p>
-<p>Debug builds are signed with the debug keystore automatically. They install
-fine and behave the same, but never publish one as a release.</p>
-<h2 id="sign-a-release-build">Sign a release build</h2>
-<p><code>tauri android build --apk</code> with a release profile produces unsigned APKs. Sign
-them with the <code>generate-release</code> wrapper in the repo root. It runs <code>apksigner</code>
-over every unsigned APK in a directory:</p>
-<pre><code class="language-bash">export KEYSTORE=/path/to/your.keystore
-export KEY_ALIAS=nuclear
-./generate-release &lt;apk-output-dir&gt;
+<code>packages/player/src-tauri/gen/android/app/build/outputs/apk/</code> and is named
+<code>Sonarium-&lt;version&gt;-&lt;abi&gt;-&lt;distribution&gt;-&lt;build&gt;.apk</code>.</p>
+<p>If the Node Tauri CLI cannot load its native binding, the same build works
+through Cargo:</p>
+<pre><code class="language-bash">cd packages/player
+cargo tauri android build --debug --apk
 </code></pre>
-<p>It looks for <code>apksigner</code> under <code>$ANDROID_HOME/build-tools/36.0.0</code> or searches
-for it. Override the path with <code>APKSIGNER</code> if needed. The keystore passphrase is
-read from stdin, never from argv.</p>
-<p>Keep the release keystore private and backed up.</p>
+<p>Debug builds (the default) are signed with the debug keystore automatically.
+They install fine and behave the same.</p>
+<h2 id="sign-a-release-build">Sign a release build</h2>
+<p>Release APKs are signed by Gradle when the release signing environment is
+present. The keystore and credentials are never committed. Set:</p>
+<pre><code class="language-bash">export SONARIUM_KEYSTORE_PATH=/absolute/path/to/sonarium-release.keystore
+export SONARIUM_KEYSTORE_PASSWORD=...
+export SONARIUM_KEY_ALIAS=sonarium
+export SONARIUM_KEY_PASSWORD=...
+corepack pnpm --filter @nuclearplayer/player tauri android build --apk
+</code></pre>
+<p>If the keystore file or any variable is missing, the release build is left
+unsigned instead of failing, so local and debug builds keep working. Verify a
+signed APK with:</p>
+<pre><code class="language-bash">&quot;$ANDROID_HOME/build-tools/&lt;version&gt;/apksigner&quot; verify --print-certs &lt;apk&gt;
+</code></pre>
+<p>For older unsigned artifacts, the <code>generate-release</code> wrapper can still sign
+them post-build. It reads the passphrase from stdin, never from argv.</p>
+<p>Keep your release keystore private and backed up. The debug keystore is for
+development only; never ship a debug-signed APK as a release.</p>
+<h2 id="android-version-code">Android version code</h2>
+<p>Tauri derives <code>versionCode</code> from the semver version but ignores prerelease
+suffixes, so <code>1.0.0-beta.1</code> and <code>1.0.0-beta.2</code> both got <code>1000000</code>.
+<code>bundle.android.versionCode</code> in <code>tauri.conf.json</code> overrides it. Bump that value
+for every release and keep it above the last shipped code; the Gradle build
+fails if it is <code>1000000</code> or lower.</p>
 <h2 id="notes">Notes</h2>
 <ul>
 <li>The first build is slow. Gradle and Cargo caches make later builds much
 faster.</li>
 <li>If Gradle complains about Java, check that <code>JAVA_HOME</code> points at JDK 21.</li>
-<li>Turbo builds the webview bundles before the Android build. The pnpm filter
+<li>Turbo builds the WebView bundles before the Android build. The pnpm filter
 handles that automatically.</li>
 </ul>
 <h2 id="forking-nuclear-mobile">Forking Nuclear mobile</h2>
@@ -165,7 +187,8 @@ handles that automatically.</li>
 <li>GitCafe: <a href="https://git.cafe/sonariumapp/sonarium-patches">https://git.cafe/sonariumapp/sonarium-patches</a></li>
 </ul>
 <p>Apply the delta on a new branch, not on <code>main</code>, and keep a clean checkout or
-backup. The repo is archived once Sonarium 1.0.0 ships.</p>
+backup. The repo is archived since Sonarium 1.0.0 shipped; the patches stay
+readable but no new deltas are added.</p>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-prev" href="/docs/installation/">
           <span>Previous</span>

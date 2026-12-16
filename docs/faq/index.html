@@ -48,14 +48,17 @@
             <li><a href="/docs/faq/" class="active" aria-current="page">FAQ</a>
             <ul class="docs-subnav">
               <li><a href="#is-sonarium-free">Is Sonarium free?</a></li>
-              <li><a href="#does-it-track-me">Does it track me?</a></li>
+              <li><a href="#does-it-collect-data">Does it collect data?</a></li>
               <li><a href="#is-sonarium-a-rat-or-malware-why-did-my-antivirus-warn-me">Is Sonarium a RAT or malware? Why did my antivirus warn me?</a></li>
               <li><a href="#why-does-it-need-internet">Why does it need internet?</a></li>
+              <li><a href="#how-does-backup-restore-work">How does backup restore work?</a></li>
               <li><a href="#why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</a></li>
               <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
               <li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li>
               <li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li>
               <li><a href="#what-if-an-artist-is-blocked-in-my-country">What if an artist is blocked in my country?</a></li>
+              <li><a href="#why-does-audio-pause-when-i-unplug-headphones-or-change-bluetooth">Why does audio pause when I unplug headphones or change Bluetooth?</a></li>
+              <li><a href="#does-it-run-on-android-8-1">Does it run on Android 8.1?</a></li>
               <li><a href="#are-plugins-and-themes-safe">Are plugins and themes safe?</a></li>
               <li><a href="#is-jam-open-to-anyone-on-my-network">Is Jam open to anyone on my network?</a></li>
               <li><a href="#why-is-it-called-sonarium-if-it-is-based-on-nuclear">Why is it called Sonarium if it is based on Nuclear?</a></li>
@@ -65,6 +68,7 @@
               <li><a href="#what-is-the-google-developer-verification-warning">What is the Google developer verification warning?</a></li>
             </ul></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -98,14 +102,17 @@
             <li><a href="/docs/faq/" class="active" aria-current="page">FAQ</a>
             <ul class="docs-subnav">
               <li><a href="#is-sonarium-free">Is Sonarium free?</a></li>
-              <li><a href="#does-it-track-me">Does it track me?</a></li>
+              <li><a href="#does-it-collect-data">Does it collect data?</a></li>
               <li><a href="#is-sonarium-a-rat-or-malware-why-did-my-antivirus-warn-me">Is Sonarium a RAT or malware? Why did my antivirus warn me?</a></li>
               <li><a href="#why-does-it-need-internet">Why does it need internet?</a></li>
+              <li><a href="#how-does-backup-restore-work">How does backup restore work?</a></li>
               <li><a href="#why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</a></li>
               <li><a href="#will-it-be-on-f-droid">Will it be on F-Droid?</a></li>
               <li><a href="#how-do-i-verify-an-apk">How do I verify an APK?</a></li>
               <li><a href="#does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</a></li>
               <li><a href="#what-if-an-artist-is-blocked-in-my-country">What if an artist is blocked in my country?</a></li>
+              <li><a href="#why-does-audio-pause-when-i-unplug-headphones-or-change-bluetooth">Why does audio pause when I unplug headphones or change Bluetooth?</a></li>
+              <li><a href="#does-it-run-on-android-8-1">Does it run on Android 8.1?</a></li>
               <li><a href="#are-plugins-and-themes-safe">Are plugins and themes safe?</a></li>
               <li><a href="#is-jam-open-to-anyone-on-my-network">Is Jam open to anyone on my network?</a></li>
               <li><a href="#why-is-it-called-sonarium-if-it-is-based-on-nuclear">Why is it called Sonarium if it is based on Nuclear?</a></li>
@@ -115,6 +122,7 @@
               <li><a href="#what-is-the-google-developer-verification-warning">What is the Google developer verification warning?</a></li>
             </ul></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -132,13 +140,14 @@
         <p class="docs-lede">Short answers to common questions.</p>
       </header>
 <h2 id="is-sonarium-free">Is Sonarium free?</h2>
-<p>Yes. Sonarium is free, open source.</p>
-<h2 id="does-it-track-me">Does it track me?</h2>
-<p>No. There is no telemetry, analytics, crash reporting, or account endpoint.</p>
+<p>Yes. Sonarium is free, open source under AGPL-3.0-only.</p>
+<h2 id="does-it-collect-data">Does it collect data?</h2>
+<p>No. There are no analytics, crash reporting, tracking libraries, accounts or
+account endpoints.</p>
 <p>Network requests go only to the providers and plugins you enable: searches,
-streams, lyrics, artwork, plugin and theme registry checks, and update checks.
-The built-in host blocklist drops known ad and tracker hosts. Listening history
-and stats stay on the device.</p>
+streams, lyrics, artwork, and the public plugin and theme registry checks. There
+is no update check. The built-in host blocklist drops known ad and tracker
+hosts. Listening history and stats stay on your device.</p>
 <h2 id="is-sonarium-a-rat-or-malware-why-did-my-antivirus-warn-me">Is Sonarium a RAT or malware? Why did my antivirus warn me?</h2>
 <p>No. Sonarium is an AGPL music player, not a remote access tool. It is not on
 the Play Store yet, so every sideloaded build triggers the same Play Protect
@@ -147,13 +156,27 @@ self-signed player that uses a WebView and a media service; that is a
 heuristic, not evidence.</p>
 <p>It does not request accessibility, device admin, overlay, SMS, contacts,
 location, camera or screen capture, and it has no remote shell or self-updater.
-The source and the APK hashes are public. See the <a href="https://github.com/sonariumapp/sonarium/blob/dev/docs/TRUST.md">trust notes</a>
+The source and the APK hashes are public. See the <a href="/docs/trust/">trust notes</a>
 for the permission table and the verification steps.</p>
 <h2 id="why-does-it-need-internet">Why does it need internet?</h2>
 <p>Because it is a streaming player. The app talks to the metadata and streaming
 sources you enable to search, resolve stream URLs, fetch lyrics and artwork,
-and check the public plugin and theme registries. There is no update check and
-no self-updater. Local files work offline.</p>
+and check the public plugin and theme registries. The plugin marketplace and first-run default plugin downloads and streaming
+also need network. Android does not download a yt-dlp helper. There is no
+update check and no self-updater. Local files and downloads work offline.</p>
+<p>Strict offline mode blocks non-loopback requests at the app API, plugin
+<code>api.Http</code>, Monochrome native bridge, stream proxy, desktop yt-dlp and native artwork
+loaders; loopback stays allowed so local files and downloads keep working. It
+is not a full network firewall: raw WebView fetch paths and direct or HLS audio
+stream URLs are not covered yet.</p>
+<h2 id="how-does-backup-restore-work">How does backup restore work?</h2>
+<p>Backups are encrypted with Argon2id + AES-256-GCM and contain settings,
+playlists, queue, favorites, downloads metadata and history, not audio files or
+plugin code. Restore rejects malformed, truncated, duplicate or unsafe-path
+archives and validates and migrates the SQLite history database before
+replacing live files. It then stops native playback, clears stale WAL/SHM
+sidecars, reloads the app and replaces only the backed-up data files; audio
+downloads and installed plugins are untouched.</p>
 <h2 id="why-are-p2p-sync-spotify-sync-and-stream-verification-gone">Why are P2P sync, Spotify sync and stream verification gone?</h2>
 <p>They were removed on purpose. P2P/LAN sync duplicated Jam&#39;s listener and kept
 peer state for a feature that does not help one phone. Spotify account sync
@@ -167,7 +190,9 @@ accounts or external lookups. See <a href="/docs/removed-features/">Removed feat
 reproducible from their infrastructure first. See
 <a href="/docs/installation/">Installation</a> and <a href="/docs/roadmap/">Roadmap</a>.</p>
 <h2 id="how-do-i-verify-an-apk">How do I verify an APK?</h2>
-<p>If the release publishes a SHA-256, compare it:</p>
+<p>From 1.0.0 each release publishes <code>sonarium-&lt;version&gt;.apk.sha256</code>, a
+<code>release-manifest.json</code> and a build provenance attestation on GitHub. Compare
+the checksum:</p>
 <pre><code class="language-sh">sha256sum sonarium-*.apk
 </code></pre>
 <p>Then check that the signature matches our release key:</p>
@@ -175,9 +200,11 @@ reproducible from their infrastructure first. See
 </code></pre>
 <p>The certificate fingerprint should match across releases:
 <code>c246983b70bf9958620ee8c2c4432d37909bdb63980ef600652831c3ced349d6</code>.
-Building from source skips the trust question entirely.</p>
+From beta.3 onward the release key is fixed. beta.1 was signed with a debug key
+and beta.2 was unsigned, so their fingerprints will not match. Building from
+source skips the trust question entirely.</p>
 <h2 id="does-it-work-with-a-vpn-or-proxy">Does it work with a VPN or proxy?</h2>
-<p>Yes. Streams resolve over normal HTTP(S) requests and yt-dlp, and there is no
+<p>Yes. Streams resolve over normal HTTP(S) requests and built-in resolvers (desktop can use yt-dlp), and there is no
 telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy in an Android
 per-app VPN setup is fine.</p>
 <h2 id="what-if-an-artist-is-blocked-in-my-country">What if an artist is blocked in my country?</h2>
@@ -189,6 +216,17 @@ region but another has it.</p>
 file; local playback never touches a provider. Sonarium does not ship a VPN or
 proxy and does not bypass a provider&#39;s geo-block by itself, but the app works
 normally when you route it through your own VPN or per-app proxy.</p>
+<h2 id="why-does-audio-pause-when-i-unplug-headphones-or-change-bluetooth">Why does audio pause when I unplug headphones or change Bluetooth?</h2>
+<p>A move back to the phone speaker or a USB headphone/speaker disconnect pauses
+cleanly and releases audio focus. Since 1.0.3 a change to a Bluetooth or cast
+route no longer pauses, and a brief &quot;not playing&quot; state while a stream starts
+no longer stops playback. Bluetooth hardware coverage is still thin; report the
+headset or car model if something misbehaves.</p>
+<h2 id="does-it-run-on-android-8-1">Does it run on Android 8.1?</h2>
+<p>Yes, <code>minSdk 27</code>. The Oreo storage, notification and foreground-service paths
+are built and audited, but there is no Oreo device in the test lab yet, so
+treat 8.1 as best-effort until a real run is reported (Android 8.1/9 remain
+pending in the release checklist).</p>
 <h2 id="are-plugins-and-themes-safe">Are plugins and themes safe?</h2>
 <p>Plugins are store-only on Android, pinned by SHA-256, and reviewed. Community
 plugins and themes go through the checked registries in
@@ -196,7 +234,8 @@ plugins and themes go through the checked registries in
 and
 <a href="https://git.cafe/sonariumapp/sonarium-community-themes">sonarium-community-themes</a>,
 with GitHub mirrors.
-Passing CI is not automatic acceptance. See <a href="/docs/plugins/">Plugins</a> and
+Passing CI is not automatic acceptance. Plugin permissions are enforced by the
+host from the 1.0.5 tree. See <a href="/docs/plugins/">Plugins</a> and
 <a href="/docs/themes/">Themes</a>.</p>
 <h2 id="is-jam-open-to-anyone-on-my-network">Is Jam open to anyone on my network?</h2>
 <p>No. Jam pairs each browser with a QR code and a 6-digit code, then requires a
@@ -206,14 +245,15 @@ per-device bearer token. You can revoke devices from the QR popover. See
 <p>Because it is a fork with its own identity, not a reskin of Nuclear&#39;s name.
 Nuclear is the engine and the upstream we sync from. Sonarium is the Android
 product built on it, with its own decisions about security and mobile behavior.
-Credit belongs to nukeop and Nuclear contributors.</p>
+Credit belongs to nukeop and Nuclear contributors, and to ivan for
+nuclear-mobile, and the license stays AGPL 3.0.</p>
 <h2 id="can-i-build-it-myself">Can I build it myself?</h2>
 <p>Yes. See <a href="/docs/building/">Building</a>.</p>
 <h2 id="is-there-a-desktop-version">Is there a desktop version?</h2>
-<p>Not yet. A desktop port is in progress, built on the nuclear desktop codebase.
-There is no download and no release date.</p>
+<p>Not available. Desktop builds stay private and are not published. There is no
+download and no release date.</p>
 <h2 id="is-there-an-ios-version">Is there an iOS version?</h2>
-<p>No. Android for now.</p>
+<p>No. Android only.</p>
 <h2 id="what-is-the-google-developer-verification-warning">What is the Google developer verification warning?</h2>
 <p>Starting in 2026/2027 Google will require every developer to submit personal
 identity details before an app can run on a certified Android device with Play

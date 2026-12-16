@@ -31,6 +31,8 @@
             <li><a href="/docs/installation/" class="active" aria-current="page">Installation</a>
             <ul class="docs-subnav">
               <li><a href="#direct-download">Direct download</a></li>
+              <li><a href="#supported-android">Supported Android</a></li>
+              <li><a href="#upgrading-from-the-early-betas">Upgrading from the early betas</a></li>
               <li><a href="#obtainium">Obtainium</a></li>
               <li><a href="#f-droid">F-Droid</a></li>
               <li><a href="#platforms">Platforms</a></li>
@@ -54,6 +56,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -70,6 +73,8 @@
             <li><a href="/docs/installation/" class="active" aria-current="page">Installation</a>
             <ul class="docs-subnav">
               <li><a href="#direct-download">Direct download</a></li>
+              <li><a href="#supported-android">Supported Android</a></li>
+              <li><a href="#upgrading-from-the-early-betas">Upgrading from the early betas</a></li>
               <li><a href="#obtainium">Obtainium</a></li>
               <li><a href="#f-droid">F-Droid</a></li>
               <li><a href="#platforms">Platforms</a></li>
@@ -93,6 +98,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -124,12 +130,28 @@ go stale between builds.</p>
 apps. Grant that permission.</li>
 <li>Install.</li>
 </ol>
-<p>Release builds ship arm64-v8a and armeabi-v7a and are signed with the Sonarium
-release key. If you installed an early beta signed with a different key,
-uninstall it once before upgrading.</p>
+<p>Release builds ship a universal APK with <code>arm64-v8a</code> and <code>armeabi-v7a</code> and are
+signed with the Sonarium release key. If you installed an early beta signed
+with a different key, uninstall it once before upgrading.</p>
 <p>Some file managers refuse the download when the browser renames it. Rename the
 file so it ends in <code>.apk</code> and try again.</p>
-<p>You can verify the download first. See <a href="/docs/faq/">the FAQ</a>.</p>
+<p>You can verify the download first. See <a href="/docs/faq/">the FAQ</a> and
+<a href="/docs/trust/">the trust notes</a>.</p>
+<h2 id="supported-android">Supported Android</h2>
+<p>Android 8.1 (API 27) is the floor. The APK is compiled with <code>minSdk 27</code> and the
+Oreo paths (notification channel, foreground service start, legacy storage
+export) are guarded in code. There is no Oreo hardware in the test lab, so
+treat Android 8.1 as built-and-audited but not device-proven; a report from an
+8.1 device is welcome. Android 9 through 17 are expected to work; the current
+test phone runs Android 17.</p>
+<p>Keep Android System WebView updated. The UI uses modern CSS (<code>oklch</code>,
+<code>color-mix</code>, <code>dvh</code>, <code>:has</code>) and needs Chromium 111 or newer in the WebView.
+Older WebViews will render wrong colours or refuse some layouts.</p>
+<h2 id="upgrading-from-the-early-betas">Upgrading from the early betas</h2>
+<p>beta.1 was signed with an Android debug key and beta.2 was unsigned. From
+beta.3 on, every release is signed with the Sonarium release key. Android sees
+that as a different app than beta.1, so uninstall beta.1 first, then install
+beta.3. After that, every future release upgrades in place with no uninstall.</p>
 <h2 id="obtainium">Obtainium</h2>
 <p>Add <code>https://github.com/sonariumapp/sonarium</code> in
 <a href="https://obtainium.imranr.dev/">Obtainium</a>. It tracks the newest signed APK
@@ -141,17 +163,21 @@ pre-release, enable &quot;include prereleases&quot;.</p>
 to be reproducible on their infrastructure first. There is no date promised.</p>
 <h2 id="platforms">Platforms</h2>
 <ul>
-<li><strong>GrapheneOS:</strong> works. Use the usual &quot;install unknown apps&quot; permission.</li>
-<li><strong>LineageOS:</strong> works. MicroG is irrelevant because Sonarium uses no Google
-services.</li>
-<li><strong>Waydroid:</strong> expected to work, but treat it as untested until someone
-reports otherwise.</li>
-<li><strong>Desktop:</strong> not available yet. A port is in progress.</li>
+<li><strong>GrapheneOS:</strong> works. Use the usual &quot;install unknown apps&quot; permission per
+app. No accessibility service or exotic permissions needed.</li>
+<li><strong>LineageOS:</strong> works. Nothing special required. MicroG is irrelevant because
+Sonarium uses no Google services.</li>
+<li><strong>Waydroid:</strong> expected to work, but treat it as untested and unsupported
+until someone reports otherwise.</li>
+<li><strong>Desktop:</strong> not available or published. Desktop builds stay private and
+there is no release date.</li>
 </ul>
 <h2 id="first-run">First run</h2>
 <p>Internet is only needed for streaming, lyrics, artwork, plugin and theme
-registry checks, and update checks. Local files work offline. On the first
-streaming request the app fetches its yt-dlp helper into private storage. See
+registry checks, and first-run plugin and helper downloads. There is no update
+check and no self-updater. Local files and downloads work offline. With network
+available, the app seeds its default plugin stack on first launch on Android
+(YouTube, SoundCloud, metadata, artwork and dashboard plugins). Android uses its built-in native YouTube resolver; no separate yt-dlp helper is downloaded on Android. See
 <a href="/docs/playback/">Playback</a>.</p>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-next" href="/docs/building/">

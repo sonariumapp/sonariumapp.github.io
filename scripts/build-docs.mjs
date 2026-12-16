@@ -20,6 +20,7 @@ const pages = [
   { file: 'API.md', slug: 'api', title: 'HTTP API', group: 'using', description: 'The Jam API, pairing and endpoints.' },
   { file: 'FAQ.md', slug: 'faq', title: 'FAQ', group: 'reference', description: 'Short answers to common questions.' },
   { file: 'Security-Model.md', slug: 'security-model', title: 'Security model', group: 'reference', description: 'The trust boundary and what it enforces.' },
+  { file: 'TRUST.md', slug: 'trust', title: 'Trust', group: 'reference', description: 'Antivirus warnings, permissions and verifying the APK.' },
   { file: 'Removed-Features.md', slug: 'removed-features', title: 'Removed features', group: 'reference', description: 'What was removed from upstream and why.' },
   { file: 'Roadmap.md', slug: 'roadmap', title: 'Roadmap', group: 'reference', description: 'Where Sonarium goes next.' },
 ];

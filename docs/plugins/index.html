@@ -38,8 +38,9 @@
             <li><a href="/docs/playback/">Playback</a></li>
             <li><a href="/docs/plugins/" class="active" aria-current="page">Plugins</a>
             <ul class="docs-subnav">
-              <li><a href="#install-flow">Install flow</a></li>
+              <li><a href="#how-it-works">How it works</a></li>
               <li><a href="#registry-and-community-plugins">Registry and community plugins</a></li>
+              <li><a href="#permissions">Permissions</a></li>
               <li><a href="#write-a-plugin">Write a plugin</a></li>
               <li><a href="#updates">Updates</a></li>
             </ul></li>
@@ -53,6 +54,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -76,8 +78,9 @@
             <li><a href="/docs/playback/">Playback</a></li>
             <li><a href="/docs/plugins/" class="active" aria-current="page">Plugins</a>
             <ul class="docs-subnav">
-              <li><a href="#install-flow">Install flow</a></li>
+              <li><a href="#how-it-works">How it works</a></li>
               <li><a href="#registry-and-community-plugins">Registry and community plugins</a></li>
+              <li><a href="#permissions">Permissions</a></li>
               <li><a href="#write-a-plugin">Write a plugin</a></li>
               <li><a href="#updates">Updates</a></li>
             </ul></li>
@@ -91,6 +94,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -107,29 +111,73 @@
         <h1>Plugins</h1>
         <p class="docs-lede">Install plugins and write your own.</p>
       </header>
-<p>Sonarium keeps Nuclear&#39;s plugin model: a plugin is a zip with a manifest,
-TypeScript source, and a SHA-256 pin in the registry.</p>
-<h2 id="install-flow">Install flow</h2>
+<p>Sonarium keeps Nuclear&#39;s plugin model: a plugin is a zip with a manifest and
+source, pinned by a SHA-256 in the registry.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>When you install a plugin:</p>
 <ol>
-<li>The store fetches the registry from <code>sonariumapp/sonarium-plugins</code>.</li>
+<li>The store reads <code>plugins.json</code> and <code>plugins.json.sig</code> from
+<code>sonariumapp/sonarium-plugins</code>, fetched from GitCafe first with raw GitHub
+as the fallback so registry changes land within minutes instead of sitting
+in a CDN cache for half a day. The registry is verified with a pinned
+Ed25519 signature.</li>
 <li>The zip is downloaded into app-private storage under <code>plugins/.downloads</code>.</li>
-<li>The SHA-256 is compared with the registry entry. A mismatch refuses the
-install.</li>
-<li>The zip is extracted, registered, and compiled with esbuild inside the
-WebView.</li>
+<li>The SHA-256 is computed and compared with the registry entry. A mismatch
+refuses the install.</li>
+<li>The zip is extracted, registered in your local plugin registry, and
+compiled with esbuild wasm inside the WebView.</li>
 <li>The compiled module is evaluated with the plugin API injected.</li>
 </ol>
-<p>Plugins can register metadata, streaming, lyrics, dashboard, playlist, and
-discovery providers, plus custom views, widgets, and navigation entries.</p>
+<p>Plugins can register metadata, streaming, lyrics, dashboard, playlist and
+discovery providers, plus custom views, widgets, navigation entries, settings
+and playback hooks. The SDK types live in <code>@nuclearplayer/plugin-sdk</code>.</p>
 <h2 id="registry-and-community-plugins">Registry and community plugins</h2>
 <p>The app reads <code>sonariumapp/sonarium-plugins</code>. That registry ships only
 mobile-capable entries, hides desktop-only plugins, and merges the community
 registry from
-<a href="https://git.cafe/sonariumapp/sonarium-community-plugins">sonarium-community-plugins</a>.</p>
+<a href="https://git.cafe/sonariumapp/sonarium-community-plugins">sonarium-community-plugins</a>.
+An entry without a version, download URL and SHA-256 cannot be installed from
+the store.</p>
 <p>Community submissions are built and checked in that repo: manifest, categories
 and permissions, forbidden native and browser APIs, esbuild bundle, size limits,
 and the SHA-256 of the exact zip. Passing CI is not automatic acceptance. A
 maintainer still reviews the code.</p>
+<h2 id="permissions">Permissions</h2>
+<p>Plugins declare capabilities in <code>package.json</code> under <code>nuclear.permissions</code>. As
+of the 1.0.5 tree the host enforces them; they are no longer informational.</p>
+<ul>
+<li><code>network</code> or <code>network:*</code> allows unrestricted network access through
+<code>api.Http.fetch</code>.</li>
+<li><code>network:api.example.com,*.cover.example</code> scopes network access to those
+hosts. Loopback is always allowed for the local stream server; ports are
+ignored.</li>
+<li>Domain grants: <code>library</code>, <code>history</code>, <code>favorites</code>, <code>playlists</code>, <code>downloads</code>,
+<code>storage</code>, <code>credentials</code>, <code>shell</code>. <code>history:read</code> is treated as <code>history</code>.</li>
+<li>A missing or empty <code>permissions</code> list is legacy: all capabilities are allowed
+and a warning is logged. Existing registry plugins serialize
+<code>&quot;permissions&quot;: []</code>, so treating empty as default-deny broke their network
+and playback access.</li>
+<li><code>&quot;permissions&quot;: [&quot;none&quot;]</code> opts into default-deny (no network, no guarded
+domain grants). A new plugin that wants the strict model declares <code>none</code> or
+its explicit capability list.</li>
+</ul>
+<p><code>api.Ytdlp</code> needs unrestricted <code>network</code>; a host-scoped plugin is denied.</p>
+<p>Enforcement lives in <code>createPluginAPI</code>, which wraps the hosts:</p>
+<ul>
+<li><code>api.Http</code> checks the network policy before the strict-offline gate.</li>
+<li><code>api.History</code>, <code>api.Favorites</code>, <code>api.Playlists</code> and <code>api.Shell</code> require their
+domain grant.</li>
+<li><code>api.Settings.getGlobal</code> / <code>setGlobal</code> require <code>storage</code> and cannot touch
+another plugin&#39;s <code>plugin.&lt;id&gt;.*</code> namespace.</li>
+<li>Unknown permissions are ignored for grants and reported as manifest warnings.</li>
+<li>A denied call throws <code>PluginCapabilityError</code> with <code>plugin-capability-denied</code>
+and logs the plugin id.</li>
+</ul>
+<p>The sandbox still blocks the raw bridge, storage and global fetch; capability
+grants are a second, independent layer. Plugins still run as compiled
+JavaScript in the WebView realm with shadowed globals, so this is containment,
+not isolation: a malicious plugin is close to app compromise. The installed
+plugin card shows the declared permissions.</p>
 <h2 id="write-a-plugin">Write a plugin</h2>
 <pre><code class="language-sh">npm install
 npm run new -- --id=nuclear-plugin-my-plugin --name=&quot;My Plugin&quot; \
@@ -138,14 +186,14 @@ npm run validate
 </code></pre>
 <p>The scaffold lives in <code>template/</code>. Use <code>api.Http.fetch</code> for network access. Raw
 <code>fetch</code>, Tauri APIs, Node builtins, <code>eval</code>, cookies, and web storage are
-rejected by CI. The SDK types live in <code>@nuclearplayer/plugin-sdk</code>.</p>
-<p>Custom views should fit a 392 px Android viewport. Test on a phone, not only in
-a desktop window.</p>
+rejected by CI. On Android plugins are store-only; load a plugin from a local
+path only in development on desktop. Custom views should fit a 392 px Android
+viewport. Test on a phone, not only in a desktop window.</p>
+<p>See <a href="/docs/security-model/">the security model</a> and
+<a href="/docs/api/">the HTTP API</a> for the host boundary.</p>
 <h2 id="updates">Updates</h2>
 <p>Plugin auto-update is on by default and goes through the same download and hash
 check. The registry is pinned and mobile-filtered.</p>
-<p>See <a href="/docs/security-model/">the security model</a> and
-<a href="/docs/api/">the HTTP API</a> for the host boundary.</p>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-prev" href="/docs/playback/">
           <span>Previous</span>

@@ -53,6 +53,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -91,6 +92,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
           </ul>
@@ -112,7 +114,8 @@ the phone, so another browser on the same network can control playback, the
 queue, search, and lyrics.</p>
 <h2 id="enable-and-pair">Enable and pair</h2>
 <ol>
-<li>Open <strong>Settings → Integrations → Jam</strong> and enable it.</li>
+<li>Open <strong>Settings → Integrations → Jam</strong> and enable it. The settings page shows
+the remote URL and the API URL.</li>
 <li>Open the QR button in the top bar. The QR contains the Jam URL and a short
 pairing code.</li>
 <li>Scan it, or open the URL and enter the 6-digit code. The browser receives a
@@ -121,7 +124,8 @@ per-device token and stores it locally.</li>
 popover at any time.</li>
 </ol>
 <p>The server binds one of the ports 4120–4129 and serves the app at the root and
-the API under <code>/api/v1</code>. The old <code>/api</code> paths remain as aliases.</p>
+the API under <code>/api/v1</code>. The old <code>/api</code> paths remain as aliases. The pairing
+code is regenerated when the server starts.</p>
 <h2 id="authentication">Authentication</h2>
 <ul>
 <li><code>POST /api/v1/pair</code> with <code>{&quot;code&quot;:&quot;123456&quot;,&quot;name&quot;:&quot;Kitchen&quot;}</code> returns a
