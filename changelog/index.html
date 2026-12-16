@@ -87,35 +87,24 @@
     <section class="release">
       <div class="release-head"><h2>1.0.5</h2><span class="tag platform mobile">mobile</span><span class="tag">unreleased</span><span class="date">2026-12-16</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
-        <li>YouTube fallback streams now send NewPipe's visionOS user agent for c=VISIONOS URLs (fixing googlevideo 403s), and a live native Media3 session is restored after WebView or activity recreation without a false paused/empty UI</li>
-        <li>strict-offline mode filters remote artwork across the app UI and media session, and stream picker errors/resolving states have clear retry and platform-switch actions</li>
-        <li>plugin capabilities keep legacy access for empty permission lists used by existing registry plugins, add the ['none'] default-deny opt-in sentinel, block cross-plugin global settings namespaces, and pin release workflow actions with provenance verification, Android CI and changelog lint</li>
-        <li>the local stream proxy now requires a random per-launch bearer token on all stream, local-file and media routes, and persisted local URLs are rebound to the current port and token after restarts</li>
-        <li>native play confirmation now reads ExoPlayer's transport state instead of the WebView-populated MediaSession mirror, so a failed cold-start play cannot leave the UI stuck on playing</li>
-        <li>media notification and queue artwork URIs are validated before reaching system controllers, and CI now builds the frontend and runs the Rust library test suite</li>
-        <li>the UI no longer shows a false playing state when a background foreground-service start is denied; native start failures emit paused and unconfirmed play requests revert safely without cancelling delayed focus</li>
-        <li>style-src keeps its explicit inline-style policy without conflicting with Tauri's style nonce injection, restoring inline layout and toast styles and clearing the WebView console</li>
-        <li>backup restore validates and migrates the history database before replacing live files, swaps the live SQLite pool safely, clears stale WAL/SHM sidecars, rejects malformed, truncated, duplicate or backslash archives, snapshots WAL state under concurrent writes, and stops native playback before reloading</li>
-        <li>SSRF hardening now rejects IPv4-mapped, numeric IPv4 and tunnel IPv6 forms, filters mixed public/private DNS answers, revalidates redirects across all native clients and runs the stream proxy through the same URL validator</li>
-        <li>rapid skipping keeps the previous source audible, coalesces queue persistence and provider resolution around the chosen track, and prefetches two upcoming tracks; auto-advance stays immediate</li>
-        <li>native Media3 service hardened background/focus recovery, pending playback, queue cleanup, strict-offline artwork loading and JNI/WebView navigation guards</li>
-        <li>cancelled or removed items can no longer start later, recovery retries the failed provider with fresh candidates, single-item repeat-all loops correctly, and shuffle order/play-next survive restarts</li>
-        <li>native play/pause state events are no longer echoed back as commands, preventing quick resume from being cancelled by a stale pause</li>
-        <li>download cancellation, clear-all, queueing and metadata writes are serialized behind run tokens so stale work cannot resurrect or corrupt newer state</li>
-        <li>backup restore reloads immediately under an operation lock, route params are encoded safely for IDs with special characters, and empty search arrays no longer render empty tabs</li>
-        <li>invalid locales fall back to English, missing locale keys are filled, mobile settings/dialogs are localized, the settings scroll spy no longer crashes, and textarea settings use a real multiline textarea</li>
-        <li>downloads, now playing and stream switcher sheets expose dialog semantics, and dashboard albums, mixes, history and top artists respect Hide Slop with translated labels</li>
-        <li>native HTTP clients reject private-network, DNS-rebinding and unsafe redirect targets, bound response sizes, redact signed URLs and restrict Jam from reading or changing protected settings</li>
-        <li>plugin directories enforce separator-safe confinement, backup archives validate entry limits and allowed paths, and the native service validates bridge state and foreground lifecycles</li>
-        <li>sonarium pauses when another app takes audio focus, including ads and videos, and resumes once that audio finishes</li>
-        <li>system media button and lock screen pauses update the in-app playback icon immediately, and a buffer underrun no longer pauses the track</li>
-        <li>downloads win over prefetched remote URLs, prefetch skips downloaded tracks, and stream recovery keeps the current position and tries the provider that actually failed</li>
-        <li>stream retry, failure memo, abort handling and queue shuffle races no longer leave tracks loading or overwrite a fresher order</li>
-        <li>stream start skips the extra header probe and rejects track pages from the URL, cutting provider resolution latency</li>
-        <li>usb headphones or speaker disconnects pause cleanly and release audio focus instead of leaving a delayed resume behind</li>
-        <li>the Hide Slop and Performance mode toggles now persist and take effect, and the AI music filter catches more generated upload patterns</li>
-        <li>a corrupt settings file or a failed plugin registry read no longer leaves the app on the startup skeleton</li>
-        <li>HTTP redirects are re-checked against strict offline, adblock and private-network rules, signed URLs are kept out of errors and logs, and the challenge WebView no longer allows mixed content</li>
+        <li>native Media3 is the default engine; audio focus pauses and resumes, media keys and lock-screen controls stay in sync, and a live native session restores after WebView or activity recreation.</li>
+        <li>downloads win over prefetched streams, stream recovery keeps position and retries cleanly, and shuffle/repeat-all edge cases are fixed.</li>
+        <li>Monochrome starts faster with no header probe, rejects track pages by URL, uses an isolated challenge WebView with theme, progress, retry and activity-recreation safety, and prefers version-requested matches.</li>
+        <li>strict-offline filters remote artwork across UI, player bar and media session; plugin permissions keep legacy <code>[]</code> compatibility, add <code>[&quot;none&quot;]</code> default-deny and block cross-plugin global settings namespaces.</li>
+        <li>backup restore validates archives and SQLite migrations before swapping live files, stops native playback before reloading, and cleans stale WAL/SHM files.</li>
+        <li>native service fixes foreground-start refusal, pending-state races, queue-tail reconciliation and DSP settings on cold start.</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>playback position saves per queue item and restores paused after restart; native DSP applies preamp, speed/pitch, EQ, bass, loudness, ReplayGain and limiter, with bypass neutralising the chain and output remaining non-exclusive.</li>
+        <li>stream picker adds resolving/error states, retry, cross-source search and a Wrong version action for Monochrome and other providers; wrong-version reports work end to end.</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>dontkillmyapp battery guide added to Downloads; Hide Slop is unified across search and dashboard with explanations and source metadata.</li>
+        <li>release workflows pin actions by SHA, verify checksum/version/provenance, run Android debug, Rust and Kotlin checks, and include light and heavy device torture scripts.</li>
+      </ul></div>
+      <div class="group security"><h3>Security</h3><ul>
+        <li>local stream proxy requires a per-launch token on stream, local-file and media routes, and loopback URLs rebind after restart.</li>
+        <li>native HTTP clients reject private-network, DNS-rebinding, unsafe redirect and IPv4-mapped/tunnel targets; signed URLs are redacted and artwork URIs validated.</li>
       </ul></div>
     </section>
 
