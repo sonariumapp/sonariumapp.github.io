@@ -85,7 +85,7 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.6</h2><span class="tag platform mobile">mobile</span><span class="tag">unreleased</span><span class="date">2026-12-21</span></div>
+      <div class="release-head"><h2>1.0.6</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-21</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>playback restore covers the native queue and activity/process recreation more completely; saved position and session state restore paused without starting playback on their own.</li>
         <li>Bluetooth route changes no longer republish USB status or reapply playback parameters, removing a pause/start delay when Bluetooth audio connects.</li>
@@ -94,6 +94,8 @@
         <li>strict offline is enforced in the JS HTTP host as well as native sync; backup import rejects case-variant skipped folders and dishonest entry sizes before touching live data, and the local stream server rejects non-regular files while keeping its per-launch token boundary.</li>
       </ul></div>
       <div class="group added"><h3>Added</h3><ul>
+        <li>Hebrew (he_IL) localization and right-to-left layout support across the app, including settings, player bar, queue, lyrics, dialogs and RTL-safe controls.</li>
+        <li>verified release tags submit the signed APK to HoloMarket moderation and refresh the Komi Store index; Komi Store indexes GitHub releases automatically.</li>
         <li>Smart Shuffle joins random, balanced and explore modes: related recommendations fill the queue while keeping your own tracks first and moving recently played tracks back.</li>
         <li>exclusive USB output is opt-in on Android 14+: Media3 AudioTrack is pinned to a USB DAC and requests BIT_PERFECT mixer attributes when supported, bypassing Sonarium DSP and falling back to Android's mixer with a diagnostic reason; DSD is not supported and no DAC hardware verification has been run.</li>
         <li>logic plugins now run in a dedicated Web Worker with typed JSON-only RPC; network, DOM, storage, wasm and Tauri/Android bridge globals are locked down, and CSP drops unsafe-eval; view plugins still render in the app page and are not isolated yet.</li>
@@ -101,6 +103,8 @@
         <li>history retention can keep plays forever or prune after 30/90/180/365 days, applied at startup and when changed.</li>
       </ul></div>
       <div class="group improved"><h3>Improved</h3><ul>
+        <li>Sonarium is now the default theme, with legacy nuclear:default falling back to it; the Discovery variety slider was removed and recommendation providers use a fixed variety.</li>
+        <li>lyrics UI strings are localized across supported locales including Hebrew, and the shared lyrics engine adds a LibreTranslate translation engine with backend API translation support.</li>
         <li>Bluetooth/LDAC awareness: diagnostics use the routed AudioTrack to report the active Bluetooth profile and device-supported sample rates such as 96 kHz, while Android keeps LDAC/codec negotiation and the non-exclusive mixer path.</li>
         <li>Android baseline profiles are packaged and checked in CI and release verification; release builds use R8 minification and resource shrinking, APK size budgets and trimming checks run in CI, and perf-benchmark adds repeatable cold/warm start and PSS benchmarking.</li>
         <li>lyrics providers update NetEase search/headers and OVH title cleanup, stop fetching Genius automatically, and keep request failures out of URLs.</li>
@@ -112,7 +116,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.5</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-16</span></div>
+      <div class="release-head"><h2>1.0.5</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-16</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>native Media3 is the default engine; audio focus pauses and resumes, media keys and lock-screen controls stay in sync, and a live native session restores after WebView or activity recreation.</li>
         <li>downloads win over prefetched streams, stream recovery keeps position and retries cleanly, and shuffle/repeat-all edge cases are fixed.</li>
