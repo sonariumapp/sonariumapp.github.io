@@ -49,14 +49,14 @@
             <li><a href="/docs/security-model/">Security model</a></li>
             <li><a href="/docs/trust/" class="active" aria-current="page">Trust</a>
             <ul class="docs-subnav">
-              <li><a href="#why-people-ask">Why people ask</a></li>
-              <li><a href="#what-sonarium-is">What Sonarium is</a></li>
-              <li><a href="#permissions-and-why">Permissions and why</a></li>
-              <li><a href="#where-the-network-goes">Where the network goes</a></li>
-              <li><a href="#the-apk-you-download">The APK you download</a></li>
-              <li><a href="#google-developer-verification">Google developer verification</a></li>
-              <li><a href="#if-an-antivirus-still-complains">If an antivirus still complains</a></li>
-              <li><a href="#what-we-do-not-do">What we do not do</a></li>
+              <li><a href="#why-people-ask">why people ask</a></li>
+              <li><a href="#what-sonarium-is">what Sonarium is</a></li>
+              <li><a href="#permissions-and-why">permissions and why</a></li>
+              <li><a href="#where-the-network-goes">where the network goes</a></li>
+              <li><a href="#the-apk-you-download">the APK you download</a></li>
+              <li><a href="#google-developer-verification">google developer verification</a></li>
+              <li><a href="#if-an-antivirus-still-complains">if an antivirus still complains</a></li>
+              <li><a href="#what-we-do-not-do">what we do not do</a></li>
             </ul></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
@@ -98,14 +98,14 @@
             <li><a href="/docs/security-model/">Security model</a></li>
             <li><a href="/docs/trust/" class="active" aria-current="page">Trust</a>
             <ul class="docs-subnav">
-              <li><a href="#why-people-ask">Why people ask</a></li>
-              <li><a href="#what-sonarium-is">What Sonarium is</a></li>
-              <li><a href="#permissions-and-why">Permissions and why</a></li>
-              <li><a href="#where-the-network-goes">Where the network goes</a></li>
-              <li><a href="#the-apk-you-download">The APK you download</a></li>
-              <li><a href="#google-developer-verification">Google developer verification</a></li>
-              <li><a href="#if-an-antivirus-still-complains">If an antivirus still complains</a></li>
-              <li><a href="#what-we-do-not-do">What we do not do</a></li>
+              <li><a href="#why-people-ask">why people ask</a></li>
+              <li><a href="#what-sonarium-is">what Sonarium is</a></li>
+              <li><a href="#permissions-and-why">permissions and why</a></li>
+              <li><a href="#where-the-network-goes">where the network goes</a></li>
+              <li><a href="#the-apk-you-download">the APK you download</a></li>
+              <li><a href="#google-developer-verification">google developer verification</a></li>
+              <li><a href="#if-an-antivirus-still-complains">if an antivirus still complains</a></li>
+              <li><a href="#what-we-do-not-do">what we do not do</a></li>
             </ul></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
             <li><a href="/docs/roadmap/">Roadmap</a></li>
@@ -133,7 +133,7 @@
 <p>Short answer: no. Sonarium is an AGPL music player, not a remote access tool.
 This page explains what it does, what it does not do, and how to check the APK
 yourself instead of trusting a warning dialog.</p>
-<h2 id="why-people-ask">Why people ask</h2>
+<h2 id="why-people-ask">why people ask</h2>
 <p>Sonarium is not on the Play Store yet. Android therefore treats the APK as an
 unknown app, and Play Protect shows the same &quot;unsafe app blocked&quot; or &quot;app
 scanned&quot; prompt it shows for every sideloaded build, including F-Droid apps. An
@@ -144,7 +144,7 @@ Those are heuristics, not evidence of a RAT.</p>
 device admin, overlay windows, SMS or call access, contacts, location, screen
 capture, or a remote command server. The manifest below does not ask for any of
 them.</p>
-<h2 id="what-sonarium-is">What Sonarium is</h2>
+<h2 id="what-sonarium-is">what Sonarium is</h2>
 <ul>
 <li>A fork of Nuclear, AGPL 3.0, with the source public:
 <a href="https://github.com/sonariumapp/sonarium">https://github.com/sonariumapp/sonarium</a></li>
@@ -152,7 +152,7 @@ them.</p>
 <li>No accounts, no telemetry, no analytics, no crash reporting, no ads.</li>
 <li>No self-updater. The app never downloads and installs another APK.</li>
 </ul>
-<h2 id="permissions-and-why">Permissions and why</h2>
+<h2 id="permissions-and-why">permissions and why</h2>
 <table>
 <thead>
 <tr>
@@ -191,7 +191,7 @@ them.</p>
 </tbody></table>
 <p>It does not request location, camera, microphone, contacts, SMS, call log,
 accessibility, device admin, overlay, or &quot;install unknown apps&quot;.</p>
-<h2 id="where-the-network-goes">Where the network goes</h2>
+<h2 id="where-the-network-goes">where the network goes</h2>
 <ul>
 <li>Music providers and metadata sources you select (Spotify, YouTube, SoundCloud,
 Monochrome, archive.org, Deezer and the like).</li>
@@ -199,35 +199,38 @@ Monochrome, archive.org, Deezer and the like).</li>
 <li>Nowhere else. There is no Sonarium account backend and no analytics endpoint.</li>
 </ul>
 <p>The privacy dashboard keeps a local, redacted request log. Strict offline mode
-blocks non-loopback requests at the plugin, app API, native HTTP, stream proxy
-and desktop yt-dlp boundaries. Loopback is still allowed. Direct native audio URLs are
-skipped in strict offline mode so the loopback proxy and its policy checks stay
-in the path, and remote artwork is filtered across the UI, player bar and media
-session.</p>
-<h2 id="the-apk-you-download">The APK you download</h2>
+blocks non-loopback requests at the JS HTTP host, plugin, app API, native HTTP,
+stream proxy, download commands, native artwork loader and desktop yt-dlp
+boundaries. Loopback is still allowed. Direct native audio URLs are skipped in
+strict offline mode so the loopback proxy and its policy checks stay in the
+path, and remote artwork is filtered across the UI, player bar and media
+session. Logs, exported logs and diagnostics redact URLs, query strings, auth
+headers, bearer tokens and sensitive fields; local diagnostics stay on-device
+unless you share them.</p>
+<h2 id="the-apk-you-download">the APK you download</h2>
 <ul>
 <li>Built from the tagged source and signed with the Sonarium release key
 (<code>CN=Sonarium Release</code>, SHA-256
 <code>c246983b70bf9958620ee8c2c4432d37909bdb63980ef600652831c3ced349d6</code>).</li>
 <li>Every release publishes the APK SHA-256 and a <code>release-manifest.json</code>.</li>
 <li>GitHub releases also carry a build provenance attestation.</li>
-<li>The release workflow refuses a debug signer, a missing ABI or a version
-mismatch.</li>
+<li>The release workflow refuses a debug signer, a missing ABI, a version
+mismatch or a failed APK size/trimming check.</li>
 </ul>
-<p>Check it:</p>
-<pre><code class="language-bash">sha256sum sonarium-1.0.3.apk
-apksigner verify --print-certs sonarium-1.0.3.apk
+<p>Check it (substitute the version you downloaded, for example <code>1.0.6</code>):</p>
+<pre><code class="language-bash">sha256sum sonarium-*.apk
+apksigner verify --print-certs sonarium-*.apk
 </code></pre>
 <p>Compare the hash with the release page and the certificate with the fingerprint
 above. If they do not match, do not install it.</p>
-<h2 id="google-developer-verification">Google developer verification</h2>
+<h2 id="google-developer-verification">google developer verification</h2>
 <p>Android apps on certified devices with Play Services will require developer
 identity verification from 2026/2027. Sonarium is a FOSS/sideloaded app and
 uses the <a href="https://github.com/woheller69/FreeDroidWarn">FreeDroidWarn</a> notice to
 explain this once per version. The app continues to work on LineageOS, /e/OS,
 CalyxOS, GrapheneOS and any device without Play Services, and it can always be
 installed over ADB.</p>
-<h2 id="if-an-antivirus-still-complains">If an antivirus still complains</h2>
+<h2 id="if-an-antivirus-still-complains">if an antivirus still complains</h2>
 <ol>
 <li>Compare the hash with the release page; a modified APK is the real risk.</li>
 <li>Check the signer certificate, not only the file name.</li>
@@ -237,12 +240,14 @@ see <a href="/docs/building/">Building</a>.</li>
 as a false positive; do not install from a mirror that does not publish a
 hash.</li>
 </ol>
-<h2 id="what-we-do-not-do">What we do not do</h2>
+<h2 id="what-we-do-not-do">what we do not do</h2>
 <ul>
 <li>No remote shell, no screen streaming, no keylogging, no background SMS.</li>
 <li>No hidden second APK, no dynamic code download outside curated plugins.</li>
-<li>Plugins are SHA-256 pinned, compiled in the WebView and cannot call native
-bridge methods outside the host surface.</li>
+<li>Logic plugins are SHA-256 pinned, compiled on the host and run in a locked
+down Web Worker with host-enforced capabilities and typed JSON-only RPC; the
+CSP has no <code>unsafe-eval</code>. View plugins still render in the app page and are
+not iframe-isolated yet.</li>
 <li>No &quot;anti-theft&quot; or device-admin features.</li>
 </ul>
 <p>If you find behaviour that contradicts this page, that is a security bug.

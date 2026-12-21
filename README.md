@@ -25,13 +25,17 @@ new feature), update the bullets here in the same commit.
 
 ## platforms
 
-the site covers the android app. a desktop port is in progress and is listed as
-coming soon, with no download link.
+the site covers the android app. desktop builds stay private and are not
+published; the site lists desktop as a private build with no download link.
 
 
 ## content updates
 
-`node scripts/update-content.mjs` regenerates the changelog from the app's
-`sonarium-changelog.json` and points the direct download at the newest GitHub
-release APK. The `Update site content` workflow runs it every six hours and can
-be dispatched manually. `download/index.html` is the clean direct-download page.
+`npm run build-docs` regenerates the rendered docs under `docs/` from
+`wiki-src/`. `node scripts/update-content.mjs` regenerates the changelog from
+the app's `sonarium-changelog.json`, updates `releases.json` and points the
+direct download at the newest release APK. It reads the changelog from GitCafe
+first with raw GitHub fallback, and prefers GitCafe release assets when
+reachable, falling back to GitHub. The `Update site content` workflow runs it
+hourly (minute 17) and can be dispatched manually. `download/index.html` is the
+clean direct-download page.

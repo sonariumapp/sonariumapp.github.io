@@ -3,7 +3,7 @@
 Sonarium ships as a signed APK for Android. There is no Play Store listing and
 no account to sign into.
 
-## Direct download
+## direct download
 
 The newest signed APK is always at [/download/](/download/). That page points
 at the current release and falls back between GitCafe and GitHub, so it does not
@@ -28,7 +28,7 @@ file so it ends in `.apk` and try again.
 You can verify the download first. See [the FAQ](/docs/faq/) and
 [the trust notes](/docs/trust/).
 
-## Supported Android
+## supported Android
 
 Android 8.1 (API 27) is the floor. The APK is compiled with `minSdk 27` and the
 Oreo paths (notification channel, foreground service start, legacy storage
@@ -41,7 +41,7 @@ Keep Android System WebView updated. The UI uses modern CSS (`oklch`,
 `color-mix`, `dvh`, `:has`) and needs Chromium 111 or newer in the WebView.
 Older WebViews will render wrong colours or refuse some layouts.
 
-## Upgrading from the early betas
+## upgrading from the early betas
 
 beta.1 was signed with an Android debug key and beta.2 was unsigned. From
 beta.3 on, every release is signed with the Sonarium release key. Android sees
@@ -62,22 +62,33 @@ With Obtainium or the direct APK there is no account and no Play Store.
 [Komi Store](https://komistore.app/) automatically indexes public GitHub
 repositories that publish releases. Sonarium's GitHub repo is
 [sonariumapp/sonarium](https://github.com/sonariumapp/sonarium), so search
-Sonarium in Komi Store to get the same signed APK. No special account is
-needed.
+Sonarium in Komi Store or add the repository to get the same signed APK. The
+release workflow also asks Komi Store to refresh its index after release
+verification succeeds. No special account is needed.
+
+Komi Store serves the same signed release APK from GitHub, so it shares the
+signing lineage and updates install over GitHub, GitCafe and Obtainium builds
+without uninstalling.
 
 ## HoloMarket
 
-Not listed yet. Tagged releases are submitted to
-[HoloMarket](https://neotica.id/holomarket) after verification and require
-owner moderation. Once accepted, the listing will use the same signed release
-APK. Sonarium requires Android 8.1 (API 27).
+Not listed yet. Verified tagged releases are submitted to
+[HoloMarket](https://neotica.id/holomarket)'s moderation queue after
+verification and require owner approval before they appear. The same signed
+release APK is uploaded, so once accepted it updates over GitHub/GitCafe builds
+without uninstalling. Sonarium requires Android 8.1 (API 27). HoloMarket is a
+third-party store; Sonarium has no account integration with it.
 
 ## F-Droid
 
-Not available yet. F-Droid builds every package from source, so the build has
-to be reproducible on their infrastructure first. There is no date promised.
+Not available yet, and nothing has been submitted or built. A recipe is
+prepared in the app repository, but no date is promised. F-Droid builds every
+package from source and signs with its own key, so its APK would be a separate
+install lineage from the release APK; switching would require uninstalling and
+reinstalling. Byte-identical reproducible builds are not achieved or verified
+yet.
 
-## Platforms
+## platforms
 
 - **GrapheneOS:** works. Use the usual "install unknown apps" permission per
   app. No accessibility service or exotic permissions needed.
@@ -88,11 +99,12 @@ to be reproducible on their infrastructure first. There is no date promised.
 - **Desktop:** not available or published. Desktop builds stay private and
   there is no release date.
 
-## First run
+## first run
 
 Internet is only needed for streaming, lyrics, artwork, plugin and theme
 registry checks, and first-run plugin and helper downloads. There is no update
 check and no self-updater. Local files and downloads work offline. With network
 available, the app seeds its default plugin stack on first launch on Android
-(YouTube, SoundCloud, metadata, artwork and dashboard plugins). Android uses its built-in native YouTube resolver; no separate yt-dlp helper is downloaded on Android. See
-[Playback](/docs/playback/).
+(YouTube, SoundCloud, metadata, artwork and dashboard plugins). Android uses its
+built-in native YouTube resolver; no separate yt-dlp helper is downloaded on
+Android. See [Playback](/docs/playback/).

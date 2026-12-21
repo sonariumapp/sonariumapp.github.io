@@ -3,7 +3,7 @@
 Sonarium keeps Nuclear's plugin model: a plugin is a zip with a manifest and
 source, pinned by a SHA-256 in the registry.
 
-## How it works
+## how it works
 
 When you install a plugin:
 
@@ -15,15 +15,26 @@ When you install a plugin:
 2. The zip is downloaded into app-private storage under `plugins/.downloads`.
 3. The SHA-256 is computed and compared with the registry entry. A mismatch
    refuses the install.
-4. The zip is extracted, registered in your local plugin registry, and
-   compiled with esbuild wasm inside the WebView.
-5. The compiled module is evaluated with the plugin API injected.
+4. The zip is extracted, registered in your local plugin registry, and logic
+   plugins are compiled with esbuild wasm on the host.
+5. Logic plugin code runs in a dedicated Web Worker with a typed JSON-only RPC
+   shim for the plugin API. Network, DOM, storage, wasm and Tauri/Android
+   bridge globals are locked down before plugin code runs, non-JSON values are
+   rejected at the RPC boundary, and the CSP has no `unsafe-eval` (it keeps
+   `wasm-unsafe-eval` for esbuild-wasm and `blob:` for module imports).
 
-Plugins can register metadata, streaming, lyrics, dashboard, playlist and
-discovery providers, plus custom views, widgets, navigation entries, settings
-and playback hooks. The SDK types live in `@nuclearplayer/plugin-sdk`.
+Logic plugins can register metadata, streaming, lyrics, dashboard, playlist and
+discovery providers, plus settings, navigation and playback hooks. Provider
+arguments and results cross the worker boundary as plain JSON. Custom
+view/widget registration (`api.Views.register`, settings widgets) is
+unavailable inside the worker until view iframe isolation lands; those calls
+fail with `plugin-view-host-unavailable` or `plugin-widget-host-unavailable`.
+View plugin code still renders in the app page and is not iframe-isolated yet,
+so it can reach the app DOM and bridge. The logic worker is same-origin, not an
+OS process sandbox, and has no CPU or memory quota. The SDK types live in
+`@nuclearplayer/plugin-sdk`.
 
-## Registry and community plugins
+## registry and community plugins
 
 The app reads `sonariumapp/sonarium-plugins`. That registry ships only
 mobile-capable entries, hides desktop-only plugins, and merges the community
@@ -37,10 +48,10 @@ and permissions, forbidden native and browser APIs, esbuild bundle, size limits,
 and the SHA-256 of the exact zip. Passing CI is not automatic acceptance. A
 maintainer still reviews the code.
 
-## Permissions
+## permissions
 
 Plugins declare capabilities in `package.json` under `nuclear.permissions`. As
-of the 1.0.5 tree the host enforces them; they are no longer informational.
+of the 1.0.6 tree the host enforces them; they are no longer informational.
 
 - `network` or `network:*` allows unrestricted network access through
   `api.Http.fetch`.
@@ -59,7 +70,8 @@ of the 1.0.5 tree the host enforces them; they are no longer informational.
 
 `api.Ytdlp` needs unrestricted `network`; a host-scoped plugin is denied.
 
-Enforcement lives in `createPluginAPI`, which wraps the hosts:
+Enforcement lives in `createPluginAPI`, on the host side of the worker RPC,
+which wraps the hosts:
 
 - `api.Http` checks the network policy before the strict-offline gate.
 - `api.History`, `api.Favorites`, `api.Playlists` and `api.Shell` require their
@@ -70,13 +82,15 @@ Enforcement lives in `createPluginAPI`, which wraps the hosts:
 - A denied call throws `PluginCapabilityError` with `plugin-capability-denied`
   and logs the plugin id.
 
-The sandbox still blocks the raw bridge, storage and global fetch; capability
-grants are a second, independent layer. Plugins still run as compiled
-JavaScript in the WebView realm with shadowed globals, so this is containment,
-not isolation: a malicious plugin is close to app compromise. The installed
-plugin card shows the declared permissions.
+The worker locks down raw bridge, storage, DOM, messaging, wasm and network
+globals before plugin code runs; capability grants are a second, independent
+layer enforced on the host. View plugins still run in the app page realm with
+app DOM and bridge access, which is the remaining isolation gap. A hostile
+logic plugin cannot directly reach the DOM or native bridge from the worker, but
+it can still consume CPU or memory and attempt engine-level exploits. The
+installed plugin card shows the declared permissions.
 
-## Write a plugin
+## write a plugin
 
 ```sh
 npm install
@@ -94,7 +108,8 @@ viewport. Test on a phone, not only in a desktop window.
 See [the security model](/docs/security-model/) and
 [the HTTP API](/docs/api/) for the host boundary.
 
-## Updates
+## updates
 
 Plugin auto-update is on by default and goes through the same download and hash
-check. The registry is pinned and mobile-filtered.
+check. The registry is pinned and mobile-filtered. The registry refuses a lower
+version on auto-update.

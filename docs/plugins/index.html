@@ -38,11 +38,11 @@
             <li><a href="/docs/playback/">Playback</a></li>
             <li><a href="/docs/plugins/" class="active" aria-current="page">Plugins</a>
             <ul class="docs-subnav">
-              <li><a href="#how-it-works">How it works</a></li>
-              <li><a href="#registry-and-community-plugins">Registry and community plugins</a></li>
-              <li><a href="#permissions">Permissions</a></li>
-              <li><a href="#write-a-plugin">Write a plugin</a></li>
-              <li><a href="#updates">Updates</a></li>
+              <li><a href="#how-it-works">how it works</a></li>
+              <li><a href="#registry-and-community-plugins">registry and community plugins</a></li>
+              <li><a href="#permissions">permissions</a></li>
+              <li><a href="#write-a-plugin">write a plugin</a></li>
+              <li><a href="#updates">updates</a></li>
             </ul></li>
             <li><a href="/docs/themes/">Themes</a></li>
             <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
@@ -84,11 +84,11 @@
             <li><a href="/docs/playback/">Playback</a></li>
             <li><a href="/docs/plugins/" class="active" aria-current="page">Plugins</a>
             <ul class="docs-subnav">
-              <li><a href="#how-it-works">How it works</a></li>
-              <li><a href="#registry-and-community-plugins">Registry and community plugins</a></li>
-              <li><a href="#permissions">Permissions</a></li>
-              <li><a href="#write-a-plugin">Write a plugin</a></li>
-              <li><a href="#updates">Updates</a></li>
+              <li><a href="#how-it-works">how it works</a></li>
+              <li><a href="#registry-and-community-plugins">registry and community plugins</a></li>
+              <li><a href="#permissions">permissions</a></li>
+              <li><a href="#write-a-plugin">write a plugin</a></li>
+              <li><a href="#updates">updates</a></li>
             </ul></li>
             <li><a href="/docs/themes/">Themes</a></li>
             <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
@@ -126,7 +126,7 @@
       </header>
 <p>Sonarium keeps Nuclear&#39;s plugin model: a plugin is a zip with a manifest and
 source, pinned by a SHA-256 in the registry.</p>
-<h2 id="how-it-works">How it works</h2>
+<h2 id="how-it-works">how it works</h2>
 <p>When you install a plugin:</p>
 <ol>
 <li>The store reads <code>plugins.json</code> and <code>plugins.json.sig</code> from
@@ -137,14 +137,25 @@ Ed25519 signature.</li>
 <li>The zip is downloaded into app-private storage under <code>plugins/.downloads</code>.</li>
 <li>The SHA-256 is computed and compared with the registry entry. A mismatch
 refuses the install.</li>
-<li>The zip is extracted, registered in your local plugin registry, and
-compiled with esbuild wasm inside the WebView.</li>
-<li>The compiled module is evaluated with the plugin API injected.</li>
+<li>The zip is extracted, registered in your local plugin registry, and logic
+plugins are compiled with esbuild wasm on the host.</li>
+<li>Logic plugin code runs in a dedicated Web Worker with a typed JSON-only RPC
+shim for the plugin API. Network, DOM, storage, wasm and Tauri/Android
+bridge globals are locked down before plugin code runs, non-JSON values are
+rejected at the RPC boundary, and the CSP has no <code>unsafe-eval</code> (it keeps
+<code>wasm-unsafe-eval</code> for esbuild-wasm and <code>blob:</code> for module imports).</li>
 </ol>
-<p>Plugins can register metadata, streaming, lyrics, dashboard, playlist and
-discovery providers, plus custom views, widgets, navigation entries, settings
-and playback hooks. The SDK types live in <code>@nuclearplayer/plugin-sdk</code>.</p>
-<h2 id="registry-and-community-plugins">Registry and community plugins</h2>
+<p>Logic plugins can register metadata, streaming, lyrics, dashboard, playlist and
+discovery providers, plus settings, navigation and playback hooks. Provider
+arguments and results cross the worker boundary as plain JSON. Custom
+view/widget registration (<code>api.Views.register</code>, settings widgets) is
+unavailable inside the worker until view iframe isolation lands; those calls
+fail with <code>plugin-view-host-unavailable</code> or <code>plugin-widget-host-unavailable</code>.
+View plugin code still renders in the app page and is not iframe-isolated yet,
+so it can reach the app DOM and bridge. The logic worker is same-origin, not an
+OS process sandbox, and has no CPU or memory quota. The SDK types live in
+<code>@nuclearplayer/plugin-sdk</code>.</p>
+<h2 id="registry-and-community-plugins">registry and community plugins</h2>
 <p>The app reads <code>sonariumapp/sonarium-plugins</code>. That registry ships only
 mobile-capable entries, hides desktop-only plugins, and merges the community
 registry from
@@ -155,9 +166,9 @@ the store.</p>
 and permissions, forbidden native and browser APIs, esbuild bundle, size limits,
 and the SHA-256 of the exact zip. Passing CI is not automatic acceptance. A
 maintainer still reviews the code.</p>
-<h2 id="permissions">Permissions</h2>
+<h2 id="permissions">permissions</h2>
 <p>Plugins declare capabilities in <code>package.json</code> under <code>nuclear.permissions</code>. As
-of the 1.0.5 tree the host enforces them; they are no longer informational.</p>
+of the 1.0.6 tree the host enforces them; they are no longer informational.</p>
 <ul>
 <li><code>network</code> or <code>network:*</code> allows unrestricted network access through
 <code>api.Http.fetch</code>.</li>
@@ -175,7 +186,8 @@ domain grants). A new plugin that wants the strict model declares <code>none</co
 its explicit capability list.</li>
 </ul>
 <p><code>api.Ytdlp</code> needs unrestricted <code>network</code>; a host-scoped plugin is denied.</p>
-<p>Enforcement lives in <code>createPluginAPI</code>, which wraps the hosts:</p>
+<p>Enforcement lives in <code>createPluginAPI</code>, on the host side of the worker RPC,
+which wraps the hosts:</p>
 <ul>
 <li><code>api.Http</code> checks the network policy before the strict-offline gate.</li>
 <li><code>api.History</code>, <code>api.Favorites</code>, <code>api.Playlists</code> and <code>api.Shell</code> require their
@@ -186,12 +198,14 @@ another plugin&#39;s <code>plugin.&lt;id&gt;.*</code> namespace.</li>
 <li>A denied call throws <code>PluginCapabilityError</code> with <code>plugin-capability-denied</code>
 and logs the plugin id.</li>
 </ul>
-<p>The sandbox still blocks the raw bridge, storage and global fetch; capability
-grants are a second, independent layer. Plugins still run as compiled
-JavaScript in the WebView realm with shadowed globals, so this is containment,
-not isolation: a malicious plugin is close to app compromise. The installed
-plugin card shows the declared permissions.</p>
-<h2 id="write-a-plugin">Write a plugin</h2>
+<p>The worker locks down raw bridge, storage, DOM, messaging, wasm and network
+globals before plugin code runs; capability grants are a second, independent
+layer enforced on the host. View plugins still run in the app page realm with
+app DOM and bridge access, which is the remaining isolation gap. A hostile
+logic plugin cannot directly reach the DOM or native bridge from the worker, but
+it can still consume CPU or memory and attempt engine-level exploits. The
+installed plugin card shows the declared permissions.</p>
+<h2 id="write-a-plugin">write a plugin</h2>
 <pre><code class="language-sh">npm install
 npm run new -- --id=nuclear-plugin-my-plugin --name=&quot;My Plugin&quot; \
   --author=your-name --description=&quot;What it does.&quot; --category=metadata
@@ -204,9 +218,10 @@ path only in development on desktop. Custom views should fit a 392 px Android
 viewport. Test on a phone, not only in a desktop window.</p>
 <p>See <a href="/docs/security-model/">the security model</a> and
 <a href="/docs/api/">the HTTP API</a> for the host boundary.</p>
-<h2 id="updates">Updates</h2>
+<h2 id="updates">updates</h2>
 <p>Plugin auto-update is on by default and goes through the same download and hash
-check. The registry is pinned and mobile-filtered.</p>
+check. The registry is pinned and mobile-filtered. The registry refuses a lower
+version on auto-update.</p>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-prev" href="/docs/playback/">
           <span>Previous</span>

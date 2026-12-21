@@ -2,7 +2,7 @@
 
 How a track goes from a search result to sound on Android.
 
-## Stream resolution
+## stream resolution
 
 When a queue item needs to play:
 
@@ -18,13 +18,32 @@ When a queue item needs to play:
 5. Only one resolution runs at a time. Picking a new track aborts the old
    resolution and cleans up the abandoned item's state.
 
-The next track is prefetched while the current one plays, and cached head
-candidates are reused, so next and auto-advance no longer wait for a full
-provider round trip. The stream picker shows resolving and error states with
-retries, cross-source search and a **Wrong version** action for Monochrome and
-other provider plugins.
+The resolved audio source travels with candidates and retries so fallback does
+not lose the source that resolved. The next track is prefetched while the
+current one plays, and cached head candidates are reused, so next and
+auto-advance no longer wait for a full provider round trip. The stream picker
+shows resolving and error states with retries, cross-source search and a
+**Wrong version** action for Monochrome and other provider plugins.
 
-## Expiry
+## shuffle modes
+
+Shuffle has four modes: random, balanced, explore and smart.
+
+- **random** ignores play counts and shuffles uniformly.
+- **balanced** gives a moderate preference to less-played tracks.
+- **explore** strongly favours the least-played tracks.
+- **smart** uses the balanced weighting and adds related recommendations to
+  the queue while shuffle is active. Your own tracks stay at least two thirds
+  of the queue, recommendations are interleaved after every two user tracks,
+  recently played tracks move to the back, and same-artist or same-album
+  neighbours are avoided when another track can take the slot. Smart Shuffle
+  reuses the active discovery provider, then falls back to the personalized
+  feed.
+
+The 1.0.6 Discovery variety setting was removed; recommendation providers
+receive a fixed variety.
+
+## expiry
 
 Stream URLs from YouTube and similar providers are temporary. Two checks decide
 whether a candidate is stale:
@@ -36,7 +55,7 @@ whether a candidate is stale:
 
 Expired candidates are re-resolved instead of replayed.
 
-## Recovery
+## recovery
 
 If playback dies with a 403, a media element error or a fatal HLS error, the
 queue item is re-resolved with fresh candidates. The stale candidate list is
@@ -44,15 +63,20 @@ thrown away entirely so recovery does not keep hitting the same dead URL. HLS
 streams that fail to decode get one in-place recovery attempt before the item
 is re-resolved.
 
-## Loopback proxy
+The Monochrome Cloudflare playback check has a per-attempt watchdog, retries
+stalled loads and shows **Try again** / **Cancel** instead of spinning forever.
+HTTP errors and renderer crashes also close it cleanly.
+
+## loopback proxy
 
 Downloaded tracks and provider streams for the WebView engine are served from a
 local HTTP proxy on `127.0.0.1`. Its `/stream/`, `/local/` and `/media/` routes
 require the random 128-bit per-launch token query parameter returned by the
 `stream_server_token` command. The token is compared in constant time, and
 persisted local URLs are rebound to the current port and token after a restart.
-Release builds block cleartext HTTP for every host except `127.0.0.1` and
-`localhost`, exactly for this. Nothing else is allowed cleartext.
+The local stream server rejects non-regular files. Release builds block
+cleartext HTTP for every host except `127.0.0.1` and `localhost`, exactly for
+this. Nothing else is allowed cleartext.
 
 Since 1.0.3 the native engine streams Monochrome directly from the provider
 (HTTPS, no CORS) instead of through the proxy; that removed the extra hop behind
@@ -61,7 +85,7 @@ direct native provider path so streams go back through the proxy's checks. HLS
 URLs still play directly in the WebView and are not covered by the proxy gate
 yet.
 
-## Audio on Android
+## audio on Android
 
 On Android the native Media3/ExoPlayer path is the default:
 `core.playback.nativeAudio` is on by default. The foreground media service owns
@@ -70,7 +94,7 @@ two resolved upcoming tracks) for gapless advance, native audio focus and
 transport. The WebView keeps the queue and the UI. Preamp, speed/pitch, EQ,
 bass, loudness, ReplayGain and limiter are applied natively; **DSP bypass /
 external EQ** neutralises the native chain. Output is non-exclusive Android
-audio and the WebView DSP stays bypassed on this path.
+audio by default and the WebView DSP stays bypassed on this path.
 
 With `core.playback.nativeAudio` off (or on non-Android builds) audio plays in
 the WebView: one hidden HTML5 `<audio>` element with HLS through hls.js/MSE,
@@ -97,22 +121,80 @@ mirrored from WebView state), and the WebView DSP is active.
   paused after restart, and a live native session is adopted after WebView or
   activity recreation
 
+1.0.6 additions:
+
+- playback restore covers the native queue and activity/process recreation more
+  completely; saved position and session state restore paused without starting
+  playback on their own. Full native/WebView state restore across process death
+  remains pending.
+- Bluetooth route changes no longer republish USB status or reapply playback
+  parameters, removing a pause/start delay when Bluetooth audio connects.
+- audio output changes re-evaluate USB routes; the diagnostics report output
+  path, exclusive format, sample-rate match and fallback reason.
+
 Upcoming tracks are prefetched (two by 1.0.5) so next, auto-advance and the
 native lookahead window can start without waiting for a provider round trip.
-Downloads resolve from disk first and prefetch skips them.
+Downloads resolve from disk first, prefetch skips them, and downloads check
+free space before saving.
 
-Either engine's output is still decoded and mixed by Android (non-exclusive).
-There is no bit-perfect claim and no sample-rate negotiation yet. USB DACs are
-detected and their route and sample rate are reported.
+### exclusive USB output (opt-in, Android 14+)
 
-## Lossless
+`core.playback.usbExclusive` is off by default and surfaced in the DSP panel
+when a USB DAC is connected; `core.playback.usbPreferredDevice` picks the DAC.
+Media3 still decodes the track, and its audio sink uses a Sonarium `AudioTrack`
+provider:
+
+- the `AudioTrack` is pinned with `setPreferredDevice` to the selected USB
+  output (preferred id if still connected, else the first USB output);
+- on API 34+ the decoded PCM format must match a mixer format the DAC
+  advertises through `AudioManager.getSupportedMixerAttributes`; Sonarium
+  requests `AudioMixerAttributes` with `MIXER_BEHAVIOR_BIT_PERFECT` for that
+  sample rate, PCM encoding and channel layout, then verifies it with
+  `getPreferredMixerAttributes`;
+- the created `AudioTrack` must report the same sample rate;
+- while the exclusive path is active, Sonarium's native DSP effects,
+  ReplayGain, preamp and speed changes are neutralised;
+- any unsupported case (off, no USB DAC, API below 34, no matching mixer
+  format, rejected attributes or device pin, sample-rate mismatch,
+  offload/tunnel, DSD source) falls back to Media3's default `AudioTrack` /
+  Android mixer path and reports a fallback reason in diagnostics;
+- USB hotplug re-evaluates the route.
+
+This is not a custom UAPP-style USB host driver; it still uses Android
+`AudioTrack` and AudioFlinger and cannot bypass an OS/HAL that ignores the
+request. No DAC hardware verification has run yet; the policy and
+format/fallback logic have JVM unit tests. DSD/DSF/DFF is not supported and
+DoP is not implemented.
+
+### Bluetooth and LDAC diagnostics
+
+Diagnostics use the routed AudioTrack (with Bluetooth A2DP/SCO/LE Audio and
+USB fallback) to report the active device, Bluetooth profile and
+device-supported sample rates, such as 96 kHz on an LDAC-capable headset.
+Android keeps ownership of codec and LDAC negotiation, and the output remains
+the non-exclusive Android mixer path. Sonarium does not force LDAC mode and
+never claims bit-perfect Bluetooth output. The noisy-route check also uses the
+routed AudioTrack so a connected-but-inactive Bluetooth device does not mask a
+move back to the speaker.
+
+### output limits
+
+By default either engine's output is decoded and mixed by Android
+(non-exclusive) and there is no bit-perfect claim. The opt-in exclusive USB
+path only uses the decoded PCM rate; it does not switch to arbitrary rates
+beyond that. `sampleRate` in diagnostics is the system output property, while
+exclusive diagnostics report the actual `AudioTrack` rate and whether it
+matched the requested decoded rate. USB DACs are detected and reported with
+their route and sample rate.
+
+## lossless
 
 The built-in Monochrome provider streams lossless FLAC, reported up to 24-bit /
 96 kHz. The stream picker shows the bit depth and sample rate reported by the
 Monochrome picker response when available (there is no separate FLAC header
-probe in 1.0.5). Matching weighs duration and version tags so a remix, live cut
-or cover is not chosen over the real track, duplicate recordings are collapsed,
-and track pages returned instead of audio are rejected by URL. Signed URLs and
+probe). Matching weighs duration and version tags so a remix, live cut or cover
+is not chosen over the real track, duplicate recordings are collapsed, and
+track pages returned instead of audio are rejected by URL. Signed URLs and
 queries are not written to logs. A failed lossless candidate falls through to
 the other installed streaming providers.
 

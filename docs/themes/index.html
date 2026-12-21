@@ -39,10 +39,10 @@
             <li><a href="/docs/plugins/">Plugins</a></li>
             <li><a href="/docs/themes/" class="active" aria-current="page">Themes</a>
             <ul class="docs-subnav">
-              <li><a href="#the-curated-registry">The curated registry</a></li>
-              <li><a href="#install-and-apply">Install and apply</a></li>
-              <li><a href="#what-a-mobile-theme-needs">What a mobile theme needs</a></li>
-              <li><a href="#community-themes">Community themes</a></li>
+              <li><a href="#the-curated-registry">the curated registry</a></li>
+              <li><a href="#install-and-apply">install and apply</a></li>
+              <li><a href="#what-a-mobile-theme-needs">what a mobile theme needs</a></li>
+              <li><a href="#community-themes">community themes</a></li>
             </ul></li>
             <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
             <li><a href="/docs/api/">HTTP API</a></li>
@@ -84,10 +84,10 @@
             <li><a href="/docs/plugins/">Plugins</a></li>
             <li><a href="/docs/themes/" class="active" aria-current="page">Themes</a>
             <ul class="docs-subnav">
-              <li><a href="#the-curated-registry">The curated registry</a></li>
-              <li><a href="#install-and-apply">Install and apply</a></li>
-              <li><a href="#what-a-mobile-theme-needs">What a mobile theme needs</a></li>
-              <li><a href="#community-themes">Community themes</a></li>
+              <li><a href="#the-curated-registry">the curated registry</a></li>
+              <li><a href="#install-and-apply">install and apply</a></li>
+              <li><a href="#what-a-mobile-theme-needs">what a mobile theme needs</a></li>
+              <li><a href="#community-themes">community themes</a></li>
             </ul></li>
             <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
             <li><a href="/docs/api/">HTTP API</a></li>
@@ -124,13 +124,15 @@
       </header>
 <p>Sonarium ships a small set of basic themes and a marketplace of advanced
 themes. Both are applied before the first screen paints, and both follow the
-system, light, or dark mode you pick.</p>
-<h2 id="the-curated-registry">The curated registry</h2>
+system, light, or dark mode you pick. In 1.0.6 the Sonarium brand theme is the
+default; legacy <code>nuclear:default</code> selections fall back to it.</p>
+<h2 id="the-curated-registry">the curated registry</h2>
 <p>The app reads <code>v2/themes.json</code> from
-<a href="https://git.cafe/sonariumapp/sonarium-themes">sonarium-themes</a>. That repo is
-the filter: a theme is only listed if it is complete enough for the phone shell.</p>
-<p><code>theme-registry</code> is the upstream mirror. It is not what the app reads.</p>
-<h2 id="install-and-apply">Install and apply</h2>
+<a href="https://git.cafe/sonariumapp/sonarium-themes">sonarium-themes</a>, fetched from
+GitCafe first with raw GitHub as fallback. That repo is the filter: a theme is
+only listed if it is complete enough for the phone shell.</p>
+<p><code>sonarium-theme-registry</code> is the upstream mirror. It is not what the app reads.</p>
+<h2 id="install-and-apply">install and apply</h2>
 <ol>
 <li>Open <strong>Settings → Themes → Store</strong>.</li>
 <li>Install a theme. It applies immediately.</li>
@@ -138,8 +140,8 @@ the filter: a theme is only listed if it is complete enough for the phone shell.
 <li>The top bar theme button cycles system, light, and dark.</li>
 </ol>
 <p>Themes downloaded from the store are stored in app data, so they survive
-restarts. Uninstalling the active theme returns to the default basic theme.</p>
-<h2 id="what-a-mobile-theme-needs">What a mobile theme needs</h2>
+restarts. Uninstalling the active theme returns to the default Sonarium theme.</p>
+<h2 id="what-a-mobile-theme-needs">what a mobile theme needs</h2>
 <ul>
 <li>every shell token in both <code>vars</code> and <code>dark</code></li>
 <li>readable text: body, muted, primary, and accent labels at least 4.5:1</li>
@@ -149,7 +151,7 @@ restarts. Uninstalling the active theme returns to the default basic theme.</p>
 </ul>
 <p>CI checks tokens and contrast. It does not check taste. A maintainer still
 reviews the result.</p>
-<h2 id="community-themes">Community themes</h2>
+<h2 id="community-themes">community themes</h2>
 <p>Community submissions live in
 <a href="https://git.cafe/sonariumapp/sonarium-community-themes">sonarium-community-themes</a>.</p>
 <pre><code class="language-sh">npm run new -- --id=my-theme --name=&quot;My Theme&quot; --author=your-name

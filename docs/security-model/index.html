@@ -48,16 +48,17 @@
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/" class="active" aria-current="page">Security model</a>
             <ul class="docs-subnav">
-              <li><a href="#not-a-rat">Not a RAT</a></li>
-              <li><a href="#removed">Removed</a></li>
-              <li><a href="#built-in-adblocker">Built-in adblocker</a></li>
-              <li><a href="#stream-proxy">Stream proxy</a></li>
-              <li><a href="#strict-offline">Strict offline</a></li>
-              <li><a href="#media-session-lyrics">Media session lyrics</a></li>
-              <li><a href="#scoped-writes">Scoped writes</a></li>
-              <li><a href="#encrypted-backups">Encrypted backups</a></li>
+              <li><a href="#not-a-rat">not a RAT</a></li>
+              <li><a href="#removed">removed</a></li>
+              <li><a href="#built-in-adblocker">built-in adblocker</a></li>
+              <li><a href="#stream-proxy">stream proxy</a></li>
+              <li><a href="#strict-offline">strict offline</a></li>
+              <li><a href="#logs-and-diagnostics">logs and diagnostics</a></li>
+              <li><a href="#media-session-lyrics">media session lyrics</a></li>
+              <li><a href="#scoped-writes">scoped writes</a></li>
+              <li><a href="#encrypted-backups">encrypted backups</a></li>
               <li><a href="#sonarium-jam">Sonarium Jam</a></li>
-              <li><a href="#plugins">Plugins</a></li>
+              <li><a href="#plugins">plugins</a></li>
             </ul></li>
             <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
@@ -99,16 +100,17 @@
             <li><a href="/docs/faq/">FAQ</a></li>
             <li><a href="/docs/security-model/" class="active" aria-current="page">Security model</a>
             <ul class="docs-subnav">
-              <li><a href="#not-a-rat">Not a RAT</a></li>
-              <li><a href="#removed">Removed</a></li>
-              <li><a href="#built-in-adblocker">Built-in adblocker</a></li>
-              <li><a href="#stream-proxy">Stream proxy</a></li>
-              <li><a href="#strict-offline">Strict offline</a></li>
-              <li><a href="#media-session-lyrics">Media session lyrics</a></li>
-              <li><a href="#scoped-writes">Scoped writes</a></li>
-              <li><a href="#encrypted-backups">Encrypted backups</a></li>
+              <li><a href="#not-a-rat">not a RAT</a></li>
+              <li><a href="#removed">removed</a></li>
+              <li><a href="#built-in-adblocker">built-in adblocker</a></li>
+              <li><a href="#stream-proxy">stream proxy</a></li>
+              <li><a href="#strict-offline">strict offline</a></li>
+              <li><a href="#logs-and-diagnostics">logs and diagnostics</a></li>
+              <li><a href="#media-session-lyrics">media session lyrics</a></li>
+              <li><a href="#scoped-writes">scoped writes</a></li>
+              <li><a href="#encrypted-backups">encrypted backups</a></li>
               <li><a href="#sonarium-jam">Sonarium Jam</a></li>
-              <li><a href="#plugins">Plugins</a></li>
+              <li><a href="#plugins">plugins</a></li>
             </ul></li>
             <li><a href="/docs/trust/">Trust</a></li>
             <li><a href="/docs/removed-features/">Removed features</a></li>
@@ -134,30 +136,30 @@
         <h1>Security model</h1>
         <p class="docs-lede">The trust boundary and what it enforces.</p>
       </header>
-<p>This fork drops or hardens several things from Nuclear. Here is the honest
+<p>this fork drops or hardens several things from nuclear. here is the honest
 list.</p>
-<h2 id="not-a-rat">Not a RAT</h2>
+<h2 id="not-a-rat">not a RAT</h2>
 <p>Sonarium is not a remote access tool. It has no accessibility service, device
 admin, overlay windows, screen capture, SMS or contacts access, no remote shell
 and no self-updater. The antivirus / Play Protect question, the permission
 table and the APK verification steps are in <a href="/docs/trust/">Trust</a>.</p>
-<h2 id="removed">Removed</h2>
+<h2 id="removed">removed</h2>
 <ul>
-<li><strong>Telemetry.</strong> There is none here. No analytics or crash reporting libraries
+<li><strong>telemetry.</strong> There is none here. No analytics or crash reporting libraries
 are in the dependencies.</li>
-<li><strong>In-app APK installs and self-updater.</strong> The Android build has no
+<li><strong>in-app APK installs and self-updater.</strong> The Android build has no
 download-and-install path and no apk installer bridge. Updates come from the
 release page, a store or manual install; the app never downloads and installs
 another APK by itself.</li>
-<li><strong>Desktop servers.</strong> MPD and Discord Rich Presence are never initialized on
+<li><strong>desktop servers.</strong> MPD and Discord Rich Presence are never initialized on
 Android.</li>
 <li><strong>P2P and Spotify sync.</strong> The LAN sync server, its pairing flow and the
 Spotify account handoff are gone.</li>
-<li><strong>Stream verification.</strong> No artist, title or generated author ID is sent to a
+<li><strong>stream verification.</strong> No artist, title or generated author ID is sent to a
 third-party mapping service.</li>
 <li><strong>SponsorBlock.</strong> The external per-track segment lookup is gone.</li>
 </ul>
-<h2 id="built-in-adblocker">Built-in adblocker</h2>
+<h2 id="built-in-adblocker">built-in adblocker</h2>
 <p>The native HTTP layer and the local stream proxy refuse a generated host list
 compiled from the ad and privacy lists AdNauseam enables by default (EasyList
 and EasyPrivacy), plus explicit ad and AI-widget hosts the lists miss. Only
@@ -174,7 +176,7 @@ over block.</p>
 defaults are used. Regenerate the list with <code>node scripts/update-adblock.mjs</code>;
 the generated file is committed so release builds stay offline and
 reproducible.</p>
-<h2 id="stream-proxy">Stream proxy</h2>
+<h2 id="stream-proxy">stream proxy</h2>
 <p>The local stream proxy binds <code>127.0.0.1</code> only, requires a random 128-bit
 per-launch token in the <code>token</code> query parameter on every <code>/stream/</code>, <code>/local/</code>
 and <code>/media/</code> data route, and refuses non-loopback cleartext upstreams, ad and
@@ -185,24 +187,32 @@ SSRF bridge into other loopback services.</p>
 <p>The token is handed only to the app WebView through the <code>stream_server_token</code>
 Tauri command and compared in constant time. Persisted local URLs are rebound to
 the current port and token when used. Local files are served separately and are
-limited to audio extensions under shared storage.</p>
-<h2 id="strict-offline">Strict offline</h2>
-<p>Strict offline mode blocks non-loopback network destinations at the app API,
-plugin <code>api.Http</code>, native <code>http_fetch</code>, desktop yt-dlp, the Monochrome native bridge,
-the stream proxy, download commands and the native service artwork loader.
-Loopback stays available so local files, downloads, Jam and MPD keep working.
-Remote artwork is filtered across the UI, player bar and media session paths,
-and local files and downloads remain playable while strict offline is on.</p>
+limited to audio extensions under shared storage; the stream server rejects
+non-regular files.</p>
+<h2 id="strict-offline">strict offline</h2>
+<p>Strict offline mode blocks non-loopback network destinations at the JS HTTP host
+as well as the native sync, app API, plugin <code>api.Http</code>, native <code>http_fetch</code>,
+desktop yt-dlp, the Monochrome native bridge, the stream proxy, download
+commands and the native service artwork loader. Loopback stays available so
+local files, downloads, Jam and MPD keep working. Remote artwork is filtered
+across the UI, player bar and media session paths, and local files and
+downloads remain playable while strict offline is on.</p>
 <p>It is not a complete firewall: raw WebView fetch paths and direct or HLS audio
-stream URLs are not covered yet, and plugins still run in the WebView realm.
-The privacy dashboard keeps a local, redacted request log; hosts and paths stay
-in memory, are never saved, and query strings are stripped.</p>
-<h2 id="media-session-lyrics">Media session lyrics</h2>
+stream URLs are not covered yet, and view plugin code still runs in the page
+realm (logic plugins are in the hardened worker). The privacy dashboard keeps a
+local, redacted request log; hosts and paths stay in memory, are never saved,
+and query strings are stripped.</p>
+<h2 id="logs-and-diagnostics">logs and diagnostics</h2>
+<p>Logs, exported logs and diagnostics redact URLs, query strings, auth headers,
+bearer tokens and sensitive key/value pairs. Local diagnostics show crash/ANR
+markers from the previous session and recent native playback failures (up to
+five), stay on-device and are only shared when you export them.</p>
+<h2 id="media-session-lyrics">media session lyrics</h2>
 <p>The current track&#39;s lyrics are published as MediaSession extras
 (<code>lyrics.lrc</code>, <code>lyrics.plain</code>, <code>lyrics.offset_ms</code>) so controllers can sync
 them. Any app with media-control or notification-listener access can read
 them. They stay in the local session and are never uploaded by Sonarium.</p>
-<h2 id="scoped-writes">Scoped writes</h2>
+<h2 id="scoped-writes">scoped writes</h2>
 <p>The WebView downloads things: music and plugin zips. The download command
 resolves the target path and refuses anything outside the app&#39;s private data
 directory. It canonicalizes the parent and checks that it starts with the app
@@ -210,19 +220,20 @@ data directory. A compromised UI cannot write into shared storage or overwrite
 arbitrary files. Exporting a finished download to your public Downloads folder
 goes through the one Android bridge method that uses MediaStore, not raw file
 writes.</p>
-<h2 id="encrypted-backups">Encrypted backups</h2>
+<h2 id="encrypted-backups">encrypted backups</h2>
 <p>Backups are encrypted locally with Argon2id and AES-256-GCM and contain
 settings, playlists, queue, favorites, downloads metadata and history; audio
 files, downloads, plugins and existing backups are left out. The passphrase is
 never stored, and without it the backup cannot be restored.</p>
-<p>Restore checks archive limits, paths and compression ratios, validates and
-migrates the SQLite history database before replacing live files, clears stale
-WAL/SHM sidecars and swaps the live history pool safely. After a successful
-restore the app stops native playback and position checkpoints, then reloads so
-in-memory stores cannot overwrite the restored files. A wrong passphrase or
-malformed archive is rejected before live files are touched. Android backup is
-disabled in the manifest, so app-private files are not part of the normal
-Android backup flow.</p>
+<p>Restore checks archive limits, paths and compression ratios, rejects
+case-variant skipped folders and entries whose declared size does not match the
+archive payload, validates and migrates the SQLite history database before
+replacing live files, clears stale WAL/SHM sidecars and swaps the live history
+pool safely. After a successful restore the app stops native playback and
+position checkpoints, then reloads so in-memory stores cannot overwrite the
+restored files. A wrong passphrase or malformed archive is rejected before live
+files are touched. Android backup is disabled in the manifest, so app-private
+files are not part of the normal Android backup flow.</p>
 <h2 id="sonarium-jam">Sonarium Jam</h2>
 <p>The HTTP remote control server. See <a href="/docs/sonarium-jam/">Sonarium Jam</a>. It is
 opt-in and off by default. Every browser pairs with a QR code or 6-digit code
@@ -236,14 +247,21 @@ private DNS name such as <code>.lan</code>, <code>.local</code>, <code>.home</co
 <p>Pairing is auth, but the transport is still plain HTTP on the LAN, and a hostile
 device on the same Wi-Fi can reach the pairing endpoint. Do not enable Jam on
 public Wi-Fi.</p>
-<h2 id="plugins">Plugins</h2>
+<h2 id="plugins">plugins</h2>
 <p>Install plugins from the Sonarium marketplace; Android is store-only and
 refuses local plugin paths. The registry is verified with a pinned Ed25519
 signature, each install or update must carry a version, download URL and
-SHA-256, and the app refuses to extract a zip whose hash does not match.
-Plugins run as compiled JavaScript inside the WebView realm with shadowed
-globals, so this is containment, not isolation; a malicious plugin is close to
-app compromise.</p>
+SHA-256, and the app refuses to extract a zip whose hash does not match. Logic
+plugins compile on the host and run in a dedicated Web Worker with a hardened
+global scope and typed JSON-only RPC; network, DOM, storage, messaging, wasm and
+Tauri/Android bridge globals are locked down before plugin code runs. The CSP
+has no <code>unsafe-eval</code>; it keeps <code>wasm-unsafe-eval</code> for esbuild-wasm compilation
+and <code>blob:</code> for module imports, with <code>worker-src &#39;self&#39;</code>.</p>
+<p>Worker-hosted logic plugins cannot register custom views or widgets yet;
+view plugin code still runs in the app page realm and can reach the app DOM and
+bridge. That is the main remaining plugin isolation gap until phase 3 iframe
+isolation. The worker is same-origin, not an OS process sandbox, and has no CPU
+or memory quota; CSP and WebView process isolation remain the outer boundary.</p>
 <p>Host-enforced permissions cover network scopes, guarded domain hosts
 (<code>history</code>, <code>favorites</code>, <code>playlists</code>, <code>shell</code>), and global settings behind
 <code>storage</code> (including cross-plugin namespace isolation). A missing or empty
