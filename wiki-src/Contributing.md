@@ -55,7 +55,7 @@ they are.
 - report bugs with the diagnostics the issue template asks for, minus anything
   personal
 - try release candidates on real devices and report what broke
-- improve these docs and the [website](https://github.com/sonariumapp/sonarium-site)
+- improve these docs and the [website](https://github.com/sonariumapp/sonariumapp.github.io)
 
 behavior and contribution rules are in
 [CONTRIBUTING.md](https://github.com/sonariumapp/sonarium/blob/dev/CONTRIBUTING.md)
