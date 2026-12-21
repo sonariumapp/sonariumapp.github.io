@@ -32,8 +32,8 @@ first if a change is large.
 
 ## translators
 
-the mobile app ships ten locales: English (`en_US`), German, Spanish, French,
-Italian, Japanese, Polish, Portuguese (Brazil), Russian and Simplified
+the mobile app ships eleven locales: English (`en_US`), German, Spanish, French,
+Hebrew, Italian, Japanese, Polish, Portuguese (Brazil), Russian and Simplified
 Chinese. some strings still fall back to English, and long translations need
 layout checks on small phones.
 
