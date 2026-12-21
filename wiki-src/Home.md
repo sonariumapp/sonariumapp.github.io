@@ -31,6 +31,7 @@ nuclear-mobile fork. Same idea, rebuilt for phones.
 
 - [[installation]] get the APK
 - [[building]] build it yourself
+- [[contributing]] help with code, testing, translations and docs
 - [[plugins]] install plugins or write your own
 - [[themes]] curated themes and the community route
 - [[sonarium-jam]] control the player from a browser

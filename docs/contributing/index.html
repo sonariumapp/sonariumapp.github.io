@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributing — Sonarium Docs</title>
+  <meta name="description" content="Help with code, testing, translations and docs.">
+  <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
+</head>
+<body>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/docs/">Docs</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </div></nav>
+  <main class="docs-page">
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Community</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/contributing/" class="active" aria-current="page">Contributing</a>
+            <ul class="docs-subnav">
+              <li><a href="#developers-and-testers">developers and testers</a></li>
+              <li><a href="#translators">translators</a></li>
+              <li><a href="#other-ways-to-help">other ways to help</a></li>
+            </ul></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Community</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/contributing/" class="active" aria-current="page">Contributing</a>
+            <ul class="docs-subnav">
+              <li><a href="#developers-and-testers">developers and testers</a></li>
+              <li><a href="#translators">translators</a></li>
+              <li><a href="#other-ways-to-help">other ways to help</a></li>
+            </ul></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="/docs/contributing/">Contributing</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Contributing</span></div>
+      <header class="docs-article-head">
+        <h1>Contributing</h1>
+        <p class="docs-lede">Help with code, testing, translations and docs.</p>
+      </header>
+<p>Sonarium is a small open-source project with a lot of surface area, and we need
+more people. If you write Android, Kotlin, Rust, TypeScript or React, test
+apps on phones, write docs, or can translate, there is work to do.</p>
+<h2 id="developers-and-testers">developers and testers</h2>
+<p>start with the app repository and its contributing guide:</p>
+<ul>
+<li><a href="https://github.com/sonariumapp/sonarium">sonarium app</a> — <code>dev</code> is where the
+next release is being built</li>
+<li><a href="https://github.com/sonariumapp/sonarium/blob/dev/CONTRIBUTING.md">CONTRIBUTING.md</a></li>
+<li><a href="https://github.com/sonariumapp/sonarium/issues">issues</a></li>
+<li><a href="https://github.com/sonariumapp/sonarium/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22">help wanted</a></li>
+<li><a href="https://github.com/sonariumapp/sonarium/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good first issue</a></li>
+</ul>
+<p>areas where help is especially useful:</p>
+<ul>
+<li>Android 8.1, 9 and 15–17 testing, plus Bluetooth, call and USB DAC hardware</li>
+<li>native audio: exclusive USB audio, DSD paths, playback state restore</li>
+<li>plugin execution isolation and capability hardening</li>
+<li>accessibility, small-phone layouts and long-translation checks</li>
+<li>F-Droid metadata, reproducible builds and release tooling</li>
+<li>docs, the website and the plugin/theme registries</li>
+</ul>
+<p>rules, in short: small reviewable changes, one logical change per pull
+request, <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>
+with a sign-off, tests or checks for your change, and no drive-by or
+AI-generated contributions from new contributors. open an issue or discuss
+first if a change is large.</p>
+<h2 id="translators">translators</h2>
+<p>the mobile app ships ten locales: English (<code>en_US</code>), German, Spanish, French,
+Italian, Japanese, Polish, Portuguese (Brazil), Russian and Simplified
+Chinese. some strings still fall back to English, and long translations need
+layout checks on small phones.</p>
+<p>translations live in the app repository:</p>
+<ul>
+<li><a href="https://github.com/sonariumapp/sonarium/tree/dev/packages/i18n/src/locales">locale files</a></li>
+<li><a href="https://github.com/sonariumapp/sonarium/blob/dev/crowdin.yml">crowdin.yml</a></li>
+</ul>
+<p>if you are a native speaker who wants to help own a locale, open an issue or
+comment on the tracker instead of sending a bulk machine-translated file.
+english copy is the source of truth; keep technical terms and brand names as
+they are.</p>
+<h2 id="other-ways-to-help">other ways to help</h2>
+<ul>
+<li>submit a plugin or theme through the community registries:
+<a href="https://github.com/sonariumapp/sonarium-community-plugins">plugins</a> and
+<a href="https://github.com/sonariumapp/sonarium-community-themes">themes</a></li>
+<li>report bugs with the diagnostics the issue template asks for, minus anything
+personal</li>
+<li>try release candidates on real devices and report what broke</li>
+<li>improve these docs and the <a href="https://github.com/sonariumapp/sonarium-site">website</a></li>
+</ul>
+<p>behavior and contribution rules are in
+<a href="https://github.com/sonariumapp/sonarium/blob/dev/CONTRIBUTING.md">CONTRIBUTING.md</a>
+and the <a href="https://github.com/sonariumapp/sonarium/blob/dev/CODE_OF_CONDUCT.md">code of conduct</a>.</p>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/roadmap/">
+          <span>Previous</span>
+          <strong>Roadmap</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonarium-site/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
+    })();
+  </script>
+</body>
+</html>

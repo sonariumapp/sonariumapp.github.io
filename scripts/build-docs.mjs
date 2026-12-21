@@ -23,12 +23,14 @@ const pages = [
   { file: 'TRUST.md', slug: 'trust', title: 'Trust', group: 'reference', description: 'Antivirus warnings, permissions and verifying the APK.' },
   { file: 'Removed-Features.md', slug: 'removed-features', title: 'Removed features', group: 'reference', description: 'What was removed from upstream and why.' },
   { file: 'Roadmap.md', slug: 'roadmap', title: 'Roadmap', group: 'reference', description: 'Where Sonarium goes next.' },
+  { file: 'Contributing.md', slug: 'contributing', title: 'Contributing', group: 'community', description: 'Help with code, testing, translations and docs.' },
 ];
 
 const groups = [
   { id: 'start', label: 'Start here' },
   { id: 'using', label: 'Using Sonarium' },
   { id: 'reference', label: 'Reference' },
+  { id: 'community', label: 'Community' },
 ];
 
 const byFile = new Map(pages.map((page) => [page.file.replace(/\.md$/, '').toLowerCase(), page]));
@@ -134,6 +136,7 @@ const sidebar = (active, headings) => `
 ${navGroups(active, headings)}
         <div class="docs-sidebar-meta">
           <a href="/changelog/">Changelog</a>
+          <a href="/docs/contributing/">Contributing</a>
           <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
         </div>
       </div>
