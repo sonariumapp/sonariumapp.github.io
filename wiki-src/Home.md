@@ -55,7 +55,8 @@ off by default, the Sonarium theme and Hide Slop. New Android installs seed the
 default plugin stack when online: Monochrome, SoundCloud and YouTube for sound,
 Spotify metadata with Apple artwork, and the Deezer dashboard. APK releases are
 on [GitCafe](https://git.cafe/sonariumapp/sonarium/releases), mirrored on
-[GitHub](https://github.com/sonariumapp/sonarium/releases). No F-Droid yet.
+[GitHub](https://github.com/sonariumapp/sonarium/releases) and indexed on
+[Komi Store](https://komistore.app/). No F-Droid yet.
 Desktop builds stay private and are not published.
 
 ## upstream

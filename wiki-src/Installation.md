@@ -57,6 +57,21 @@ pre-release, enable "include prereleases".
 
 With Obtainium or the direct APK there is no account and no Play Store.
 
+## Komi Store
+
+[Komi Store](https://komistore.app/) automatically indexes public GitHub
+repositories that publish releases. Sonarium's GitHub repo is
+[sonariumapp/sonarium](https://github.com/sonariumapp/sonarium), so search
+Sonarium in Komi Store to get the same signed APK. No special account is
+needed.
+
+## HoloMarket
+
+Not listed yet. Tagged releases are submitted to
+[HoloMarket](https://neotica.id/holomarket) after verification and require
+owner moderation. Once accepted, the listing will use the same signed release
+APK. Sonarium requires Android 8.1 (API 27).
+
 ## F-Droid
 
 Not available yet. F-Droid builds every package from source, so the build has
