@@ -85,6 +85,19 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
+      <div class="release-head"><h2>1.0.7</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-23</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>Permanent Android audio-focus loss no longer auto-resumes or polls to steal focus back; noisy-route handling pauses when the active route cannot be confirmed as remote.</li>
+        <li>History SQLite storage is hardened and can recover from a corrupted history database with a user notice.</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>Performance mode and Android battery/power saver now reduce real work: motion and image-reveal animations are disabled, heavy visual effects are flattened, dashboard shelves are capped, and long mobile track rows skip offscreen rendering.</li>
+        <li>Lighter normal use: query cache defaults are bounded and stream prefetch is capped and skipped on power saver, data saver, or very slow connections.</li>
+        <li>The native Android audio engine is built in when available (no playback toggle), and the media service trims non-essential artwork/cache memory under memory pressure.</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
       <div class="release-head"><h2>1.0.6</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-21</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>playback restore covers the native queue and activity/process recreation more completely; saved position and session state restore paused without starting playback on their own.</li>
