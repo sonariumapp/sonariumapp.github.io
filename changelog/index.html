@@ -85,7 +85,24 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.6</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-21</span></div>
+      <div class="release-head"><h2>1.0.7</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-23</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>Android audio focus permanent loss no longer auto-resumes or polls to steal focus back; noisy-route handling pauses when the active route cannot be confirmed as remote.</li>
+        <li>history SQLite storage is hardened and can recover from a corrupted history database with a user notice.</li>
+        <li>native audio engine is built in when available (no playback toggle), keeping playback on the intended path.</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>performance mode and Android battery saver/power-save now reduce real work: motion and image-reveal animations are disabled, heavy visual effects are flattened, dashboard shelves/items are capped, non-essential dashboard sections are skipped in reduced-work mode, and long mobile track rows skip offscreen rendering.</li>
+        <li>normal usage is lighter too: query cache defaults are bounded, stream prefetch is capped and skipped on power-save/data-saver/very slow connections, and queue/list rendering does less avoidable work.</li>
+        <li>Android media service trims non-essential artwork/cache memory under memory pressure.</li>
+      </ul></div>
+      <div class="group removed"><h3>Removed</h3><ul>
+        <li>unused legacy dashboard widget code.</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.6</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-21</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>playback restore covers the native queue and activity/process recreation more completely; saved position and session state restore paused without starting playback on their own.</li>
         <li>Bluetooth route changes no longer republish USB status or reapply playback parameters, removing a pause/start delay when Bluetooth audio connects.</li>
