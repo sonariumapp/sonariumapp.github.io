@@ -107,8 +107,8 @@ viewport. Test on a phone, not only in a desktop window.
 
 See [the security model](/docs/security-model/),
 [the HTTP API](/docs/api/) and
-[Discord Rich Presence](/docs/discord-rpc/) for the host boundary and the
-optional Discord plugin.
+[Sonarium Mobile RPC](/docs/discord-rpc/) for the host boundary and the
+Android-only now-playing plugin.
 
 ## updates
 

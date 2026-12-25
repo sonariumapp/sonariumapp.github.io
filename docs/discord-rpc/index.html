@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discord Rich Presence — Sonarium Docs</title>
-  <meta name="description" content="Show the track you are playing on Discord with the optional plugin.">
+  <title>Sonarium Mobile RPC — Sonarium Docs</title>
+  <meta name="description" content="Android-only now-playing plugin for Discord Rich Presence and Fluxer/Stoat custom status.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
 </head>
@@ -40,14 +40,19 @@
             <li><a href="/docs/plugins/">Plugins</a></li>
             <li><a href="/docs/themes/">Themes</a></li>
             <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
-            <li><a href="/docs/discord-rpc/" class="active" aria-current="page">Discord Rich Presence</a>
+            <li><a href="/docs/discord-rpc/" class="active" aria-current="page">Sonarium Mobile RPC</a>
             <ul class="docs-subnav">
-              <li><a href="#how-it-works">how it works</a></li>
+              <li><a href="#how-the-discord-path-works">how the Discord path works</a></li>
+              <li><a href="#supported-discord-paths">supported Discord paths</a></li>
+              <li><a href="#what-it-shares-on-discord">what it shares on Discord</a></li>
               <li><a href="#requirements">requirements</a></li>
-              <li><a href="#what-it-does-and-does-not-do">what it does and does not do</a></li>
-              <li><a href="#limits">limits</a></li>
-              <li><a href="#modded-discord-clients">modded Discord clients</a></li>
               <li><a href="#setup">setup</a></li>
+              <li><a href="#fluxer-custom-status-opt-in">Fluxer custom status (opt-in)</a></li>
+              <li><a href="#stoat-custom-status-opt-in">Stoat custom status (opt-in)</a></li>
+              <li><a href="#other-chat-platforms">other chat platforms</a></li>
+              <li><a href="#side-by-side-phoenix-sunbird-and-phoecord">side-by-side Phoenix, Sunbird and PhoeCord</a></li>
+              <li><a href="#modded-discord-android-clients">modded Discord Android clients</a></li>
+              <li><a href="#limits">limits</a></li>
               <li><a href="#privacy">privacy</a></li>
             </ul></li>
             <li><a href="/docs/api/">HTTP API</a></li>
@@ -90,14 +95,19 @@
             <li><a href="/docs/plugins/">Plugins</a></li>
             <li><a href="/docs/themes/">Themes</a></li>
             <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
-            <li><a href="/docs/discord-rpc/" class="active" aria-current="page">Discord Rich Presence</a>
+            <li><a href="/docs/discord-rpc/" class="active" aria-current="page">Sonarium Mobile RPC</a>
             <ul class="docs-subnav">
-              <li><a href="#how-it-works">how it works</a></li>
+              <li><a href="#how-the-discord-path-works">how the Discord path works</a></li>
+              <li><a href="#supported-discord-paths">supported Discord paths</a></li>
+              <li><a href="#what-it-shares-on-discord">what it shares on Discord</a></li>
               <li><a href="#requirements">requirements</a></li>
-              <li><a href="#what-it-does-and-does-not-do">what it does and does not do</a></li>
-              <li><a href="#limits">limits</a></li>
-              <li><a href="#modded-discord-clients">modded Discord clients</a></li>
               <li><a href="#setup">setup</a></li>
+              <li><a href="#fluxer-custom-status-opt-in">Fluxer custom status (opt-in)</a></li>
+              <li><a href="#stoat-custom-status-opt-in">Stoat custom status (opt-in)</a></li>
+              <li><a href="#other-chat-platforms">other chat platforms</a></li>
+              <li><a href="#side-by-side-phoenix-sunbird-and-phoecord">side-by-side Phoenix, Sunbird and PhoeCord</a></li>
+              <li><a href="#modded-discord-android-clients">modded Discord Android clients</a></li>
+              <li><a href="#limits">limits</a></li>
               <li><a href="#privacy">privacy</a></li>
             </ul></li>
             <li><a href="/docs/api/">HTTP API</a></li>
@@ -127,133 +137,119 @@
       </div>
     </aside>
     <div class="docs-main">
-      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Discord Rich Presence</span></div>
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Sonarium Mobile RPC</span></div>
       <header class="docs-article-head">
-        <h1>Discord Rich Presence</h1>
-        <p class="docs-lede">Show the track you are playing on Discord with the optional plugin.</p>
+        <h1>Sonarium Mobile RPC</h1>
+        <p class="docs-lede">Android-only now-playing plugin for Discord Rich Presence and Fluxer/Stoat custom status.</p>
       </header>
-<p>Discord Rich Presence shows what you are listening to in Sonarium on your
-Discord profile. On Android it is an optional plugin,
-<a href="https://github.com/sonariumapp/sonarium-mobile-rpc"><code>sonarium-mobile-rpc</code></a>
-(AGPL-3.0-only), not a built-in app feature. The plugin watches Sonarium
-playback and the queue, and passes the current track to the host through the
-<code>api.DiscordPresence</code> capability. The host does the actual Discord update.</p>
-<h2 id="how-it-works">how it works</h2>
+<p>Sonarium Mobile RPC is the Android-only plugin for showing Sonarium playback
+outside the app. Its main path is Discord Rich Presence through Sonarium&#39;s
+native Android host bridge. It also has opt-in custom-status sharing for Fluxer
+and Stoat; that is plain status text, not Rich Presence.</p>
+<p>The plugin lives at
+<a href="https://github.com/sonariumapp/sonarium-mobile-rpc">sonariumapp/sonarium-mobile-rpc</a>
+(AGPL-3.0-only, package <code>sonarium-plugin-mobile-rpc</code>). Integration support is
+<strong>mobile/Android only</strong>. There is no desktop version of this plugin or its
+integrations.</p>
+<h2 id="how-the-discord-path-works">how the Discord path works</h2>
 <ul>
-<li>The plugin runs as a normal logic plugin in the worker sandbox. It cannot
-open a Discord connection or call Android&#39;s Discord SDK by itself.</li>
-<li>A Sonarium Android build with native Discord Rich Presence support exposes
-<code>api.DiscordPresence</code>. That host bridge uses the Discord Social SDK 1.10+
-unauthenticated Rich Presence flow (<code>SetApplicationId</code>, <code>UpdateRichPresence</code>,
-<code>ClearRichPresence</code>).</li>
-<li>The host owns the Discord application id and native session. The plugin never
-sees the application id and never asks for a Discord login, token or OAuth.</li>
-<li>When enabled, the plugin maps playback and queue state to a small snapshot:
-title, artist, optional album, play/pause state, position, duration and a
-playback start timestamp.</li>
-<li>The plugin is off by default. It registers its settings and does nothing
-until you turn it on.</li>
+<li>The plugin watches Sonarium playback and the queue and calls the host&#39;s
+<code>api.DiscordPresence</code> capability.</li>
+<li>On Android, the host bridge uses the Discord Social SDK 1.10+
+unauthenticated Rich Presence flow (<code>SetApplicationId</code>,
+<code>UpdateRichPresence</code>, <code>ClearRichPresence</code>).</li>
+<li>The host owns the Discord application id and native session. The plugin
+cannot open a Discord connection, call the Android Discord SDK, or talk to
+Discord directly. It has no <code>Connect()</code>, OAuth or Discord user token.</li>
+<li>The plugin is off by default. It registers its settings and shares nothing
+until you enable it.</li>
+<li>A Sonarium build must include native Discord host support. It is not in
+1.0.7; native Android Discord support is landing in 1.0.8 development
+work/builds. Do not assume a 1.0.8 APK has it until that release is actually
+published with it in the release notes. On a build without the capability,
+the plugin still loads safely and shows
+<code>Unavailable — host build does not include Discord RPC support.</code></li>
 </ul>
-<p>Sonarium 1.0.7 and older do not include <code>api.DiscordPresence</code>. On those builds
-the plugin still loads and shows its settings, with the status
-<code>Unavailable — host build does not include Discord RPC support.</code> It does not
-crash, subscribe to playback or share anything.</p>
+<h2 id="supported-discord-paths">supported Discord paths</h2>
+<ul>
+<li><strong>Official Discord app</strong> (<code>com.discord</code>): supported through the host SDK
+when Discord is installed and signed in on the same Android device, with
+activity sharing / Rich Presence enabled for the host&#39;s application.</li>
+<li><strong>Official Phoenix mode</strong>: Discord&#39;s native Phoenix client switched on
+inside the official Discord app (Nitro Early Access) is the same <code>com.discord</code>
+package and uses the same host SDK path when Discord is installed and signed
+in.</li>
+</ul>
+<h2 id="what-it-shares-on-discord">what it shares on Discord</h2>
+<ul>
+<li>Updates presence from playback: track changes, play/pause, seeks, duration
+becoming known, and optional artwork, buttons or listening summary when those
+settings are configured.</li>
+<li>Optional artwork comes from a public http(s) track artwork URL; local-file
+artwork is not uploaded. Up to two link buttons can be configured.</li>
+<li>Paused tracks are sent as a paused activity with no start or end timestamp.
+The host renders a fixed elapsed/remaining readout in the Discord state line
+so Discord does not run a timer while paused.</li>
+<li>Stopping playback, clearing the current item, turning the setting off,
+disabling the plugin or unloading it clears presence when this plugin owns
+it.</li>
+<li>Ownership is last-writer-wins: another authorised plugin can replace the
+presence and becomes the owner. The endpoint diagnostic shows
+<code>owned by &lt;pluginId&gt;</code> informationally.</li>
+<li>What leaves the plugin for Discord: title, artist, optional album,
+<code>isPlaying</code>, position and duration in seconds, <code>startedAt</code> while playing,
+optional public artwork URL, up to two button labels and URLs, and an
+optional compact listening summary (max 64 characters) from History when
+<strong>Share listening stats</strong> is on. Track URLs are not sent.</li>
+<li>No scrobbling and no Discord login or token. For the Discord path the plugin
+makes no network calls: it does not use <code>fetch</code>, <code>XMLHttpRequest</code>,
+<code>WebSocket</code>, <code>api.Http</code> or native bridges. It only calls the host&#39;s
+<code>api.DiscordPresence</code>, <code>api.Playback</code>, <code>api.Queue</code>, <code>api.History</code> (when
+listening stats are on) and plugin-scoped <code>api.Settings</code> RPC shims.</li>
+</ul>
 <h2 id="requirements">requirements</h2>
 <ul>
-<li>Android. The plugin manifest targets <code>android</code> only; the desktop Discord
-integration is a separate desktop setting.</li>
+<li>Android. The plugin is Android-only.</li>
+<li>A Sonarium build with the native Discord Rich Presence host capability for
+the Discord path, plus the <code>discord-presence</code> permission. The plugin also
+declares <code>playback</code>, <code>queue</code> and <code>history</code> for its state reads and optional
+summary.</li>
 <li>The official Discord app installed and signed in on the same device, with
-activity sharing / Rich Presence enabled for the application the host uses.</li>
-<li>A Sonarium build that includes the native Discord Rich Presence host
-capability. A store entry for the plugin is also needed for a normal Android
-install.</li>
-<li>The plugin enabled under <strong>Preferences → Plugins</strong>.</li>
-</ul>
-<h2 id="what-it-does-and-does-not-do">what it does and does not do</h2>
-<ul>
-<li>Updates presence from playback: track changes, play/pause, seeks and
-duration becoming known.</li>
-<li>Paused tracks are sent as a paused activity with no start or end timestamps,
-so Discord holds the presence without a running timer.</li>
-<li>Stopping playback, clearing the current item, turning the setting off,
-disabling the plugin or unloading it clears presence.</li>
-<li>One presence owner at a time. If another plugin already holds presence, this
-plugin shows an error instead of fighting over it.</li>
-<li>No album artwork, buttons or listening-history stats. The host contract
-carries text metadata and playback times only.</li>
-<li>No scrobbling and no Discord login or token. The plugin makes no network
-calls of its own: it does not use <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>,
-<code>api.Http</code> or native bridges. It only calls the host&#39;s <code>api.DiscordPresence</code>,
-<code>api.Playback</code>, <code>api.Queue</code> and plugin-scoped <code>api.Settings</code> RPC shims.</li>
-<li>What leaves the plugin: title, artist, optional album, <code>isPlaying</code>, position
-and duration in seconds, and <code>startedAt</code> while playing. The host validates it
-and passes it to the Discord SDK.</li>
-</ul>
-<h2 id="limits">limits</h2>
-<ul>
-<li>Android only, and only on builds with the host bridge above.</li>
-<li>Updates depend on Sonarium running and receiving playback state. Android can
-pause, freeze or kill background apps; if Sonarium stops or is killed,
-updates stop and Discord can keep the last activity until the native session
-ends or presence is cleared. Presence resumes when Sonarium runs again with
-the plugin enabled.</li>
-<li>Paused presence has no elapsed or remaining timer.</li>
-<li>Host errors appear in the status field as <code>Error — &lt;message&gt;</code>. The plugin
-retries the same snapshot after at least 15 seconds and catches every
-lifecycle and host call, so failures never crash playback or the plugin
-host.</li>
-</ul>
-<h2 id="modded-discord-clients">modded Discord clients</h2>
-<p>Direct support for Discord client mods is not bundled in the main plugin yet.
-The plugin only talks to Sonarium&#39;s host API; it cannot inject into another
-Discord client or call a mod&#39;s internal code. Each mod below would need a
-separate companion plugin or bridge. None of these projects are affiliated
-with Sonarium, and modded Discord clients violate Discord&#39;s Terms of Service —
-use them at your own risk. The official Discord app path above is the
-supported one.</p>
-<ul>
-<li><strong>Aliucord Manager</strong> (<a href="https://aliucord.com">aliucord.com</a>,
-<a href="https://github.com/Aliucord/Manager">Manager source</a>, OSL-3.0): the
-installer/patcher for Aliucord on the legacy Discord Android app. Manager
-only installs the patched client and exposes no RPC surface.</li>
-<li><strong>Raincord</strong> (<a href="https://raincord.dev">raincord.dev</a>,
-<a href="https://codeberg.org/raincord">source on Codeberg</a>): no external RPC API.
-Its built-in Rich Presence uses Discord&#39;s internal Flux
-<code>LOCAL_ACTIVITY_UPDATE</code> action, which is not available to outside clients.</li>
-<li><strong>Valenced</strong> (<a href="https://valenced.app">valenced.app</a>,
-<a href="https://github.com/Valenced/valenced">source</a>, GPL-3.0): its plugin SDK could
-support a separate companion plugin fed by a Sonarium bridge. That would be
-a new Valenced-side plugin, not direct support from <code>sonarium-mobile-rpc</code>.</li>
-<li><strong>Unbound</strong> (<a href="https://unbound.rip">unbound.rip</a>,
-<a href="https://github.com/marioparaschiv/unbound">source</a>, GPL-3.0): a mobile
-Discord mod. Presence would similarly need a separate Unbound addon using
-its internal Flux action; Unbound does not expose a public RPC API for this.</li>
+activity sharing / Rich Presence enabled for the host&#39;s application.</li>
+<li>A store entry for the plugin for a normal Android install; the plugin is
+enabled under <strong>Preferences → Plugins</strong>.</li>
+<li>Fluxer or Stoat only if you opt into custom status for those services (see
+below); they are independent of the Discord host bridge.</li>
 </ul>
 <h2 id="setup">setup</h2>
 <ol>
 <li>Install the plugin on a compatible Sonarium build. Once the host capability
-and registry entry ship, install <strong>Discord Rich Presence</strong> from the plugin
+and registry entry ship, install <strong>Sonarium Mobile RPC</strong> from the plugin
 store. Until then the plugin lives at
 <a href="https://github.com/sonariumapp/sonarium-mobile-rpc">sonariumapp/sonarium-mobile-rpc</a>:
-the built zip is checked in under <code>dist/sonarium-plugin-mobile-rpc/0.1.0/</code>
-and can be rebuilt with Node 22.12+ and <code>npm install &amp;&amp; npm run build</code>.
-Retail Android builds only install plugins from the signed registry and
-refuse local zip paths, so the plugin also needs a host build that includes
-it in the registry or a development install path. On 1.0.7 or older it shows
-<code>Unavailable</code> and does nothing else.</li>
-<li>Open <strong>Preferences → Plugins → Discord Rich Presence</strong> and turn on <strong>Share
-listening activity on Discord</strong>. It is off by default. The same place shows
-two read-only fields: <strong>Discord Rich Presence status</strong> and <strong>Discord Rich
-Presence endpoint</strong>. There are no other options.</li>
+the current built zip is checked in under
+<code>dist/sonarium-plugin-mobile-rpc/0.1.1/</code> and can be rebuilt with Node
+22.12+ and <code>npm install &amp;&amp; npm run build</code>. Retail Android builds only
+install plugins from the signed registry and refuse local zip paths, so the
+plugin also needs a host build that includes it in the registry or a
+development install path. On 1.0.7 or older it shows <code>Unavailable</code> and does
+nothing else for Discord.</li>
+<li>Open <strong>Preferences → Plugins → Sonarium Mobile RPC</strong> and turn on <strong>Share
+listening activity on Discord</strong>. It is off by default.</li>
+<li>Optional Discord settings: <strong>Share listening stats</strong> (adds a compact History
+summary), and button label/URL fields for up to two link buttons. Empty URLs
+hide a button; invalid URLs are dropped. <strong>Discord Rich Presence status</strong>
+and <strong>Discord Rich Presence endpoint</strong> are read-only diagnostics. Fluxer
+and Stoat custom status are separate opt-in modes described below.</li>
 <li>Keep the official Discord app installed and signed in on the phone, with
 activity sharing enabled for the host&#39;s Discord application. There is no
 pairing code and no Discord login in Sonarium.</li>
 <li>Play something in Sonarium. While playing, the status reads
 <code>Active — sharing playback on Discord.</code>; pause gives
-<code>Paused — Discord presence is held without a timer.</code>; stop clears it.</li>
+<code>Paused — showing a fixed elapsed/remaining time.</code>; stop clears presence.</li>
 <li>Turn the toggle off, disable the plugin or unload it to clear presence.</li>
 </ol>
-<h3 id="status-values">status values</h3>
+<h3 id="discord-status-values">Discord status values</h3>
 <ul>
 <li><code>Unavailable — host build does not include Discord RPC support.</code> — no host
 capability, or the host reports <code>available: false</code>.</li>
@@ -261,23 +257,143 @@ capability, or the host reports <code>available: false</code>.</li>
 supports it and the toggle is off.</li>
 <li><code>Ready — waiting for playback.</code> — enabled, nothing shared yet.</li>
 <li><code>Active — sharing playback on Discord.</code> — a playing snapshot was accepted.</li>
-<li><code>Paused — Discord presence is held without a timer.</code> — a paused snapshot was
+<li><code>Paused — showing a fixed elapsed/remaining time.</code> — a paused snapshot was
 accepted.</li>
 <li><code>Error — &lt;message&gt;</code> — the host rejected a call; retried on the next change
 or after at least 15 seconds.</li>
 <li><code>Off — plugin is disabled.</code> — the plugin was disabled or unloaded.</li>
 </ul>
+<h2 id="fluxer-custom-status-opt-in">Fluxer custom status (opt-in)</h2>
+<p><a href="https://fluxer.app">Fluxer</a> (AGPL-3.0) has no Rich Presence or activity API.
+Sonarium Mobile RPC can optionally set your Fluxer <strong>custom status</strong> instead:
+short text and emoji, max 128 characters. This is not Rich Presence: there is
+no activity card, artwork, buttons or elapsed/remaining timer.</p>
+<ul>
+<li>The Fluxer mode is off by default and uses a Fluxer user session token from
+plugin-scoped settings. It sends <code>PATCH /v1/users/@me/settings</code> with a
+<code>custom_status</code> object.</li>
+<li>Before changing anything, the plugin snapshots your current custom status
+and restores it when playback stops, the option is disabled, the plugin is
+disabled or unloaded.</li>
+<li><strong>Token warning:</strong> a Fluxer user session token grants full account access.
+It is stored locally in plugin-scoped settings and is never logged by the
+plugin. Treat it like a password; sign out and back in to revoke it if it
+leaks.</li>
+<li>The concept follows
+<a href="https://github.com/letruxux/fluxer-rpc"><code>letruxux/fluxer-rpc</code></a>, which mirrors
+Discord Rich Presence to Fluxer through custom status. Sonarium&#39;s Fluxer
+mode is independent: it has no Lanyard or Discord dependency.</li>
+</ul>
+<h2 id="stoat-custom-status-opt-in">Stoat custom status (opt-in)</h2>
+<p><a href="https://stoat.chat">Stoat</a> (formerly Revolt; AGPL-3.0; Android package
+<code>chat.revolt</code>) also has no Rich Presence. Sonarium Mobile RPC can optionally set
+your Stoat <strong>custom status</strong> (text, max 128 characters). Again, this is not
+Rich Presence: no artwork, buttons or timers.</p>
+<ul>
+<li>The Stoat mode is off by default and uses a Stoat session token from
+plugin-scoped settings. It sends
+<code>PATCH https://api.stoat.chat/users/@me</code> with the <code>X-Session-Token</code> header.</li>
+<li>Stoat rate-limits status updates to 2 requests per 10 seconds; the plugin
+throttles its updates to stay inside that limit.</li>
+<li>The plugin snapshots your original status and restores it when playback
+stops, the option is disabled, the plugin is disabled or unloaded.</li>
+<li><strong>Token warning:</strong> a Stoat session token grants full account access. It is
+stored locally in plugin-scoped settings and is never logged by the plugin.
+Treat it like a password; sign out and back in to revoke it if it leaks.</li>
+</ul>
+<h2 id="other-chat-platforms">other chat platforms</h2>
+<p>Not supported today. Spacebar presence support is experimental; Matrix,
+Mattermost, Rocket.Chat and Zulip have no Rich Presence equivalent and could
+only ever be custom-status targets in a future option. Guilded has shut down,
+and TeamSpeak/Mumble are voice services, so neither applies.</p>
+<h2 id="side-by-side-phoenix-sunbird-and-phoecord">side-by-side Phoenix, Sunbird and PhoeCord</h2>
+<p>These are not the official in-app Phoenix mode and have no direct support from
+the plugin:</p>
+<ul>
+<li><strong>Side-by-side Phoenix</strong> (<code>com.discord.phoenix</code>), usually built with
+<a href="https://github.com/Vendicated/DiscordPhoenixPatcher">DiscordPhoenixPatcher</a>
+(ISC): the plugin cannot target a different Android package. The host would
+need Binder package support for <code>com.discord.phoenix</code>, and the patched app
+must seed the Discord SDK&#39;s RPC cache. DiscordPhoenixPatcher added an
+<code>RpcCacheProvider</code> for that in
+<a href="https://github.com/Vendicated/DiscordPhoenixPatcher/pull/25">PR #25</a>, but
+<a href="https://github.com/Vendicated/DiscordPhoenixPatcher/issues/72">issue #72</a> is
+open and reports that the provider causes logout after an app restart; the
+workaround omits it and gives up the Rich Presence fix.</li>
+<li><strong>Sunbird</strong> (<a href="https://sunbird.tools">sunbird.tools</a>,
+<a href="https://github.com/sunbird-tools/sunbird">source</a>, EUPL-1.2): patches
+Discord Phoenix on Android and other platforms, including side-by-side
+builds, but has no mobile Rich Presence API for Sonarium to call.</li>
+<li><strong>PhoeCord</strong> (<a href="https://phoecord.dev">phoecord.dev</a>, GPL-3.0-or-later):
+modifies Discord Phoenix, but its Android build is not released yet.</li>
+</ul>
+<p>Modded Discord clients violate Discord&#39;s Terms of Service and can put accounts
+at risk. They are not affiliated with Sonarium; use them at your own risk.</p>
+<h2 id="modded-discord-android-clients">modded Discord Android clients</h2>
+<p>The plugin only talks to Sonarium&#39;s host API; it cannot inject into another
+Android app or dispatch a Discord client&#39;s internal Flux actions. These
+clients need separate companion plugins or addons and are not supported by the
+main plugin:</p>
+<ul>
+<li><strong>Aliucord / Aliucord Manager</strong> (<a href="https://aliucord.com">aliucord.com</a>,
+<a href="https://github.com/Aliucord/Manager">Manager source</a>, OSL-3.0): Manager is
+only an installer/patcher for Aliucord on the legacy Discord app and exposes
+no presence or RPC API. Not supported.</li>
+<li><strong>Raincord</strong> (<a href="https://raincord.dev">raincord.dev</a>,
+<a href="https://codeberg.org/raincord/rain">source</a>): no external RPC API and no
+third-party plugin loader. Its built-in Rich Presence plugins dispatch
+Discord&#39;s internal Flux <code>LOCAL_ACTIVITY_UPDATE</code> action, so a bridge would
+have to be compiled into Rain and accepted upstream. Note the license
+discrepancy: <code>LICENSE</code> says MPL-2.0 while <code>package.json</code> says BSD-3-Clause.</li>
+<li><strong>Valenced</strong> (<a href="https://valenced.app">valenced.app</a>,
+<a href="https://github.com/Valenced/valenced">source</a>, GPL-3.0): has an external
+JavaScript plugin SDK that can dispatch <code>LOCAL_ACTIVITY_UPDATE</code> through
+<code>@valenced/discord/common/flux</code>. A separate Valenced plugin could use a
+Sonarium bridge, but there is no public presence API and no plugin permission
+sandbox. Not bundled.</li>
+<li><strong>Unbound</strong> (<a href="https://unbound.rip">unbound.rip</a>,
+<a href="https://github.com/marioparaschiv/unbound">source</a>, GPL-3.0): addons
+dispatch <code>flux.dispatch({ type: &#39;LOCAL_ACTIVITY_UPDATE&#39;, ... })</code>. Its public
+API is marketplace/catalog only, so a separate addon would be needed. Not
+bundled.</li>
+</ul>
+<p>The plugin repo has optional, unpublished companion scaffolds under
+<code>integrations/</code> for a proposed opt-in localhost bridge. They are not part of
+<code>plugin.zip</code>, not loaded or enabled by the main plugin, and not verified on
+devices. Modded clients violate Discord&#39;s Terms of Service; the official
+Discord app path above is the supported one.</p>
+<h2 id="limits">limits</h2>
+<ul>
+<li>Android only, and Discord Rich Presence needs a build with the native host
+bridge. Fluxer and Stoat are custom-status text only, not Rich Presence.</li>
+<li>Updates depend on Sonarium running and receiving playback state. Android can
+pause, freeze or kill background apps; if Sonarium stops or is killed,
+updates stop and Discord can keep the last activity until the native session
+ends or presence is cleared. Presence resumes when Sonarium runs again with
+the plugin enabled.</li>
+<li>Paused Discord presence shows a fixed elapsed/remaining readout; it does not
+advance while paused.</li>
+<li>Host errors appear in the status field as <code>Error — &lt;message&gt;</code>. The plugin
+retries the same snapshot after at least 15 seconds and catches every
+lifecycle and host call, so failures never crash playback or the plugin
+host.</li>
+<li>Fluxer and Stoat modes need their own user session tokens and make HTTPS
+requests to those services&#39; APIs; a token is required and it carries full
+account access.</li>
+</ul>
 <h2 id="privacy">privacy</h2>
 <ul>
-<li>No Discord account, token, OAuth or login. The plugin never asks for
-credentials.</li>
-<li>No network calls from the plugin. It declares only the <code>discord-presence</code>,
-<code>playback</code> and <code>queue</code> permissions and stores only plugin-scoped settings.</li>
-<li>Only the now-playing metadata listed above goes to the host and then to
-Discord. Nothing is scrobbled or sent to Sonarium servers.</li>
-<li>Presence visibility is controlled by Discord&#39;s activity sharing settings.
-Turn the plugin toggle off if you do not want your Discord activity to show
-what you are listening to.</li>
+<li>Discord path: no Discord account, token, OAuth or login; the plugin never
+asks for Discord credentials and makes no network calls of its own. Only the
+now-playing metadata listed above goes to the host and then to Discord.</li>
+<li>Fluxer and Stoat: only the opt-in custom-status text/emoji and the restore
+request go to those services, using tokens stored locally in plugin-scoped
+settings and never logged by the plugin. Tokens carry full account access.</li>
+<li>Discord presence visibility is controlled by Discord&#39;s activity sharing
+settings. Fluxer and Stoat status visibility follows those services&#39; privacy
+settings. Turn the relevant toggle off if you do not want your activity
+shared.</li>
+<li>Nothing is scrobbled or sent to Sonarium servers.</li>
 </ul>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-prev" href="/docs/sonarium-jam/">

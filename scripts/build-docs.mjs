@@ -18,7 +18,7 @@ const pages = [
   { file: 'Plugins.md', slug: 'plugins', title: 'Plugins', group: 'using', description: 'Install plugins and write your own.' },
   { file: 'Themes.md', slug: 'themes', title: 'Themes', group: 'using', description: 'Curated themes and the community route.' },
   { file: 'Sonarium-Jam.md', slug: 'sonarium-jam', title: 'Sonarium Jam', group: 'using', description: 'Control playback from another device.' },
-  { file: 'Discord-RPC.md', slug: 'discord-rpc', title: 'Discord Rich Presence', group: 'using', description: 'Show the track you are playing on Discord with the optional plugin.' },
+  { file: 'Discord-RPC.md', slug: 'discord-rpc', title: 'Sonarium Mobile RPC', group: 'using', description: 'Android-only now-playing plugin for Discord Rich Presence and Fluxer/Stoat custom status.' },
   { file: 'API.md', slug: 'api', title: 'HTTP API', group: 'using', description: 'The Jam API, pairing and endpoints.' },
   { file: 'FAQ.md', slug: 'faq', title: 'FAQ', group: 'reference', description: 'Short answers to common questions.' },
   { file: 'Security-Model.md', slug: 'security-model', title: 'Security model', group: 'reference', description: 'The trust boundary and what it enforces.' },

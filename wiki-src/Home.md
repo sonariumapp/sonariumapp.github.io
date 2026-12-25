@@ -45,7 +45,7 @@ nuclear-mobile fork. Same idea, rebuilt for phones.
 - [[plugins]] install plugins or write your own
 - [[themes]] curated themes and the community route
 - [[sonarium-jam]] control the player from a browser
-- [[Discord-RPC]] show what is playing on Discord (optional plugin)
+- [[Discord-RPC]] show what is playing on Discord, Fluxer or Stoat (Android plugin)
 - [[api]] the Jam HTTP API
 - [[playback]] stream resolution and native audio
 - [[security-model]] what was removed, hardened and why
