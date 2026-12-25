@@ -50,6 +50,7 @@
               <li><a href="#fluxer-custom-status-opt-in">Fluxer custom status (opt-in)</a></li>
               <li><a href="#stoat-custom-status-opt-in">Stoat custom status (opt-in)</a></li>
               <li><a href="#other-chat-platforms">other chat platforms</a></li>
+              <li><a href="#open-rich-presence-protocol-orp">Open Rich Presence Protocol (ORP)</a></li>
               <li><a href="#side-by-side-phoenix-sunbird-and-phoecord">side-by-side Phoenix, Sunbird and PhoeCord</a></li>
               <li><a href="#modded-discord-android-clients">modded Discord Android clients</a></li>
               <li><a href="#limits">limits</a></li>
@@ -105,6 +106,7 @@
               <li><a href="#fluxer-custom-status-opt-in">Fluxer custom status (opt-in)</a></li>
               <li><a href="#stoat-custom-status-opt-in">Stoat custom status (opt-in)</a></li>
               <li><a href="#other-chat-platforms">other chat platforms</a></li>
+              <li><a href="#open-rich-presence-protocol-orp">Open Rich Presence Protocol (ORP)</a></li>
               <li><a href="#side-by-side-phoenix-sunbird-and-phoecord">side-by-side Phoenix, Sunbird and PhoeCord</a></li>
               <li><a href="#modded-discord-android-clients">modded Discord Android clients</a></li>
               <li><a href="#limits">limits</a></li>
@@ -306,6 +308,14 @@ Treat it like a password; sign out and back in to revoke it if it leaks.</li>
 Mattermost, Rocket.Chat and Zulip have no Rich Presence equivalent and could
 only ever be custom-status targets in a future option. Guilded has shut down,
 and TeamSpeak/Mumble are voice services, so neither applies.</p>
+<h2 id="open-rich-presence-protocol-orp">Open Rich Presence Protocol (ORP)</h2>
+<p>There is no active public ORP standard. The only project using that exact name,
+<a href="https://github.com/OpenRichPresence/ORP">OpenRichPresence/ORP</a> and its
+<a href="https://github.com/OpenRichPresence/api">api</a>, is an abandoned 2019 README
+idea/prototype with no transport or auth spec. The active &quot;ORP&quot; name today
+means Open Relay Protocol, which is unrelated WebRTC signaling. The plugin repo
+includes only an experimental pure helper mapping to the old <code>orp:music</code> JSON
+shape; it does not implement ORP transport support.</p>
 <h2 id="side-by-side-phoenix-sunbird-and-phoecord">side-by-side Phoenix, Sunbird and PhoeCord</h2>
 <p>These are not the official in-app Phoenix mode and have no direct support from
 the plugin:</p>

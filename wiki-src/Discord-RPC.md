@@ -170,6 +170,16 @@ Mattermost, Rocket.Chat and Zulip have no Rich Presence equivalent and could
 only ever be custom-status targets in a future option. Guilded has shut down,
 and TeamSpeak/Mumble are voice services, so neither applies.
 
+## Open Rich Presence Protocol (ORP)
+
+There is no active public ORP standard. The only project using that exact name,
+[OpenRichPresence/ORP](https://github.com/OpenRichPresence/ORP) and its
+[api](https://github.com/OpenRichPresence/api), is an abandoned 2019 README
+idea/prototype with no transport or auth spec. The active "ORP" name today
+means Open Relay Protocol, which is unrelated WebRTC signaling. The plugin repo
+includes only an experimental pure helper mapping to the old `orp:music` JSON
+shape; it does not implement ORP transport support.
+
 ## side-by-side Phoenix, Sunbird and PhoeCord
 
 These are not the official in-app Phoenix mode and have no direct support from
