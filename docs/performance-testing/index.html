@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Performance testing — Sonarium Docs</title>
-  <meta name="description" content="How to measure Sonarium startup and memory on Android, and what performance mode changes.">
+  <meta name="description" content="Measure startup, memory, and performance mode behavior on Android.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
 </head>
@@ -36,10 +36,19 @@
           <p class="docs-nav-label">Using Sonarium</p>
           <ul class="docs-nav">
             <li><a href="/docs/playback/">Playback</a></li>
-            <li><a href="/docs/performance-testing/" class="active" aria-current="page">Performance testing</a></li>
+            <li><a href="/docs/performance-testing/" class="active" aria-current="page">Performance testing</a>
+            <ul class="docs-subnav">
+              <li><a href="#what-to-measure">What to measure</a></li>
+              <li><a href="#what-good-looks-like">What good looks like</a></li>
+              <li><a href="#performance-mode">Performance mode</a></li>
+              <li><a href="#battery-saver">Battery saver</a></li>
+              <li><a href="#normal-usage">Normal usage</a></li>
+              <li><a href="#manual-device-checklist">Manual device checklist</a></li>
+            </ul></li>
             <li><a href="/docs/plugins/">Plugins</a></li>
             <li><a href="/docs/themes/">Themes</a></li>
             <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/discord-rpc/">Discord Rich Presence</a></li>
             <li><a href="/docs/api/">HTTP API</a></li>
           </ul>
         </div>
@@ -76,10 +85,19 @@
           <p class="docs-nav-label">Using Sonarium</p>
           <ul class="docs-nav">
             <li><a href="/docs/playback/">Playback</a></li>
-            <li><a href="/docs/performance-testing/" class="active" aria-current="page">Performance testing</a></li>
+            <li><a href="/docs/performance-testing/" class="active" aria-current="page">Performance testing</a>
+            <ul class="docs-subnav">
+              <li><a href="#what-to-measure">What to measure</a></li>
+              <li><a href="#what-good-looks-like">What good looks like</a></li>
+              <li><a href="#performance-mode">Performance mode</a></li>
+              <li><a href="#battery-saver">Battery saver</a></li>
+              <li><a href="#normal-usage">Normal usage</a></li>
+              <li><a href="#manual-device-checklist">Manual device checklist</a></li>
+            </ul></li>
             <li><a href="/docs/plugins/">Plugins</a></li>
             <li><a href="/docs/themes/">Themes</a></li>
             <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/discord-rpc/">Discord Rich Presence</a></li>
             <li><a href="/docs/api/">HTTP API</a></li>
           </ul>
         </div>
@@ -99,101 +117,137 @@
             <li><a href="/docs/contributing/">Contributing</a></li>
           </ul>
         </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="/docs/contributing/">Contributing</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
       </div>
     </aside>
-
-    <article class="docs-article">
-      <div class="docs-breadcrumb"><a href="/docs/">Docs</a> / <span>Performance testing</span></div>
-      <p class="docs-eyebrow">Using Sonarium</p>
-      <h1>Performance testing</h1>
-      <p class="docs-lede">How to measure startup and memory on a real Android device, and what Sonarium does to stay fast on low-end phones.</p>
-
-      <section class="docs-section" id="what-to-measure">
-        <h2>What to measure</h2>
-        <p>Performance claims should come from a real device. Emulators are useful for UI checks, but startup, memory pressure, WebView behavior, and audio focus are not representative.</p>
-        <p>The repeatable baseline is <code>scripts/perf-benchmark.py</code> in the Sonarium source. It uses only <code>adb</code> and Python and writes JSON/Markdown reports under <code>/tmp/opencode/sonarium-perf/</code>.</p>
-        <pre><code>python3 scripts/perf-benchmark.py --serial &lt;device-serial&gt; --rounds 3 --label before
-python3 scripts/perf-benchmark.py --serial &lt;device-serial&gt; --rounds 3 --label after --baseline /tmp/opencode/sonarium-perf/&lt;serial&gt;-before.json</code></pre>
-        <p>It measures:</p>
-        <ul>
-          <li><strong>Cold start</strong> — <code>am start -W</code> after force-stop.</li>
-          <li><strong>Warm resume</strong> — HOME then relaunch.</li>
-          <li><strong>Content-ready</strong> — the WebView marker when the build emits it.</li>
-          <li><strong>Idle PSS/RSS</strong> — process memory after the app settles, including the WebView sandbox process when it uses the app package name.</li>
-        </ul>
-        <p>Compare the same build type (debug vs debug, release vs release). A debug build is useful for spotting regressions, not for publishing release numbers.</p>
-      </section>
-
-      <section class="docs-section" id="what-good-looks-like">
-        <h2>What good looks like</h2>
-        <ul>
-          <li>Cold start and warm resume do not regress between comparable builds.</li>
-          <li>Idle PSS stays stable after launch (no steady climb while idle).</li>
-          <li>Scrolling the Dashboard, Library, and Queue does not stutter or drop input.</li>
-          <li>Playback keeps working with the screen off, during route changes, and when battery saver is on.</li>
-          <li>No crashes, ANRs, or fatal logcat errors during the run.</li>
-        </ul>
-        <p>The startup/PSS script is only a smoke signal. For scroll jank, also capture a Perfetto/WebView trace while scrolling the real screens you care about.</p>
-      </section>
-
-      <section class="docs-section" id="performance-mode">
-        <h2>Performance mode</h2>
-        <p>Sonarium has a <strong>Performance mode</strong> setting (Settings → Appearance). It is meant for low-end devices and for users who prefer responsiveness over visual effects.</p>
-        <p>When performance mode is active, Sonarium reduces work:</p>
-        <ul>
-          <li>Disables non-essential motion and animated utilities.</li>
-          <li>Flattens heavy visual effects (shadows/blur/backdrop effects where safe).</li>
-          <li>Uses plain image rendering paths instead of motion image reveals.</li>
-          <li>Limits Dashboard shelves/items and avoids mounting non-essential dashboard sections.</li>
-          <li>Skips background stream prefetch.</li>
-          <li>Uses cheaper list rendering for long rows (offscreen content can be skipped).</li>
-        </ul>
-        <p>On low-RAM devices, Sonarium can enable performance mode automatically once. If you turn it off, that choice is kept.</p>
-      </section>
-
-      <section class="docs-section" id="battery-saver">
-        <h2>Battery saver</h2>
-        <p>When Android battery saver / power-save mode is active, Sonarium automatically applies performance-mode behavior. This is intentional: battery saver already signals that the device should spend fewer CPU/GPU cycles.</p>
-        <p>Battery saver detection also disables non-essential motion. Your manual Performance mode setting is not overwritten; Sonarium just behaves conservatively while power save is active.</p>
-      </section>
-
-      <section class="docs-section" id="normal-usage">
-        <h2>Normal usage</h2>
-        <p>Normal mode should still be efficient. Recent changes also reduce normal-mode cost without changing functionality:</p>
-        <ul>
-          <li>Query cache limits to avoid unbounded in-memory growth.</li>
-          <li>Background stream prefetch is capped and skipped on data-saver / very slow connections.</li>
-          <li>Native Android audio engine is built in when available (no toggle).</li>
-          <li>WebView/image work is trimmed when the system reports memory pressure.</li>
-        </ul>
-      </section>
-
-      <section class="docs-section" id="manual-checklist">
-        <h2>Manual device checklist</h2>
-        <ol>
-          <li>Install the APK on a real device and launch it cold.</li>
-          <li>Open Dashboard, scroll top to bottom, then switch to Library/Queue/Search.</li>
-          <li>Start playback, lock/unlock the screen, and verify controls still respond.</li>
-          <li>Enable battery saver and confirm animations/effects are reduced.</li>
-          <li>Check <code>adb logcat</code> for crashes/ANRs during the run.</li>
-        </ol>
-        <pre><code>adb -s &lt;serial&gt; install -r path/to/Sonarium-debug.apk
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Performance testing</span></div>
+      <header class="docs-article-head">
+        <h1>Performance testing</h1>
+        <p class="docs-lede">Measure startup, memory, and performance mode behavior on Android.</p>
+      </header>
+<p>How to measure startup and memory on a real Android device, and what Sonarium does to stay fast on low-end phones.</p>
+<h2 id="what-to-measure">What to measure</h2>
+<p>Performance claims should come from a real device. Emulators are useful for UI checks, but startup, memory pressure, WebView behavior, and audio focus are not representative.</p>
+<p>The repeatable baseline is <code>scripts/perf-benchmark.py</code> in the Sonarium source. It uses only <code>adb</code> and Python and writes JSON/Markdown reports under <code>/tmp/opencode/sonarium-perf/</code>.</p>
+<pre><code class="language-sh">python3 scripts/perf-benchmark.py --serial &lt;device-serial&gt; --rounds 3 --label before
+python3 scripts/perf-benchmark.py --serial &lt;device-serial&gt; --rounds 3 --label after --baseline /tmp/opencode/sonarium-perf/&lt;serial&gt;-before.json
+</code></pre>
+<p>It measures:</p>
+<ul>
+<li><strong>Cold start</strong> — <code>am start -W</code> after force-stop.</li>
+<li><strong>Warm resume</strong> — HOME then relaunch.</li>
+<li><strong>Content-ready</strong> — the WebView marker when the build emits it.</li>
+<li><strong>Idle PSS/RSS</strong> — process memory after the app settles, including the WebView sandbox process when it uses the app package name.</li>
+</ul>
+<p>Compare the same build type (debug vs debug, release vs release). A debug build is useful for spotting regressions, not for publishing release numbers.</p>
+<h2 id="what-good-looks-like">What good looks like</h2>
+<ul>
+<li>Cold start and warm resume do not regress between comparable builds.</li>
+<li>Idle PSS stays stable after launch (no steady climb while idle).</li>
+<li>Scrolling the Dashboard, Library, and Queue does not stutter or drop input.</li>
+<li>Playback keeps working with the screen off, during route changes, and when battery saver is on.</li>
+<li>No crashes, ANRs, or fatal logcat errors during the run.</li>
+</ul>
+<p>The startup/PSS script is only a smoke signal. For scroll jank, also capture a Perfetto/WebView trace while scrolling the real screens you care about.</p>
+<h2 id="performance-mode">Performance mode</h2>
+<p>Sonarium has a <strong>Performance mode</strong> setting (Settings -&gt; Appearance). It is meant for low-end devices and for users who prefer responsiveness over visual effects.</p>
+<p>When performance mode is active, Sonarium reduces work:</p>
+<ul>
+<li>Disables non-essential motion and animated utilities.</li>
+<li>Flattens heavy visual effects (shadows/blur/backdrop effects where safe).</li>
+<li>Uses plain image rendering paths instead of motion image reveals.</li>
+<li>Limits Dashboard shelves/items and avoids mounting non-essential dashboard sections.</li>
+<li>Skips background stream prefetch.</li>
+<li>Uses cheaper list rendering for long rows (offscreen content can be skipped).</li>
+</ul>
+<p>On low-RAM devices, Sonarium can enable performance mode automatically once. If you turn it off, that choice is kept.</p>
+<h2 id="battery-saver">Battery saver</h2>
+<p>When Android battery saver / power-save mode is active, Sonarium automatically applies performance-mode behavior. This is intentional: battery saver already signals that the device should spend fewer CPU/GPU cycles.</p>
+<p>Battery saver detection also disables non-essential motion. Your manual Performance mode setting is not overwritten; Sonarium just behaves conservatively while power save is active.</p>
+<h2 id="normal-usage">Normal usage</h2>
+<p>Normal mode should still be efficient. Recent changes also reduce normal-mode cost without changing functionality:</p>
+<ul>
+<li>Query cache limits to avoid unbounded in-memory growth.</li>
+<li>Background stream prefetch is capped and skipped on data-saver / very slow connections.</li>
+<li>Native Android audio engine is built in when available (no toggle).</li>
+<li>WebView/image work is trimmed when the system reports memory pressure.</li>
+</ul>
+<h2 id="manual-device-checklist">Manual device checklist</h2>
+<ol>
+<li>Install the APK on a real device and launch it cold.</li>
+<li>Open Dashboard, scroll top to bottom, then switch to Library/Queue/Search.</li>
+<li>Start playback, lock/unlock the screen, and verify controls still respond.</li>
+<li>Enable battery saver and confirm animations/effects are reduced.</li>
+<li>Check <code>adb logcat</code> for crashes/ANRs during the run.</li>
+</ol>
+<pre><code class="language-sh">adb -s &lt;serial&gt; install -r path/to/Sonarium-debug.apk
 adb -s &lt;serial&gt; shell am force-stop com.sonarium.app
 adb -s &lt;serial&gt; shell am start -W -n com.sonarium.app/com.sonarium.app.MainActivity
-adb -s &lt;serial&gt; logcat -d | rg "FATAL EXCEPTION|ANR in|com.sonarium.app"</code></pre>
-      </section>
-
-      <div class="docs-pagination">
-        <a class="docs-page-link prev" href="/docs/playback/"><span class="docs-page-link-label">Previous</span><span class="docs-page-link-title">Playback</span></a>
-        <a class="docs-page-link next" href="/docs/plugins/"><span class="docs-page-link-label">Next</span><span class="docs-page-link-title">Plugins</span></a>
-      </div>
-    </article>
+adb -s &lt;serial&gt; logcat -d | rg &quot;FATAL EXCEPTION|ANR in|com.sonarium.app&quot;
+</code></pre>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/playback/">
+          <span>Previous</span>
+          <strong>Playback</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/plugins/">
+          <span>Next</span>
+          <strong>Plugins</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonariumapp.github.io/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
   </main>
-
-  <footer class="footer"><div class="wrap footer-inner">
-    <span class="brand" style="font-size:.8rem; gap:.55rem;"><img src="/sonarium.svg" alt="" width="22" height="22"><span>Sonarium</span></span>
-    <span>Built in the open. &middot; <a href="https://git.cafe/sonariumapp/sonarium">source</a> &middot; <a href="/changelog/">changelog</a> &middot; <a href="https://git.cafe/sonariumapp/sonarium/blob/dev/LICENSE">AGPL-3.0</a></span>
-  </div></footer>
-  <script src="/docs/docs.js?v=d40221bf92"></script>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
+    })();
+  </script>
 </body>
 </html>

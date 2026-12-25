@@ -105,8 +105,10 @@ rejected by CI. On Android plugins are store-only; load a plugin from a local
 path only in development on desktop. Custom views should fit a 392 px Android
 viewport. Test on a phone, not only in a desktop window.
 
-See [the security model](/docs/security-model/) and
-[the HTTP API](/docs/api/) for the host boundary.
+See [the security model](/docs/security-model/),
+[the HTTP API](/docs/api/) and
+[Discord Rich Presence](/docs/discord-rpc/) for the host boundary and the
+optional Discord plugin.
 
 ## updates
 

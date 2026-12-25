@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord Rich Presence — Sonarium Docs</title>
+  <meta name="description" content="Show the track you are playing on Discord with the optional plugin.">
+  <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
+</head>
+<body>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/docs/">Docs</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </div></nav>
+  <main class="docs-page">
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/performance-testing/">Performance testing</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/discord-rpc/" class="active" aria-current="page">Discord Rich Presence</a>
+            <ul class="docs-subnav">
+              <li><a href="#how-it-works">how it works</a></li>
+              <li><a href="#requirements">requirements</a></li>
+              <li><a href="#what-it-does-and-does-not-do">what it does and does not do</a></li>
+              <li><a href="#limits">limits</a></li>
+              <li><a href="#modded-discord-clients">modded Discord clients</a></li>
+              <li><a href="#setup">setup</a></li>
+              <li><a href="#privacy">privacy</a></li>
+            </ul></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Community</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/contributing/">Contributing</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/performance-testing/">Performance testing</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/discord-rpc/" class="active" aria-current="page">Discord Rich Presence</a>
+            <ul class="docs-subnav">
+              <li><a href="#how-it-works">how it works</a></li>
+              <li><a href="#requirements">requirements</a></li>
+              <li><a href="#what-it-does-and-does-not-do">what it does and does not do</a></li>
+              <li><a href="#limits">limits</a></li>
+              <li><a href="#modded-discord-clients">modded Discord clients</a></li>
+              <li><a href="#setup">setup</a></li>
+              <li><a href="#privacy">privacy</a></li>
+            </ul></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Community</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/contributing/">Contributing</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="/docs/contributing/">Contributing</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Discord Rich Presence</span></div>
+      <header class="docs-article-head">
+        <h1>Discord Rich Presence</h1>
+        <p class="docs-lede">Show the track you are playing on Discord with the optional plugin.</p>
+      </header>
+<p>Discord Rich Presence shows what you are listening to in Sonarium on your
+Discord profile. On Android it is an optional plugin,
+<a href="https://github.com/sonariumapp/sonarium-mobile-rpc"><code>sonarium-mobile-rpc</code></a>
+(AGPL-3.0-only), not a built-in app feature. The plugin watches Sonarium
+playback and the queue, and passes the current track to the host through the
+<code>api.DiscordPresence</code> capability. The host does the actual Discord update.</p>
+<h2 id="how-it-works">how it works</h2>
+<ul>
+<li>The plugin runs as a normal logic plugin in the worker sandbox. It cannot
+open a Discord connection or call Android&#39;s Discord SDK by itself.</li>
+<li>A Sonarium Android build with native Discord Rich Presence support exposes
+<code>api.DiscordPresence</code>. That host bridge uses the Discord Social SDK 1.10+
+unauthenticated Rich Presence flow (<code>SetApplicationId</code>, <code>UpdateRichPresence</code>,
+<code>ClearRichPresence</code>).</li>
+<li>The host owns the Discord application id and native session. The plugin never
+sees the application id and never asks for a Discord login, token or OAuth.</li>
+<li>When enabled, the plugin maps playback and queue state to a small snapshot:
+title, artist, optional album, play/pause state, position, duration and a
+playback start timestamp.</li>
+<li>The plugin is off by default. It registers its settings and does nothing
+until you turn it on.</li>
+</ul>
+<p>Sonarium 1.0.7 and older do not include <code>api.DiscordPresence</code>. On those builds
+the plugin still loads and shows its settings, with the status
+<code>Unavailable — host build does not include Discord RPC support.</code> It does not
+crash, subscribe to playback or share anything.</p>
+<h2 id="requirements">requirements</h2>
+<ul>
+<li>Android. The plugin manifest targets <code>android</code> only; the desktop Discord
+integration is a separate desktop setting.</li>
+<li>The official Discord app installed and signed in on the same device, with
+activity sharing / Rich Presence enabled for the application the host uses.</li>
+<li>A Sonarium build that includes the native Discord Rich Presence host
+capability. A store entry for the plugin is also needed for a normal Android
+install.</li>
+<li>The plugin enabled under <strong>Preferences → Plugins</strong>.</li>
+</ul>
+<h2 id="what-it-does-and-does-not-do">what it does and does not do</h2>
+<ul>
+<li>Updates presence from playback: track changes, play/pause, seeks and
+duration becoming known.</li>
+<li>Paused tracks are sent as a paused activity with no start or end timestamps,
+so Discord holds the presence without a running timer.</li>
+<li>Stopping playback, clearing the current item, turning the setting off,
+disabling the plugin or unloading it clears presence.</li>
+<li>One presence owner at a time. If another plugin already holds presence, this
+plugin shows an error instead of fighting over it.</li>
+<li>No album artwork, buttons or listening-history stats. The host contract
+carries text metadata and playback times only.</li>
+<li>No scrobbling and no Discord login or token. The plugin makes no network
+calls of its own: it does not use <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>,
+<code>api.Http</code> or native bridges. It only calls the host&#39;s <code>api.DiscordPresence</code>,
+<code>api.Playback</code>, <code>api.Queue</code> and plugin-scoped <code>api.Settings</code> RPC shims.</li>
+<li>What leaves the plugin: title, artist, optional album, <code>isPlaying</code>, position
+and duration in seconds, and <code>startedAt</code> while playing. The host validates it
+and passes it to the Discord SDK.</li>
+</ul>
+<h2 id="limits">limits</h2>
+<ul>
+<li>Android only, and only on builds with the host bridge above.</li>
+<li>Updates depend on Sonarium running and receiving playback state. Android can
+pause, freeze or kill background apps; if Sonarium stops or is killed,
+updates stop and Discord can keep the last activity until the native session
+ends or presence is cleared. Presence resumes when Sonarium runs again with
+the plugin enabled.</li>
+<li>Paused presence has no elapsed or remaining timer.</li>
+<li>Host errors appear in the status field as <code>Error — &lt;message&gt;</code>. The plugin
+retries the same snapshot after at least 15 seconds and catches every
+lifecycle and host call, so failures never crash playback or the plugin
+host.</li>
+</ul>
+<h2 id="modded-discord-clients">modded Discord clients</h2>
+<p>Direct support for Discord client mods is not bundled in the main plugin yet.
+The plugin only talks to Sonarium&#39;s host API; it cannot inject into another
+Discord client or call a mod&#39;s internal code. Each mod below would need a
+separate companion plugin or bridge. None of these projects are affiliated
+with Sonarium, and modded Discord clients violate Discord&#39;s Terms of Service —
+use them at your own risk. The official Discord app path above is the
+supported one.</p>
+<ul>
+<li><strong>Aliucord Manager</strong> (<a href="https://aliucord.com">aliucord.com</a>,
+<a href="https://github.com/Aliucord/Manager">Manager source</a>, OSL-3.0): the
+installer/patcher for Aliucord on the legacy Discord Android app. Manager
+only installs the patched client and exposes no RPC surface.</li>
+<li><strong>Raincord</strong> (<a href="https://raincord.dev">raincord.dev</a>,
+<a href="https://codeberg.org/raincord">source on Codeberg</a>): no external RPC API.
+Its built-in Rich Presence uses Discord&#39;s internal Flux
+<code>LOCAL_ACTIVITY_UPDATE</code> action, which is not available to outside clients.</li>
+<li><strong>Valenced</strong> (<a href="https://valenced.app">valenced.app</a>,
+<a href="https://github.com/Valenced/valenced">source</a>, GPL-3.0): its plugin SDK could
+support a separate companion plugin fed by a Sonarium bridge. That would be
+a new Valenced-side plugin, not direct support from <code>sonarium-mobile-rpc</code>.</li>
+<li><strong>Unbound</strong> (<a href="https://unbound.rip">unbound.rip</a>,
+<a href="https://github.com/marioparaschiv/unbound">source</a>, GPL-3.0): a mobile
+Discord mod. Presence would similarly need a separate Unbound addon using
+its internal Flux action; Unbound does not expose a public RPC API for this.</li>
+</ul>
+<h2 id="setup">setup</h2>
+<ol>
+<li>Install the plugin on a compatible Sonarium build. Once the host capability
+and registry entry ship, install <strong>Discord Rich Presence</strong> from the plugin
+store. Until then the plugin lives at
+<a href="https://github.com/sonariumapp/sonarium-mobile-rpc">sonariumapp/sonarium-mobile-rpc</a>:
+the built zip is checked in under <code>dist/sonarium-plugin-mobile-rpc/0.1.0/</code>
+and can be rebuilt with Node 22.12+ and <code>npm install &amp;&amp; npm run build</code>.
+Retail Android builds only install plugins from the signed registry and
+refuse local zip paths, so the plugin also needs a host build that includes
+it in the registry or a development install path. On 1.0.7 or older it shows
+<code>Unavailable</code> and does nothing else.</li>
+<li>Open <strong>Preferences → Plugins → Discord Rich Presence</strong> and turn on <strong>Share
+listening activity on Discord</strong>. It is off by default. The same place shows
+two read-only fields: <strong>Discord Rich Presence status</strong> and <strong>Discord Rich
+Presence endpoint</strong>. There are no other options.</li>
+<li>Keep the official Discord app installed and signed in on the phone, with
+activity sharing enabled for the host&#39;s Discord application. There is no
+pairing code and no Discord login in Sonarium.</li>
+<li>Play something in Sonarium. While playing, the status reads
+<code>Active — sharing playback on Discord.</code>; pause gives
+<code>Paused — Discord presence is held without a timer.</code>; stop clears it.</li>
+<li>Turn the toggle off, disable the plugin or unload it to clear presence.</li>
+</ol>
+<h3 id="status-values">status values</h3>
+<ul>
+<li><code>Unavailable — host build does not include Discord RPC support.</code> — no host
+capability, or the host reports <code>available: false</code>.</li>
+<li><code>Off — enable above to share listening activity on Discord.</code> — the host
+supports it and the toggle is off.</li>
+<li><code>Ready — waiting for playback.</code> — enabled, nothing shared yet.</li>
+<li><code>Active — sharing playback on Discord.</code> — a playing snapshot was accepted.</li>
+<li><code>Paused — Discord presence is held without a timer.</code> — a paused snapshot was
+accepted.</li>
+<li><code>Error — &lt;message&gt;</code> — the host rejected a call; retried on the next change
+or after at least 15 seconds.</li>
+<li><code>Off — plugin is disabled.</code> — the plugin was disabled or unloaded.</li>
+</ul>
+<h2 id="privacy">privacy</h2>
+<ul>
+<li>No Discord account, token, OAuth or login. The plugin never asks for
+credentials.</li>
+<li>No network calls from the plugin. It declares only the <code>discord-presence</code>,
+<code>playback</code> and <code>queue</code> permissions and stores only plugin-scoped settings.</li>
+<li>Only the now-playing metadata listed above goes to the host and then to
+Discord. Nothing is scrobbled or sent to Sonarium servers.</li>
+<li>Presence visibility is controlled by Discord&#39;s activity sharing settings.
+Turn the plugin toggle off if you do not want your Discord activity to show
+what you are listening to.</li>
+</ul>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/sonarium-jam/">
+          <span>Previous</span>
+          <strong>Sonarium Jam</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/api/">
+          <span>Next</span>
+          <strong>HTTP API</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonariumapp.github.io/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
+    })();
+  </script>
+</body>
+</html>
