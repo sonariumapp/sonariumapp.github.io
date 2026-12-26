@@ -8,36 +8,40 @@ and Stoat; that is plain status text, not Rich Presence.
 The plugin lives at
 [sonariumapp/sonarium-mobile-rpc](https://github.com/sonariumapp/sonarium-mobile-rpc)
 (AGPL-3.0-only, package `sonarium-plugin-mobile-rpc`). Integration support is
-**mobile/Android only**. There is no desktop version of this plugin or its
-integrations.
+**mobile/Android only**. Desktop playback is a separate plugin and host path, see
+[Sonarium Desktop RPC](/docs/desktop-rpc/).
 
 ## how the Discord path works
 
 - The plugin watches Sonarium playback and the queue and calls the host's
   `api.DiscordPresence` capability.
-- On Android, the host bridge uses the Discord Social SDK 1.10+
-  unauthenticated Rich Presence flow (`SetApplicationId`,
-  `UpdateRichPresence`, `ClearRichPresence`).
+- On Android 1.0.8, the host binds directly to the official Discord app's
+  exported local RPC service (`com.discord.socialsdk.rpc.IDiscordRpcService`)
+  and sends standard `SET_ACTIVITY` frames. The host probes for the official
+  app (`com.discord`) at startup instead of waiting for playback.
 - The host owns the Discord application id and native session. The plugin
-  cannot open a Discord connection, call the Android Discord SDK, or talk to
-  Discord directly. It has no `Connect()`, OAuth or Discord user token.
+  cannot open a Discord connection or talk to Discord directly. It has no
+  `Connect()`, OAuth, Discord user token or bundled Discord SDK.
 - The plugin is off by default. It registers its settings and shares nothing
   until you enable it.
-- A Sonarium build must include native Discord host support. It is not in
-  1.0.7; native Android Discord support is landing in 1.0.8 development
-  work/builds. Do not assume a 1.0.8 APK has it until that release is actually
-  published with it in the release notes. On a build without the capability,
-  the plugin still loads safely and shows
+- A Sonarium Android build must include the local Discord host bridge
+  (`api.DiscordPresence`). It is included in 1.0.8 development builds from
+  commit `0b7bce8b0`; 1.0.7 and older do not have it. On a build without the
+  capability, the plugin still loads safely and shows
   `Unavailable — host build does not include Discord RPC support.`
+- The official Discord app (`com.discord`) must be installed and signed in on
+  the same device. If it is missing, the host reports that clearly and retries
+  when it becomes available; the plugin needs no Discord token.
 
 ## supported Discord paths
 
-- **Official Discord app** (`com.discord`): supported through the host SDK
-  when Discord is installed and signed in on the same Android device, with
-  activity sharing / Rich Presence enabled for the host's application.
+- **Official Discord app** (`com.discord`): supported through the host's local
+  Binder RPC bridge when Discord is installed and signed in on the same Android
+  device, with activity sharing / Rich Presence enabled for the host's
+  application.
 - **Official Phoenix mode**: Discord's native Phoenix client switched on
   inside the official Discord app (Nitro Early Access) is the same `com.discord`
-  package and uses the same host SDK path when Discord is installed and signed
+  package and uses the same host bridge when Discord is installed and signed
   in.
 
 ## what it shares on Discord
@@ -70,10 +74,10 @@ integrations.
 ## requirements
 
 - Android. The plugin is Android-only.
-- A Sonarium build with the native Discord Rich Presence host capability for
-  the Discord path, plus the `discord-presence` permission. The plugin also
-  declares `playback`, `queue` and `history` for its state reads and optional
-  summary.
+- A Sonarium 1.0.8+ Android build with the local Discord Rich Presence host
+  capability for the Discord path, plus the `discord-presence` permission. The
+  plugin also declares `playback`, `queue` and `history` for its state reads
+  and optional summary.
 - The official Discord app installed and signed in on the same device, with
   activity sharing / Rich Presence enabled for the host's application.
 - A store entry for the plugin for a normal Android install; the plugin is
@@ -83,17 +87,12 @@ integrations.
 
 ## setup
 
-1. Install the plugin on a compatible Sonarium build. Once the host capability
-   and registry entry ship, install **Sonarium Mobile RPC** from the plugin
-   store. Until then the plugin lives at
-   [sonariumapp/sonarium-mobile-rpc](https://github.com/sonariumapp/sonarium-mobile-rpc):
-   the current built zip is checked in under
-   `dist/sonarium-plugin-mobile-rpc/0.1.1/` and can be rebuilt with Node
-   22.12+ and `npm install && npm run build`. Retail Android builds only
-   install plugins from the signed registry and refuse local zip paths, so the
-   plugin also needs a host build that includes it in the registry or a
-   development install path. On 1.0.7 or older it shows `Unavailable` and does
-   nothing else for Discord.
+1. Install **Sonarium Mobile RPC** (v0.2.0) from the plugin store on a
+   compatible Sonarium 1.0.8+ build. The plugin lives at
+   [sonariumapp/sonarium-mobile-rpc](https://github.com/sonariumapp/sonarium-mobile-rpc)
+   and its built zip is checked in under
+   `dist/sonarium-plugin-mobile-rpc/0.2.0/`. On 1.0.7 or older it shows
+   `Unavailable` and does nothing else for Discord.
 2. Open **Preferences → Plugins → Sonarium Mobile RPC** and turn on **Share
    listening activity on Discord**. It is off by default.
 3. Optional Discord settings: **Share listening stats** (adds a compact History
@@ -108,6 +107,14 @@ integrations.
    `Active — sharing playback on Discord.`; pause gives
    `Paused — showing a fixed elapsed/remaining time.`; stop clears presence.
 6. Turn the toggle off, disable the plugin or unload it to clear presence.
+
+## desktop
+
+For Windows, Linux and macOS, use the separate
+[Sonarium Desktop RPC](/docs/desktop-rpc/) plugin and host capability. Official
+Discord, Vesktop, Legcord, WebCord with arRPC and Dorion expose the local
+desktop Discord IPC socket or named pipe. The Android Binder bridge above is
+not used on desktop.
 
 ### Discord status values
 
@@ -242,8 +249,9 @@ Discord app path above is the supported one.
 
 ## limits
 
-- Android only, and Discord Rich Presence needs a build with the native host
-  bridge. Fluxer and Stoat are custom-status text only, not Rich Presence.
+- Android only, and Discord Rich Presence needs a build with the local Binder
+  host bridge (1.0.8+). The official Discord Android app must be installed and
+  signed in. Fluxer and Stoat are custom-status text only, not Rich Presence.
 - Updates depend on Sonarium running and receiving playback state. Android can
   pause, freeze or kill background apps; if Sonarium stops or is killed,
   updates stop and Discord can keep the last activity until the native session

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonarium Desktop RPC — Sonarium Docs</title>
+  <meta name="description" content="Desktop now-playing plugin for Discord, Vesktop and compatible clients on Linux, Windows and macOS.">
+  <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
+</head>
+<body>
+
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/docs/">Docs</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="https://git.cafe/sonariumapp/sonarium" class="hide-mobile">Source</a>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </div></nav>
+  <main class="docs-page">
+
+    <details class="docs-mobile-nav">
+      <summary>Docs menu</summary>
+      <div class="docs-mobile-nav-inner">
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/performance-testing/">Performance testing</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/discord-rpc/">Sonarium Mobile RPC</a></li>
+            <li><a href="/docs/desktop-rpc/" class="active" aria-current="page">Sonarium Desktop RPC</a>
+            <ul class="docs-subnav">
+              <li><a href="#status">status</a></li>
+              <li><a href="#how-the-discord-path-works">how the Discord path works</a></li>
+              <li><a href="#supported-clients-and-platforms">supported clients and platforms</a></li>
+              <li><a href="#research-and-layout">research and layout</a></li>
+              <li><a href="#requirements">requirements</a></li>
+              <li><a href="#limits">limits</a></li>
+            </ul></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Community</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/contributing/">Contributing</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-inner">
+        <a class="docs-sidebar-home" href="/docs/">Documentation</a>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Start here</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/building/">Building</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Using Sonarium</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/playback/">Playback</a></li>
+            <li><a href="/docs/performance-testing/">Performance testing</a></li>
+            <li><a href="/docs/plugins/">Plugins</a></li>
+            <li><a href="/docs/themes/">Themes</a></li>
+            <li><a href="/docs/sonarium-jam/">Sonarium Jam</a></li>
+            <li><a href="/docs/discord-rpc/">Sonarium Mobile RPC</a></li>
+            <li><a href="/docs/desktop-rpc/" class="active" aria-current="page">Sonarium Desktop RPC</a>
+            <ul class="docs-subnav">
+              <li><a href="#status">status</a></li>
+              <li><a href="#how-the-discord-path-works">how the Discord path works</a></li>
+              <li><a href="#supported-clients-and-platforms">supported clients and platforms</a></li>
+              <li><a href="#research-and-layout">research and layout</a></li>
+              <li><a href="#requirements">requirements</a></li>
+              <li><a href="#limits">limits</a></li>
+            </ul></li>
+            <li><a href="/docs/api/">HTTP API</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Reference</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/faq/">FAQ</a></li>
+            <li><a href="/docs/security-model/">Security model</a></li>
+            <li><a href="/docs/trust/">Trust</a></li>
+            <li><a href="/docs/removed-features/">Removed features</a></li>
+            <li><a href="/docs/roadmap/">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <p class="docs-nav-label">Community</p>
+          <ul class="docs-nav">
+            <li><a href="/docs/contributing/">Contributing</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-meta">
+          <a href="/changelog/">Changelog</a>
+          <a href="/docs/contributing/">Contributing</a>
+          <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        </div>
+      </div>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-crumbs"><a href="/docs/">Docs</a><span>/</span><span>Sonarium Desktop RPC</span></div>
+      <header class="docs-article-head">
+        <h1>Sonarium Desktop RPC</h1>
+        <p class="docs-lede">Desktop now-playing plugin for Discord, Vesktop and compatible clients on Linux, Windows and macOS.</p>
+      </header>
+<p>Sonarium Desktop RPC is the desktop plugin for showing Sonarium playback in a
+running Discord client. It uses the same <code>api.DiscordPresence</code> contract and
+layout as <a href="/docs/discord-rpc/">Sonarium Mobile RPC</a>, but targets the desktop
+hosts: Tauri and GPUI on Linux, Windows and macOS.</p>
+<p>The plugin lives at
+<a href="https://github.com/sonariumapp/sonarium-desktop-rpc">sonariumapp/sonarium-desktop-rpc</a>
+(AGPL-3.0-only, package <code>sonarium-plugin-desktop-rpc</code>, version <code>0.1.0</code>). Its
+tests pass (50/50), but desktop host wiring and hardware verification are still
+pending. It is not in the plugin registry yet.</p>
+<h2 id="status">status</h2>
+<ul>
+<li>The plugin source and built zip are in the repo (<code>dist/sonarium-plugin-desktop-rpc/0.1.0/</code>).</li>
+<li>The Tauri and GPUI shells in <code>sonarium-desktop</code> already contain Rust Discord
+IPC transports for their built-in Discord RPC toggle
+(<code>packages/player/src-tauri/src/discord/ipc.rs</code>,
+<code>apps/sonarium-gpui/src/discord_ipc.rs</code>), including socket discovery, PING/PONG
+and Windows named pipes.</li>
+<li>What is still missing is host work: exposing that transport to the plugin
+worker as <code>api.DiscordPresence</code> (getStatus, setNowPlaying, clear) and guarding
+it with the <code>discord-presence</code> permission. Until that lands, the plugin shows
+the safe unavailable status on hosts without the capability.</li>
+</ul>
+<h2 id="how-the-discord-path-works">how the Discord path works</h2>
+<ul>
+<li>The plugin watches playback and the queue and calls the host&#39;s
+<code>api.DiscordPresence</code> capability. It never opens sockets or runs native
+commands itself.</li>
+<li>The desktop host connects to Discord&#39;s local IPC server. On Linux and macOS
+that is a Unix domain socket named <code>discord-ipc-0</code> through <code>discord-ipc-9</code>
+under <code>$XDG_RUNTIME_DIR</code>, <code>$TMPDIR</code>, <code>$TMP</code>, <code>$TEMP</code>, then <code>/tmp</code>. On Windows
+it is the named pipe <code>\\?\pipe\discord-ipc-0</code> through <code>discord-ipc-9</code>.</li>
+<li>Frames are an 8-byte little-endian header (<code>opcode</code>, <code>length</code>) followed by
+JSON. A handshake (<code>{&quot;v&quot;:1,&quot;client_id&quot;:&quot;...&quot;}</code>) waits for <code>READY</code>; activity
+updates use <code>SET_ACTIVITY</code>; the host answers <code>PING</code> with <code>PONG</code> and reconnects
+when the client restarts.</li>
+<li>No Discord login, OAuth, user token or bundled Discord SDK is used. The user
+signs in to their own Discord client, enables activity sharing, and Sonarium
+only talks to that local client.</li>
+<li>The host owns the application id (<code>integrations.discord.applicationId</code>,
+default <code>1038970224050962582</code>, editable in Preferences → Integrations).</li>
+</ul>
+<h2 id="supported-clients-and-platforms">supported clients and platforms</h2>
+<ul>
+<li><strong>Official Discord desktop</strong> (Stable, PTB, Canary): native on Linux, Windows
+and macOS; Flatpak <code>com.discordapp.Discord</code>; Snap <code>snap.discord</code>.</li>
+<li><strong>Vesktop</strong>: native and Flatpak, when Rich Presence/arRPC is enabled and
+Discord activity privacy allows sharing.</li>
+<li><strong>Legcord</strong> (formerly ArmCord): native and Flatpak via its arRPC Rich
+Presence.</li>
+<li><strong>WebCord</strong>: no built-in IPC server; only works with an external arRPC
+bridge.</li>
+<li><strong>Dorion</strong>: works with its RPC server/plugin enabled; Flatpak needs a
+runtime socket symlink.</li>
+<li><strong>Fluxer and Stoat</strong>: optional custom-status providers (not Rich Presence)
+through the host&#39;s scoped <code>api.Http.fetch</code>, same as the mobile plugin.</li>
+</ul>
+<p>The deciding factors are socket paths and sandbox permissions, not the display
+server:</p>
+<ul>
+<li><strong>Linux X11, Wayland and XWayland</strong>: identical Unix socket paths. Native
+packages (deb, rpm, AppImage, tarball) work. AppImage&#39;s libwayland preload
+workaround is display-only.</li>
+<li><strong>Flatpak</strong>: host must grant socket access. Sonarium&#39;s current Flatpak
+manifest has no Discord socket grant. Native Sonarium can scan Flatpak
+Discord clients under <code>$XDG_RUNTIME_DIR/app/com.discordapp.Discord/</code>, and
+Flatpak Sonarium needs overrides or a bridge/symlink such as <code>tuxcast bridge</code>
+or <code>discord-flatpak-rpc-bridge</code>.</li>
+<li><strong>Snap</strong>: Discord exposes <code>$XDG_RUNTIME_DIR/snap.discord/discord-ipc-0</code>;
+strict snap confinement and Sonarium&#39;s current snap plugs make Snap RPC
+unverified and likely unavailable without an interface.</li>
+<li><strong>Windows 10/11</strong>: named pipes <code>\\?\pipe\discord-ipc-{0..9}</code>; official Discord
+and Vesktop arRPC both expose them. No special permission or firewall rule is
+needed. Verified by design only; hardware testing is pending.</li>
+<li><strong>macOS</strong>: best-effort <code>$TMPDIR/discord-ipc-{n}</code>, not hardware-verified.</li>
+</ul>
+<h2 id="research-and-layout">research and layout</h2>
+<p>The repo follows the same layout as Sonarium Mobile RPC:</p>
+<ul>
+<li><code>README.md</code>, <code>COMPATIBILITY.md</code>, <code>HOST_CONTRACT.md</code>, <code>LICENSE</code></li>
+<li><code>src/</code> plugin code and <code>tests/</code> (50 tests)</li>
+<li><code>docs/DISCORD_IPC.md</code> protocol and discovery notes, <code>docs/CLIENTS.md</code>
+Discord/Vesktop/Legcord/WebCord/Dorion findings, <code>docs/PLATFORMS.md</code>
+X11/Wayland/Flatpak/Snap/Windows research</li>
+<li><code>integrations/</code> per-client and per-platform notes (<code>vesktop</code>, <code>legcord</code>,
+<code>webcord</code>, <code>dorion</code>, <code>flatpak</code>, <code>snap</code>, <code>windows</code>, <code>x11-wayland</code>)</li>
+</ul>
+<h2 id="requirements">requirements</h2>
+<ul>
+<li>Sonarium Desktop with the <code>api.DiscordPresence</code> host capability and
+<code>discord-presence</code> permission (host integration pending).</li>
+<li>A running Discord-compatible client with Rich Presence enabled (Vesktop and
+Legcord need their Rich Presence/arRPC setting on; Dorion needs RPC enabled;
+WebCord needs external arRPC).</li>
+<li>Plugin enabled under Preferences → Plugins, with <strong>Share listening activity on
+Discord</strong> turned on. It is off by default.</li>
+</ul>
+<h2 id="limits">limits</h2>
+<ul>
+<li>No hardware testing on Linux, Windows or macOS has been recorded yet for the
+plugin; status and discovery notes are research/design claims.</li>
+<li>Flatpak and Snap sandboxing can block the local IPC socket. Sonarium&#39;s
+Flatpak/Snap manifests do not include Discord socket access.</li>
+<li>The desktop plugin host does not yet expose <code>api.DiscordPresence</code>; the
+existing desktop Discord RPC toggle is built into the app, separate from this
+plugin.</li>
+<li>Fluxer and Stoat are custom status text only, not Rich Presence, and their
+tokens have full account access and are stored in plugin settings until a
+host vault exists.</li>
+<li>Discord Rich Presence visibility is controlled by Discord&#39;s activity privacy
+setting. No Discord account, token or OAuth is used by Sonarium.</li>
+</ul>
+      <nav class="docs-pager" aria-label="Pages">
+        <a class="docs-pager-link docs-pager-prev" href="/docs/discord-rpc/">
+          <span>Previous</span>
+          <strong>Sonarium Mobile RPC</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="/docs/api/">
+          <span>Next</span>
+          <strong>HTTP API</strong>
+        </a>
+      </nav>
+      <footer class="docs-footer">
+        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+        <a href="https://github.com/sonariumapp/sonariumapp.github.io/tree/main/wiki-src">GitHub mirror</a>
+        <a href="/changelog/">Changelog</a>
+      </footer>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var key = 'sonarium-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      function update() {
+        var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'light' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(key, root.dataset.theme);
+        update();
+      });
+      update();
+    })();
+    (function () {
+      var input = document.getElementById('docs-filter');
+      if (!input) return;
+      var empty = document.getElementById('docs-empty');
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll('.docs-group').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.docs-card').forEach(function (card) {
+            var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !match;
+            if (match) {
+              groupVisible = true;
+              visible += 1;
+            }
+          });
+          group.hidden = !groupVisible;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      });
+    })();
+  </script>
+</body>
+</html>
