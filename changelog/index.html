@@ -85,7 +85,7 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.8</h2><span class="tag platform mobile">mobile</span><span class="tag">unreleased</span><span class="date">2026-12-25</span></div>
+      <div class="release-head"><h2>1.0.8</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-25</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>YouTube stream resolution is more resilient: probes request a playback-sized range past 1 MiB with the client User-Agent and reject redirects or capped URLs, InnerTube retries with a fresh visitor session when a stream URL is capped, and the loopback proxy fetches bounded 256 KiB chunks around strict googlevideo Range responses; native HTTP 403 errors trigger provider recovery instead of repeated source errors.</li>
         <li>Active provider candidate lookups time out after 15 seconds and fall back to other installed streaming providers; stream recovery keeps the current item and pending re-invalidations instead of dropping them and clears stale source state on failure.</li>
@@ -116,7 +116,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.7</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-23</span></div>
+      <div class="release-head"><h2>1.0.7</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-23</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>Permanent Android audio-focus loss no longer auto-resumes or polls to steal focus back; noisy-route handling pauses when the active route cannot be confirmed as remote.</li>
         <li>History SQLite storage is hardened and can recover from a corrupted history database with a user notice.</li>
