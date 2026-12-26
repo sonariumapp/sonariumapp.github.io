@@ -176,6 +176,9 @@ hosts. Listening history and stats stay on your device. Logs, exported logs and
 diagnostics redact URLs, query strings, auth headers, bearer tokens and
 sensitive key/value pairs; local crash/ANR markers and recent native playback
 failures stay on-device and are only shared if you export them.</p>
+<p>Lyrics translation is opt-in and only sends lyrics to the
+LibreTranslate-compatible endpoint you configure when you press the translate
+button. Strict offline mode blocks translation before any request is sent.</p>
 <h2 id="is-sonarium-a-rat-or-malware-why-did-my-antivirus-warn-me">is Sonarium a RAT or malware? Why did my antivirus warn me?</h2>
 <p>No. Sonarium is an AGPL music player, not a remote access tool. It is not on
 the Play Store yet, so every sideloaded build triggers the same Play Protect
@@ -190,33 +193,40 @@ for the permission table and the verification steps.</p>
 <p>Because it is a streaming player. The app talks to the metadata and streaming
 sources you enable to search, resolve stream URLs, fetch lyrics and artwork,
 and check the public plugin and theme registries. The plugin marketplace and
-first-run default plugin downloads and streaming also need network. Android
-does not download a yt-dlp helper. There is no update check and no
-self-updater. Local files and downloads work offline.</p>
+first-run default plugin downloads and streaming also need network. Sonarium
+does not download, install or update a yt-dlp binary; Android uses its built-in
+native YouTube resolver. There is no update check and no self-updater. Local
+files and downloads work offline.</p>
 <p>Strict offline mode blocks non-loopback requests at the JS HTTP host, app API,
 plugin <code>api.Http</code>, native <code>http_fetch</code>, Monochrome native bridge, stream proxy,
-download commands, desktop yt-dlp and native artwork loaders; loopback stays
-allowed so local files and downloads keep working. It is not a full network
-firewall: raw WebView fetch paths and direct or HLS audio stream URLs are not
-covered yet, and view plugin code still runs in the page realm.</p>
+YouTube resolver commands, download commands and native artwork loaders;
+loopback stays allowed so local files and downloads keep working. It is not a
+full network firewall: raw WebView fetch paths and direct or HLS audio stream
+URLs are not covered yet, and view plugin code still runs in the page realm.</p>
 <h2 id="how-does-backup-restore-work">how does backup restore work?</h2>
 <p>Backups are encrypted with Argon2id + AES-256-GCM and contain settings,
 playlists, queue, favorites, downloads metadata and history, not audio files or
-plugin code. Restore rejects malformed, truncated, duplicate or unsafe-path
-archives, case-variant skipped folders and entries whose declared size does not
-match the payload, and validates and migrates the SQLite history database
-before replacing live files. It then stops native playback and position
-checkpoints, clears stale WAL/SHM sidecars, reloads the app and replaces only
-the backed-up data files; audio downloads and installed plugins are untouched.</p>
+plugin code. Creation and restore enforce file-count and size limits. Restore
+rejects malformed, truncated, duplicate or unsafe-path archives, case-variant
+skipped folders and entries whose declared size does not match the payload, and
+validates and migrates the SQLite history database before replacing live files.
+It quiesces JS queue and playback-position persistence, stops native playback
+and position checkpoints, clears stale WAL/SHM sidecars, reloads the app and
+replaces only the backed-up data files; audio downloads and installed plugins
+are untouched. If restore fails before reload, persistence starts again.</p>
 <h2 id="how-do-storage-controls-and-history-retention-work">how do storage controls and history retention work?</h2>
 <p>Settings shows a storage breakdown for cache, downloads, local files, history
 and plugins. <strong>Clear cache</strong> removes disposable caches and leaves downloads and
-other user data untouched; in-memory caches also trim on Android
+other user data untouched; cache and temp cleanup refuses symlinked cache paths
+and removes symlinks without following them, in-memory caches trim on Android
 <code>onTrimMemory</code> and caches have a 64 MB budget. History retention can keep plays
 forever or prune after 30, 90, 180 or 365 days, applied at startup and when the
 setting changes. Downloads check free space before saving, keep local files and
 playlists out of download deletion, and ask before removing a download or
-clearing the queue.</p>
+clearing the queue. Persisted downloads, favorites, queue, layout, shortcuts,
+mobile enhancements, personalized feed and provider selections are sanitized on
+load so corrupt or partial data falls back safely instead of crashing startup;
+setting definitions are normalized on registration.</p>
 <h2 id="why-are-p2p-sync-spotify-sync-and-stream-verification-gone">why are P2P sync, Spotify sync and stream verification gone?</h2>
 <p>They were removed on purpose. P2P/LAN sync duplicated Jam&#39;s listener and kept
 peer state for a feature that does not help one phone. Spotify account sync
@@ -247,9 +257,9 @@ From beta.3 onward the release key is fixed. beta.1 was signed with a debug key
 and beta.2 was unsigned, so their fingerprints will not match. Building from
 source skips the trust question entirely.</p>
 <h2 id="does-it-work-with-a-vpn-or-proxy">does it work with a VPN or proxy?</h2>
-<p>Yes. Streams resolve over normal HTTP(S) requests and built-in resolvers (desktop can use yt-dlp), and there is no
-telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy in an Android
-per-app VPN setup is fine.</p>
+<p>Yes. Streams resolve over normal HTTP(S) requests and built-in resolvers, and
+there is no telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy
+in an Android per-app VPN setup is fine.</p>
 <h2 id="what-if-an-artist-is-blocked-in-my-country">what if an artist is blocked in my country?</h2>
 <p>Sonarium keeps several sources, and a track that the active source cannot
 serve falls through to the other streaming sources you have installed. That
@@ -293,10 +303,20 @@ typed JSON-only RPC; network, DOM, storage, wasm and Tauri/Android bridge
 globals are locked down and the CSP drops <code>unsafe-eval</code> (keeping
 <code>wasm-unsafe-eval</code> for esbuild-wasm). View plugin code still renders in the app
 page and is not iframe-isolated yet. The worker is same-origin, not an OS
-process sandbox, and has no CPU or memory quota. Host-enforced plugin
-permissions cover network scopes, guarded domain grants and global settings;
-missing or empty permission lists keep legacy access for existing plugins and
-<code>[&quot;none&quot;]</code> opts into default deny.</p>
+process sandbox, and has no CPU or memory quota. Same-realm prototype methods
+and dynamic <code>import()</code> of <code>blob:</code>/<code>data:</code> modules remain reachable limits, so
+install only plugins you trust. Host-enforced plugin permissions cover network
+scopes, guarded domain grants and global settings; missing or empty permission
+lists keep legacy access for existing plugins and <code>[&quot;none&quot;]</code> opts into default
+deny.</p>
+<p>In 1.0.8 the registry signature check fails closed when the native verifier
+returns no verdict, Rust Ed25519 checks require exact key/signature lengths and
+reject weak keys, marketplace installs validate the extracted manifest id and
+version, and plugin paths are confined to app data. <code>discord-presence</code> must be
+declared explicitly even by legacy plugins, and <code>playback</code> and <code>queue</code> are known
+capabilities. Plugin settings and widgets are archived on disable, restored on
+enable and cleaned up on unload/remove; malformed settings are dropped and a
+crashing widget shows an unavailable fallback.</p>
 <p>Community plugins and themes go through the checked registries in
 <a href="https://git.cafe/sonariumapp/sonarium-community-plugins">sonarium-community-plugins</a>
 and
@@ -311,12 +331,16 @@ Simplified Chinese. 1.0.6 adds Hebrew localization and right-to-left layout
 support, with translated mobile, dashboard, DSP, lyrics and settings strings
 and RTL-safe controls; some strings still fall back to English.</p>
 <p>Lyrics UI strings are localized across the supported locales. The shared lyrics
-engine also has a LibreTranslate-backed translation engine that batches and
-caches translations, preserves synced line timestamps and skips empty or
-symbol-only lines, and the backend API can return cached translated lyrics with
-<code>target_language</code>. LibreTranslate is a third-party service: lyrics text is sent
-to the endpoint you configure, and nothing is translated unless an endpoint is
-configured.</p>
+engine has a LibreTranslate-backed translation engine that batches and caches
+translations, preserves synced line timestamps and keeps other annotations, and
+the backend API can return cached translated lyrics with <code>target_language</code>. In
+1.0.8 the lyrics player adds a translate button backed by a
+LibreTranslate-compatible server configured in Preferences → Integrations, with
+optional API key, cached translations, clear errors for missing/invalid
+endpoints, auth, rate limits, unsupported languages, server and network
+failures, and strict offline blocking before any request. LibreTranslate is a
+third-party service: lyrics text is sent to the endpoint you configure, and
+nothing is translated unless an endpoint is configured and you press translate.</p>
 <h2 id="is-jam-open-to-anyone-on-my-network">is Jam open to anyone on my network?</h2>
 <p>No. Jam pairs each browser with a QR code and a 6-digit code, then requires a
 per-device bearer token. You can revoke devices from the QR popover. See
@@ -330,8 +354,9 @@ nuclear-mobile, and the license stays AGPL 3.0.</p>
 <h2 id="can-i-build-it-myself">can I build it myself?</h2>
 <p>Yes. See <a href="/docs/building/">Building</a>.</p>
 <h2 id="is-there-a-desktop-version">is there a desktop version?</h2>
-<p>Not available. Desktop builds stay private and are not published. There is no
-download and no release date.</p>
+<p>Not available. Desktop builds stay private and are not published; desktop-only
+services, packaging and window code were removed from the Android app tree in
+1.0.8. There is no download and no release date.</p>
 <h2 id="is-there-an-ios-version">is there an iOS version?</h2>
 <p>No. Android only.</p>
 <h2 id="what-is-the-google-developer-verification-warning">what is the Google developer verification warning?</h2>

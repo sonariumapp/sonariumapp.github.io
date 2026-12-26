@@ -345,8 +345,9 @@
       <ul class="what-list">
         <li><strong>native android audio:</strong> Media3 playback with gapless queues, lock screen, notification and bluetooth controls.</li>
         <li><strong>lossless streaming:</strong> Monochrome FLAC up to 24-bit/96 kHz, plus YouTube, SoundCloud and archive.org.</li>
-        <li><strong>your music:</strong> local files, offline downloads, playlists, lyrics and plugins.</li>
-        <li><strong>sonarium mobile rpc:</strong> Android-only plugin for Discord Rich Presence and opt-in Fluxer/Stoat custom status, on builds with native Discord host support.</li>
+        <li><strong>your music:</strong> local files, offline downloads, playlists, synced lyrics and plugins.</li>
+        <li><strong>lyrics translation:</strong> translate lyrics in the player with a configured LibreTranslate-compatible server; cached, synced timing preserved, and blocked in strict offline mode.</li>
+        <li><strong>sonarium mobile rpc:</strong> Android-only plugin for Discord Rich Presence and opt-in Fluxer/Stoat custom status, on 1.0.8 builds with the native Discord host.</li>
         <li><strong>private by default:</strong> no telemetry, accounts or Google Play.</li>
         <li><strong>hardened:</strong> no in-app APK sideloading or P2P/sync server; works with a VPN or proxy.</li>
         <li><strong>hifi aware:</strong> ReplayGain, DSP and USB DAC info; opt-in exclusive USB on Android 14+, with no DSD support or DAC hardware verification yet.</li>
@@ -376,7 +377,7 @@
             <span class="platform-state">private build</span>
           </div>
         </div>
-        <p class="platform-note">android is the supported platform. desktop builds stay private and are not published. see the <a href="/docs/roadmap/">roadmap</a>.</p>
+        <p class="platform-note">android is the supported platform; desktop-only services, packaging and window code were removed from the app tree in 1.0.8. desktop builds stay private and are not published. see the <a href="/docs/roadmap/">roadmap</a>.</p>
       </div>
     </div>
   </section>
@@ -398,7 +399,7 @@
         </details>
         <details>
           <summary>Is there a desktop version?</summary>
-          <p>No public desktop release. Desktop builds stay private while android gets the focus.</p>
+          <p>No public desktop release. Desktop-only services and packaging were removed from the Android app tree in 1.0.8; desktop builds stay private.</p>
         </details>
         <details>
           <summary>Does it track me?</summary>

@@ -48,14 +48,17 @@ that kind of profile and were not carried over.
 
 ## MCP and LSP
 
-Not ported. Desktop and LLM developer surfaces with no mobile listening value,
-and extra dependencies and code paths to maintain and secure.
+Not ported. LLM and developer surfaces with no mobile listening value, and
+extra dependencies and code paths to maintain and secure.
 
 ## Desktop services
 
-MPD, Discord Rich Presence, the Windows mixer and desktop media controls remain
-in the inherited tree, but they compile for desktop and are never initialized on
-Android. They are not hidden mobile dependencies.
+MPD, desktop Discord IPC, the Windows mixer, desktop media controls, desktop
+window management, Flatpak/AppImage desktop packaging and desktop yt-dlp binary
+setup are removed from this tree. Android does not carry desktop cfg branches
+or desktop-only dependencies. The optional mobile Discord Rich Presence host is
+separate: it talks to the installed official Discord Android app over its local
+Binder RPC and cannot run without that app.
 
 ## What this is not
 

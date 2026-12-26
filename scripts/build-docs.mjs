@@ -19,7 +19,7 @@ const pages = [
   { file: 'Themes.md', slug: 'themes', title: 'Themes', group: 'using', description: 'Curated themes and the community route.' },
   { file: 'Sonarium-Jam.md', slug: 'sonarium-jam', title: 'Sonarium Jam', group: 'using', description: 'Control playback from another device.' },
   { file: 'Discord-RPC.md', slug: 'discord-rpc', title: 'Sonarium Mobile RPC', group: 'using', description: 'Android-only now-playing plugin for Discord Rich Presence and Fluxer/Stoat custom status.' },
-  { file: 'Desktop-RPC.md', slug: 'desktop-rpc', title: 'Sonarium Desktop RPC', group: 'using', description: 'Desktop now-playing plugin for Discord, Vesktop and compatible clients on Linux, Windows and macOS.' },
+  { file: 'Desktop-RPC.md', slug: 'desktop-rpc', title: 'Sonarium Desktop RPC', group: 'using', description: 'Private, unpublished desktop now-playing plugin research for Discord, Vesktop and compatible clients.' },
   { file: 'API.md', slug: 'api', title: 'HTTP API', group: 'using', description: 'The Jam API, pairing and endpoints.' },
   { file: 'FAQ.md', slug: 'faq', title: 'FAQ', group: 'reference', description: 'Short answers to common questions.' },
   { file: 'Security-Model.md', slug: 'security-model', title: 'Security model', group: 'reference', description: 'The trust boundary and what it enforces.' },
@@ -285,7 +285,7 @@ writeFileSync(
     description: 'Install, use and build Sonarium.',
     body: `      <header class="docs-landing-head">
         <h1>Documentation</h1>
-        <p class="docs-lede">Sonarium is a mobile and desktop first music player. Local files, downloads, playlists, lyrics, plugins. A desktop port is in progress. Install it, use it, and build it yourself.</p>
+        <p class="docs-lede">Sonarium is a private, Android-first music player. Local files, downloads, playlists, lyrics, plugins and native Media3 playback. Desktop-only code was removed in 1.0.8; there is no public desktop release.</p>
       </header>
 
       <div class="docs-quick">

@@ -25,7 +25,8 @@ The plugin lives at
 - The plugin is off by default. It registers its settings and shares nothing
   until you enable it.
 - A Sonarium Android build must include the local Discord host bridge
-  (`api.DiscordPresence`). It is included in 1.0.8 development builds from
+  (`api.DiscordPresence`) and declare the explicit `discord-presence`
+  permission. It is included in the 1.0.8 build (prepared, not yet tagged) from
   commit `0b7bce8b0`; 1.0.7 and older do not have it. On a build without the
   capability, the plugin still loads safely and shows
   `Unavailable — host build does not include Discord RPC support.`
@@ -88,7 +89,8 @@ The plugin lives at
 ## setup
 
 1. Install **Sonarium Mobile RPC** (v0.2.0) from the plugin store on a
-   compatible Sonarium 1.0.8+ build. The plugin lives at
+   compatible Sonarium build; 1.0.8 is prepared but not tagged or published yet.
+   The plugin lives at
    [sonariumapp/sonarium-mobile-rpc](https://github.com/sonariumapp/sonarium-mobile-rpc)
    and its built zip is checked in under
    `dist/sonarium-plugin-mobile-rpc/0.2.0/`. On 1.0.7 or older it shows
@@ -110,11 +112,11 @@ The plugin lives at
 
 ## desktop
 
-For Windows, Linux and macOS, use the separate
-[Sonarium Desktop RPC](/docs/desktop-rpc/) plugin and host capability. Official
-Discord, Vesktop, Legcord, WebCord with arRPC and Dorion expose the local
-desktop Discord IPC socket or named pipe. The Android Binder bridge above is
-not used on desktop.
+Desktop builds are private and not published. The separate
+[Sonarium Desktop RPC](/docs/desktop-rpc/) plugin and host capability remain
+unpublished research for Windows, Linux and macOS. Official Discord, Vesktop,
+Legcord, WebCord with arRPC and Dorion expose the local desktop Discord IPC
+socket or named pipe. The Android Binder bridge above is not used on desktop.
 
 ### Discord status values
 

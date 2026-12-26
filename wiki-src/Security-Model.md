@@ -18,8 +18,10 @@ table and the APK verification steps are in [Trust](/docs/trust/).
   download-and-install path and no apk installer bridge. Updates come from the
   release page, a store or manual install; the app never downloads and installs
   another APK by itself.
-- **desktop servers.** MPD and Discord Rich Presence are never initialized on
-  Android.
+- **desktop services and desktop-only code.** MPD, desktop Discord IPC, the
+  Windows mixer, desktop media controls and desktop window management are
+  removed from this repository. The optional mobile Discord Rich Presence host
+  is separate and only binds the installed official Android Discord app.
 - **P2P and Spotify sync.** The LAN sync server, its pairing flow and the
   Spotify account handoff are gone.
 - **stream verification.** No artist, title or generated author ID is sent to a
@@ -61,17 +63,19 @@ The token is handed only to the app WebView through the `stream_server_token`
 Tauri command and compared in constant time. Persisted local URLs are rebound to
 the current port and token when used. Local files are served separately and are
 limited to audio extensions under shared storage; the stream server rejects
-non-regular files.
+non-regular files. Since 1.0.8 the proxy also validates chunked Range responses
+(exact start offset and total length) and bounds each upstream read to 256 KiB.
 
 ## strict offline
 
 Strict offline mode blocks non-loopback network destinations at the JS HTTP host
 as well as the native sync, app API, plugin `api.Http`, native `http_fetch`,
-desktop yt-dlp, the Monochrome native bridge, the stream proxy, download
-commands and the native service artwork loader. Loopback stays available so
-local files, downloads, Jam and MPD keep working. Remote artwork is filtered
-across the UI, player bar and media session paths, and local files and
-downloads remain playable while strict offline is on.
+YouTube resolver commands, the Monochrome native bridge, the stream proxy,
+download commands and the native service artwork loader. Loopback stays
+available so local files, downloads and Jam keep working. Remote artwork is
+filtered across the UI, player bar and media session paths, and local files and
+downloads remain playable while strict offline is on. Lyrics translation is
+blocked before any request when strict offline is on.
 
 It is not a complete firewall: raw WebView fetch paths and direct or HLS audio
 stream URLs are not covered yet, and view plugin code still runs in the page
@@ -110,15 +114,20 @@ settings, playlists, queue, favorites, downloads metadata and history; audio
 files, downloads, plugins and existing backups are left out. The passphrase is
 never stored, and without it the backup cannot be restored.
 
-Restore checks archive limits, paths and compression ratios, rejects
-case-variant skipped folders and entries whose declared size does not match the
-archive payload, validates and migrates the SQLite history database before
-replacing live files, clears stale WAL/SHM sidecars and swaps the live history
-pool safely. After a successful restore the app stops native playback and
-position checkpoints, then reloads so in-memory stores cannot overwrite the
-restored files. A wrong passphrase or malformed archive is rejected before live
-files are touched. Android backup is disabled in the manifest, so app-private
-files are not part of the normal Android backup flow.
+Restore checks archive paths, entry-count and size limits (1024 entries, 32 MiB
+per entry, 64 MiB total), rejects case-variant skipped folders and entries whose
+declared size does not match the archive payload, validates and migrates the
+SQLite history database before replacing live files, clears stale WAL/SHM
+sidecars and swaps the live history pool safely. Creation enforces the same
+entry-count and size limits. Restore first quiesces JS queue and
+playback-position persistence, then stops native playback and position
+checkpoints, then reloads so in-memory stores cannot overwrite the restored
+files; persistence resumes only if restore fails before reload. A wrong
+passphrase or malformed archive is rejected before live files are touched.
+Android backup is disabled in the manifest and `data_extraction_rules.xml`
+excludes cloud backup and device transfer, so app-private files are not part of
+the normal Android backup flow. Cache and temp sweeps refuse symlinked cache
+paths and remove symlinks without following them.
 
 ## Sonarium Jam
 
@@ -141,26 +150,39 @@ public Wi-Fi.
 
 Install plugins from the Sonarium marketplace; Android is store-only and
 refuses local plugin paths. The registry is verified with a pinned Ed25519
-signature, each install or update must carry a version, download URL and
-SHA-256, and the app refuses to extract a zip whose hash does not match. Logic
-plugins compile on the host and run in a dedicated Web Worker with a hardened
-global scope and typed JSON-only RPC; network, DOM, storage, messaging, wasm and
-Tauri/Android bridge globals are locked down before plugin code runs. The CSP
-has no `unsafe-eval`; it keeps `wasm-unsafe-eval` for esbuild-wasm compilation
-and `blob:` for module imports, with `worker-src 'self'`.
+signature; verification fails closed when no verdict is returned, and the Rust
+check requires exact 32-byte keys and 64-byte signatures with strict
+verification that rejects weak keys and non-canonical signatures. Each install
+or update must carry a version, download URL and SHA-256, the app refuses to
+extract a zip whose hash does not match, the extracted manifest id and version
+must match the registry entry, and managed download/extraction/removal paths
+reject unsafe segments and stay inside app data and the plugins directory.
+Logic plugins compile on the host and run in a dedicated Web Worker with a
+hardened global scope and typed JSON-only RPC; network, DOM, storage, messaging,
+wasm and Tauri/Android bridge globals are locked down before plugin code runs.
+The CSP has no `unsafe-eval`; it keeps `wasm-unsafe-eval` for esbuild-wasm
+compilation and `blob:` for module imports, with `worker-src 'self'`.
 
 Worker-hosted logic plugins cannot register custom views or widgets yet;
 view plugin code still runs in the app page realm and can reach the app DOM and
 bridge. That is the main remaining plugin isolation gap until phase 3 iframe
 isolation. The worker is same-origin, not an OS process sandbox, and has no CPU
 or memory quota; CSP and WebView process isolation remain the outer boundary.
+Own-property shadowing in the worker does not remove WebIDL prototype methods
+reachable through `Object.getPrototypeOf(globalThis)`, and dynamic `import()` of
+`blob:`/`data:` modules still runs in the same worker realm. Install only
+plugins you trust until a stronger isolation host lands.
 
 Host-enforced permissions cover network scopes, guarded domain hosts
-(`history`, `favorites`, `playlists`, `shell`), and global settings behind
-`storage` (including cross-plugin namespace isolation). A missing or empty
-`permissions` list keeps legacy full access for existing registry plugins;
-`["none"]` opts into default deny. Unknown permissions are warnings and grant
-nothing. Auto-update is on by default. Themes are schema-validated JSON CSS
-vars under `themes/store`; they are not hash- or signature-pinned.
+(`history`, `favorites`, `playlists`, `shell`, `playback`, `queue`) and global
+settings behind `storage` (including cross-plugin namespace isolation).
+`discord-presence` is an explicit capability that legacy empty permission lists
+do not grant. A missing or empty `permissions` list keeps legacy full access for
+existing registry plugins; `["none"]` opts into default deny. Unknown
+permissions are warnings and grant nothing. Plugin settings and custom widgets
+are archived on disable, restored on enable and cleaned up on unload/remove,
+including stored plugin setting values. Auto-update is on by default. Themes are
+schema-validated JSON CSS vars under `themes/store`; they are not hash- or
+signature-pinned.
 
 See [Plugins](/docs/plugins/) for the full permissions model.

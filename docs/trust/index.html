@@ -206,11 +206,12 @@ Monochrome, archive.org, Deezer and the like).</li>
 </ul>
 <p>The privacy dashboard keeps a local, redacted request log. Strict offline mode
 blocks non-loopback requests at the JS HTTP host, plugin, app API, native HTTP,
-stream proxy, download commands, native artwork loader and desktop yt-dlp
-boundaries. Loopback is still allowed. Direct native audio URLs are skipped in
-strict offline mode so the loopback proxy and its policy checks stay in the
-path, and remote artwork is filtered across the UI, player bar and media
-session. Logs, exported logs and diagnostics redact URLs, query strings, auth
+stream proxy, YouTube resolver commands, download commands and native artwork
+loader boundaries. Loopback is still allowed. Direct native audio URLs are
+skipped in strict offline mode so the loopback proxy and its policy checks stay
+in the path, and remote artwork is filtered across the UI, player bar and media
+session. Lyrics translation is blocked before any request in strict offline
+mode. Logs, exported logs and diagnostics redact URLs, query strings, auth
 headers, bearer tokens and sensitive fields; local diagnostics stay on-device
 unless you share them.</p>
 <h2 id="the-apk-you-download">the APK you download</h2>
@@ -223,7 +224,7 @@ unless you share them.</p>
 <li>The release workflow refuses a debug signer, a missing ABI, a version
 mismatch or a failed APK size/trimming check.</li>
 </ul>
-<p>Check it (substitute the version you downloaded, for example <code>1.0.6</code>):</p>
+<p>Check it (substitute the version you downloaded, for example <code>1.0.7</code>):</p>
 <pre><code class="language-bash">sha256sum sonarium-*.apk
 apksigner verify --print-certs sonarium-*.apk
 </code></pre>
@@ -250,10 +251,14 @@ hash.</li>
 <ul>
 <li>No remote shell, no screen streaming, no keylogging, no background SMS.</li>
 <li>No hidden second APK, no dynamic code download outside curated plugins.</li>
-<li>Logic plugins are SHA-256 pinned, compiled on the host and run in a locked
-down Web Worker with host-enforced capabilities and typed JSON-only RPC; the
-CSP has no <code>unsafe-eval</code>. View plugins still render in the app page and are
-not iframe-isolated yet.</li>
+<li>Logic plugins are SHA-256 pinned, compiled on the host and run in a
+restricted Web Worker with host-enforced capabilities and typed JSON-only
+RPC; the registry check fails closed, installs validate manifest id/version
+and stay inside app data, and the CSP has no <code>unsafe-eval</code>. View plugins
+still render in the app page and are not iframe-isolated yet; the same-realm
+worker still has prototype/dynamic-import escape limits, so install only
+plugins you trust.</li>
+<li>No desktop services or packaging code remain in the app tree.</li>
 <li>No &quot;anti-theft&quot; or device-admin features.</li>
 </ul>
 <p>If you find behaviour that contradicts this page, that is a security bug.

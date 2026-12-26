@@ -97,14 +97,15 @@ yet.
 - **Waydroid:** expected to work, but treat it as untested and unsupported
   until someone reports otherwise.
 - **Desktop:** not available or published. Desktop builds stay private and
-  there is no release date.
+  there is no release date; desktop-only services, packaging and window code
+  were removed from the Android tree in 1.0.8.
 
 ## first run
 
 Internet is only needed for streaming, lyrics, artwork, plugin and theme
-registry checks, and first-run plugin and helper downloads. There is no update
-check and no self-updater. Local files and downloads work offline. With network
-available, the app seeds its default plugin stack on first launch on Android
-(YouTube, SoundCloud, metadata, artwork and dashboard plugins). Android uses its
-built-in native YouTube resolver; no separate yt-dlp helper is downloaded on
-Android. See [Playback](/docs/playback/).
+registry checks, and first-run plugin downloads. There is no update check and no
+self-updater. Local files and downloads work offline. With network available,
+the app seeds its default plugin stack on first launch on Android (YouTube,
+SoundCloud, metadata, artwork and dashboard plugins). Sonarium does not
+download or install yt-dlp; Android uses its built-in native YouTube resolver.
+See [Playback](/docs/playback/).

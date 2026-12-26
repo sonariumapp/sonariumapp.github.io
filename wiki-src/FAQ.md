@@ -17,6 +17,10 @@ diagnostics redact URLs, query strings, auth headers, bearer tokens and
 sensitive key/value pairs; local crash/ANR markers and recent native playback
 failures stay on-device and are only shared if you export them.
 
+Lyrics translation is opt-in and only sends lyrics to the
+LibreTranslate-compatible endpoint you configure when you press the translate
+button. Strict offline mode blocks translation before any request is sent.
+
 ## is Sonarium a RAT or malware? Why did my antivirus warn me?
 
 No. Sonarium is an AGPL music player, not a remote access tool. It is not on
@@ -35,38 +39,45 @@ for the permission table and the verification steps.
 Because it is a streaming player. The app talks to the metadata and streaming
 sources you enable to search, resolve stream URLs, fetch lyrics and artwork,
 and check the public plugin and theme registries. The plugin marketplace and
-first-run default plugin downloads and streaming also need network. Android
-does not download a yt-dlp helper. There is no update check and no
-self-updater. Local files and downloads work offline.
+first-run default plugin downloads and streaming also need network. Sonarium
+does not download, install or update a yt-dlp binary; Android uses its built-in
+native YouTube resolver. There is no update check and no self-updater. Local
+files and downloads work offline.
 
 Strict offline mode blocks non-loopback requests at the JS HTTP host, app API,
 plugin `api.Http`, native `http_fetch`, Monochrome native bridge, stream proxy,
-download commands, desktop yt-dlp and native artwork loaders; loopback stays
-allowed so local files and downloads keep working. It is not a full network
-firewall: raw WebView fetch paths and direct or HLS audio stream URLs are not
-covered yet, and view plugin code still runs in the page realm.
+YouTube resolver commands, download commands and native artwork loaders;
+loopback stays allowed so local files and downloads keep working. It is not a
+full network firewall: raw WebView fetch paths and direct or HLS audio stream
+URLs are not covered yet, and view plugin code still runs in the page realm.
 
 ## how does backup restore work?
 
 Backups are encrypted with Argon2id + AES-256-GCM and contain settings,
 playlists, queue, favorites, downloads metadata and history, not audio files or
-plugin code. Restore rejects malformed, truncated, duplicate or unsafe-path
-archives, case-variant skipped folders and entries whose declared size does not
-match the payload, and validates and migrates the SQLite history database
-before replacing live files. It then stops native playback and position
-checkpoints, clears stale WAL/SHM sidecars, reloads the app and replaces only
-the backed-up data files; audio downloads and installed plugins are untouched.
+plugin code. Creation and restore enforce file-count and size limits. Restore
+rejects malformed, truncated, duplicate or unsafe-path archives, case-variant
+skipped folders and entries whose declared size does not match the payload, and
+validates and migrates the SQLite history database before replacing live files.
+It quiesces JS queue and playback-position persistence, stops native playback
+and position checkpoints, clears stale WAL/SHM sidecars, reloads the app and
+replaces only the backed-up data files; audio downloads and installed plugins
+are untouched. If restore fails before reload, persistence starts again.
 
 ## how do storage controls and history retention work?
 
 Settings shows a storage breakdown for cache, downloads, local files, history
 and plugins. **Clear cache** removes disposable caches and leaves downloads and
-other user data untouched; in-memory caches also trim on Android
+other user data untouched; cache and temp cleanup refuses symlinked cache paths
+and removes symlinks without following them, in-memory caches trim on Android
 `onTrimMemory` and caches have a 64 MB budget. History retention can keep plays
 forever or prune after 30, 90, 180 or 365 days, applied at startup and when the
 setting changes. Downloads check free space before saving, keep local files and
 playlists out of download deletion, and ask before removing a download or
-clearing the queue.
+clearing the queue. Persisted downloads, favorites, queue, layout, shortcuts,
+mobile enhancements, personalized feed and provider selections are sanitized on
+load so corrupt or partial data falls back safely instead of crashing startup;
+setting definitions are normalized on registration.
 
 ## why are P2P sync, Spotify sync and stream verification gone?
 
@@ -111,9 +122,9 @@ source skips the trust question entirely.
 
 ## does it work with a VPN or proxy?
 
-Yes. Streams resolve over normal HTTP(S) requests and built-in resolvers (desktop can use yt-dlp), and there is no
-telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy in an Android
-per-app VPN setup is fine.
+Yes. Streams resolve over normal HTTP(S) requests and built-in resolvers, and
+there is no telemetry endpoint. Routing it through a VPN or a SOCKS/HTTP proxy
+in an Android per-app VPN setup is fine.
 
 ## what if an artist is blocked in my country?
 
@@ -168,10 +179,21 @@ typed JSON-only RPC; network, DOM, storage, wasm and Tauri/Android bridge
 globals are locked down and the CSP drops `unsafe-eval` (keeping
 `wasm-unsafe-eval` for esbuild-wasm). View plugin code still renders in the app
 page and is not iframe-isolated yet. The worker is same-origin, not an OS
-process sandbox, and has no CPU or memory quota. Host-enforced plugin
-permissions cover network scopes, guarded domain grants and global settings;
-missing or empty permission lists keep legacy access for existing plugins and
-`["none"]` opts into default deny.
+process sandbox, and has no CPU or memory quota. Same-realm prototype methods
+and dynamic `import()` of `blob:`/`data:` modules remain reachable limits, so
+install only plugins you trust. Host-enforced plugin permissions cover network
+scopes, guarded domain grants and global settings; missing or empty permission
+lists keep legacy access for existing plugins and `["none"]` opts into default
+deny.
+
+In 1.0.8 the registry signature check fails closed when the native verifier
+returns no verdict, Rust Ed25519 checks require exact key/signature lengths and
+reject weak keys, marketplace installs validate the extracted manifest id and
+version, and plugin paths are confined to app data. `discord-presence` must be
+declared explicitly even by legacy plugins, and `playback` and `queue` are known
+capabilities. Plugin settings and widgets are archived on disable, restored on
+enable and cleaned up on unload/remove; malformed settings are dropped and a
+crashing widget shows an unavailable fallback.
 
 Community plugins and themes go through the checked registries in
 [sonarium-community-plugins](https://git.cafe/sonariumapp/sonarium-community-plugins)
@@ -190,12 +212,16 @@ support, with translated mobile, dashboard, DSP, lyrics and settings strings
 and RTL-safe controls; some strings still fall back to English.
 
 Lyrics UI strings are localized across the supported locales. The shared lyrics
-engine also has a LibreTranslate-backed translation engine that batches and
-caches translations, preserves synced line timestamps and skips empty or
-symbol-only lines, and the backend API can return cached translated lyrics with
-`target_language`. LibreTranslate is a third-party service: lyrics text is sent
-to the endpoint you configure, and nothing is translated unless an endpoint is
-configured.
+engine has a LibreTranslate-backed translation engine that batches and caches
+translations, preserves synced line timestamps and keeps other annotations, and
+the backend API can return cached translated lyrics with `target_language`. In
+1.0.8 the lyrics player adds a translate button backed by a
+LibreTranslate-compatible server configured in Preferences → Integrations, with
+optional API key, cached translations, clear errors for missing/invalid
+endpoints, auth, rate limits, unsupported languages, server and network
+failures, and strict offline blocking before any request. LibreTranslate is a
+third-party service: lyrics text is sent to the endpoint you configure, and
+nothing is translated unless an endpoint is configured and you press translate.
 
 ## is Jam open to anyone on my network?
 
@@ -217,8 +243,9 @@ Yes. See [Building](/docs/building/).
 
 ## is there a desktop version?
 
-Not available. Desktop builds stay private and are not published. There is no
-download and no release date.
+Not available. Desktop builds stay private and are not published; desktop-only
+services, packaging and window code were removed from the Android app tree in
+1.0.8. There is no download and no release date.
 
 ## is there an iOS version?
 

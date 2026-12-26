@@ -139,12 +139,15 @@ source, pinned by a SHA-256 in the registry.</p>
 <code>sonariumapp/sonarium-plugins</code>, fetched from GitCafe first with raw GitHub
 as the fallback so registry changes land within minutes instead of sitting
 in a CDN cache for half a day. The registry is verified with a pinned
-Ed25519 signature.</li>
+Ed25519 signature; verification fails closed if the native verifier returns
+no verdict, and Rust checks require exact key/signature lengths with strict
+verification that rejects weak keys and non-canonical signatures.</li>
 <li>The zip is downloaded into app-private storage under <code>plugins/.downloads</code>.</li>
 <li>The SHA-256 is computed and compared with the registry entry. A mismatch
 refuses the install.</li>
-<li>The zip is extracted, registered in your local plugin registry, and logic
-plugins are compiled with esbuild wasm on the host.</li>
+<li>The zip is extracted, its manifest id and version must match the registry
+entry, it is registered in your local plugin registry, and logic plugins
+are compiled with esbuild wasm on the host.</li>
 <li>Logic plugin code runs in a dedicated Web Worker with a typed JSON-only RPC
 shim for the plugin API. Network, DOM, storage, wasm and Tauri/Android
 bridge globals are locked down before plugin code runs, non-JSON values are
@@ -159,8 +162,19 @@ unavailable inside the worker until view iframe isolation lands; those calls
 fail with <code>plugin-view-host-unavailable</code> or <code>plugin-widget-host-unavailable</code>.
 View plugin code still renders in the app page and is not iframe-isolated yet,
 so it can reach the app DOM and bridge. The logic worker is same-origin, not an
-OS process sandbox, and has no CPU or memory quota. The SDK types live in
+OS process sandbox, and has no CPU or memory quota. Own-property shadowing does
+not remove WebIDL prototype methods reachable through
+<code>Object.getPrototypeOf(globalThis)</code>, and dynamic <code>import()</code> of <code>blob:</code>/<code>data:</code>
+modules still runs in the same worker realm, so install only plugins you trust
+until a stronger isolation host lands. The SDK types live in
 <code>@nuclearplayer/plugin-sdk</code>.</p>
+<p>Plugin settings and custom widget registrations are unregistered and archived
+when a plugin is disabled, restored when it is enabled again, and removed with
+stored setting values when the plugin is uninstalled. Malformed setting
+definitions are dropped, a missing or crashing custom widget renders an
+unavailable fallback instead of taking down settings, and widget lookups ignore
+malformed plugin ids. Managed plugin paths reject <code>.</code>/<code>..</code>, path separators and
+paths outside app data or the plugins directory.</p>
 <h2 id="registry-and-community-plugins">registry and community plugins</h2>
 <p>The app reads <code>sonariumapp/sonarium-plugins</code>. That registry ships only
 mobile-capable entries, hides desktop-only plugins, and merges the community
@@ -182,9 +196,14 @@ of the 1.0.6 tree the host enforces them; they are no longer informational.</p>
 hosts. Loopback is always allowed for the local stream server; ports are
 ignored.</li>
 <li>Domain grants: <code>library</code>, <code>history</code>, <code>favorites</code>, <code>playlists</code>, <code>downloads</code>,
-<code>storage</code>, <code>credentials</code>, <code>shell</code>. <code>history:read</code> is treated as <code>history</code>.</li>
-<li>A missing or empty <code>permissions</code> list is legacy: all capabilities are allowed
-and a warning is logged. Existing registry plugins serialize
+<code>storage</code>, <code>credentials</code>, <code>shell</code>, <code>playback</code>, <code>queue</code>. <code>history:read</code> is
+treated as <code>history</code>.</li>
+<li><code>discord-presence</code> must be declared explicitly in every plugin manifest,
+including legacy plugins with an empty permission list; <code>api.DiscordPresence</code>
+never rides the legacy full-access default. The host owns the Discord
+application id, validates snapshots, and tracks last-writer ownership.</li>
+<li>A missing or empty <code>permissions</code> list is legacy: all non-explicit capabilities
+are allowed and a warning is logged. Existing registry plugins serialize
 <code>&quot;permissions&quot;: []</code>, so treating empty as default-deny broke their network
 and playback access.</li>
 <li><code>&quot;permissions&quot;: [&quot;none&quot;]</code> opts into default-deny (no network, no guarded
@@ -200,6 +219,7 @@ which wraps the hosts:</p>
 domain grant.</li>
 <li><code>api.Settings.getGlobal</code> / <code>setGlobal</code> require <code>storage</code> and cannot touch
 another plugin&#39;s <code>plugin.&lt;id&gt;.*</code> namespace.</li>
+<li><code>api.DiscordPresence</code> and <code>api.Playback</code> require their explicit grants.</li>
 <li>Unknown permissions are ignored for grants and reported as manifest warnings.</li>
 <li>A denied call throws <code>PluginCapabilityError</code> with <code>plugin-capability-denied</code>
 and logs the plugin id.</li>
@@ -209,8 +229,10 @@ globals before plugin code runs; capability grants are a second, independent
 layer enforced on the host. View plugins still run in the app page realm with
 app DOM and bridge access, which is the remaining isolation gap. A hostile
 logic plugin cannot directly reach the DOM or native bridge from the worker, but
-it can still consume CPU or memory and attempt engine-level exploits. The
-installed plugin card shows the declared permissions.</p>
+it can still consume CPU or memory and attempt engine-level exploits; prototype
+and dynamic-import escape limits mean the worker is not a full sandbox against
+a determined hostile plugin. Install only plugins you trust. The installed
+plugin card shows the declared permissions.</p>
 <h2 id="write-a-plugin">write a plugin</h2>
 <pre><code class="language-sh">npm install
 npm run new -- --id=nuclear-plugin-my-plugin --name=&quot;My Plugin&quot; \
@@ -219,14 +241,14 @@ npm run validate
 </code></pre>
 <p>The scaffold lives in <code>template/</code>. Use <code>api.Http.fetch</code> for network access. Raw
 <code>fetch</code>, Tauri APIs, Node builtins, <code>eval</code>, cookies, and web storage are
-rejected by CI. On Android plugins are store-only; load a plugin from a local
-path only in development on desktop. Custom views should fit a 392 px Android
-viewport. Test on a phone, not only in a desktop window.</p>
+rejected by CI. On Android plugins are store-only; there is no local-path plugin
+loader in release builds. Custom views should fit a 392 px Android viewport.
+Test on a phone, not only in a desktop window.</p>
 <p>See <a href="/docs/security-model/">the security model</a>,
 <a href="/docs/api/">the HTTP API</a> and
-<a href="/docs/discord-rpc/">Sonarium Mobile RPC</a> and
-<a href="/docs/desktop-rpc/">Sonarium Desktop RPC</a> for the now-playing plugins and
-the host boundaries.</p>
+<a href="/docs/discord-rpc/">Sonarium Mobile RPC</a> for the now-playing plugins and the
+host boundaries. <a href="/docs/desktop-rpc/">Sonarium Desktop RPC</a> documents separate
+private desktop research; desktop builds are not published.</p>
 <h2 id="updates">updates</h2>
 <p>Plugin auto-update is on by default and goes through the same download and hash
 check. The registry is pinned and mobile-filtered. The registry refuses a lower

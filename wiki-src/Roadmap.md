@@ -3,6 +3,46 @@
 in order of intent, not in order of promises. this is a hobby-scale project,
 and things move when they move.
 
+## 1.0.8 - presence, lyrics translation and hardening (prepared 2026-12-25, not yet tagged)
+
+- Discord Rich Presence Android host binds the official Discord app's local
+  Binder RPC service; the public Sonarium Mobile RPC plugin adds opt-in Fluxer
+  and Stoat custom status and needs the explicit `discord-presence` permission.
+- lyrics translation button backed by a configurable LibreTranslate-compatible
+  server, with endpoint/API-key settings, batching, bounded caching, preserved
+  synced timing, error states and a strict-offline gate before requests.
+- YouTube resolution retries capped streams with fresh visitor sessions, probes
+  playback-sized ranges, and the loopback proxy chunks strict Range responses;
+  active provider lookups time out after 15 seconds and fall back to other
+  streaming providers. Playback recovery, source restore, queue re-renders,
+  pause-during-resolve and cleared-source native state are stabilized.
+- routing/search/playlist query schemas normalize duplicate or malformed values
+  instead of throwing into the root error boundary; persisted stores, backup
+  import/creation, download/favorite/queue/settings/provider data and cache/temp
+  sweeps validate and sanitize inputs with safe fallbacks.
+- plugin registry signature checks fail closed and use strict Ed25519
+  verification; installs validate manifest id/version and managed download,
+  extraction and removal paths stay inside app data. Plugin settings and widgets
+  are archived/restored on disable/enable and cleaned up on unload/remove.
+- desktop-only code is removed: MPD, desktop Discord IPC, Windows mixer, desktop
+  media controls, Flatpak/AppImage/Wayland setup, title bar and window controls,
+  desktop profiles, yt-dlp binary setup/verification and desktop release tools.
+  Sonarium is Android-only; the mobile Discord host is a separate Binder bridge.
+
+still pending: tag and release assets for 1.0.8, Android 8.1/9
+hardware/emulator pass, Bluetooth/call matrix, DAC hardware verification, view
+plugin iframe isolation, and full native/WebView state restore across process
+death.
+
+## 1.0.7 - performance and stability hotfix (released 2026-12-23)
+
+performance mode and Android battery saver reduce real work (motion/effects,
+dashboard shelves, offscreen track rows), query cache defaults are bounded and
+stream prefetch is capped, the native Android audio engine is built in when
+available, permanent audio-focus loss and noisy-route handling are fixed,
+history SQLite storage can recover from corruption, and unused legacy dashboard
+widget code was removed.
+
 ## 1.0.6 - performance, plugin isolation, storage and audio (released 2026-12-21)
 
 shipped in 1.0.6:
@@ -108,10 +148,12 @@ itself.
 
 ## stable releases
 
-1.0.0 shipped in December 2026. 1.0.6 is the current release (2026-12-21);
-1.0.5 shipped on 2026-12-16. Patch releases follow the same signing key, so
-they upgrade in place. Hotfixes are patch releases with a short changelog; a
-published version is never replaced again.
+1.0.0 shipped in December 2026. 1.0.7 is the latest published release
+(2026-12-23); 1.0.5 shipped on 2026-12-16 and 1.0.6 on 2026-12-21. 1.0.8 is
+prepared at version 1.0.8 (2026-12-25) and is not tagged or published yet.
+Patch releases follow the same signing key, so they upgrade in place. Hotfixes
+are patch releases with a short changelog; a published version is never
+replaced again.
 
 ## hifi audio
 
@@ -121,7 +163,7 @@ tags and downloads, DSP bypass / external EQ neutralises Sonarium DSP
 and sample rate. By default both WebView and native audio are mixed by Android
 at the system rate, so there is no bit-perfect claim.
 
-1.0.6 adds an opt-in Android 14+ exclusive USB path that pins Media3's
+1.0.6 added an opt-in Android 14+ exclusive USB path that pins Media3's
 AudioTrack to a USB DAC and requests `BIT_PERFECT` mixer attributes when the
 DAC advertises a matching format, bypassing Sonarium DSP/ReplayGain/preamp/speed
 and falling back to Android's mixer with a diagnostic reason. It is not a
@@ -141,4 +183,5 @@ LAN. Keep it off on shared Wi-Fi, and revoke devices you no longer use.
 - telemetry, ever
 - AI features, LLM integrations, chatbots
 - app store distribution
-- desktop support beyond what the fork inherited; Android only
+- desktop support; desktop-only code and packaging were removed from the
+  Android tree in 1.0.8, Android only

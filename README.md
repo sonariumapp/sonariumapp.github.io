@@ -26,7 +26,9 @@ new feature), update the bullets here in the same commit.
 ## platforms
 
 the site covers the android app. desktop builds stay private and are not
-published; the site lists desktop as a private build with no download link.
+published; desktop-only services, packaging and window code were removed from
+the app tree in 1.0.8. The site lists desktop as a private build with no
+download link.
 
 
 ## content updates

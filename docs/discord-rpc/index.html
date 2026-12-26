@@ -171,7 +171,8 @@ cannot open a Discord connection or talk to Discord directly. It has no
 <li>The plugin is off by default. It registers its settings and shares nothing
 until you enable it.</li>
 <li>A Sonarium Android build must include the local Discord host bridge
-(<code>api.DiscordPresence</code>). It is included in 1.0.8 development builds from
+(<code>api.DiscordPresence</code>) and declare the explicit <code>discord-presence</code>
+permission. It is included in the 1.0.8 build (prepared, not yet tagged) from
 commit <code>0b7bce8b0</code>; 1.0.7 and older do not have it. On a build without the
 capability, the plugin still loads safely and shows
 <code>Unavailable — host build does not include Discord RPC support.</code></li>
@@ -234,7 +235,8 @@ below); they are independent of the Discord host bridge.</li>
 <h2 id="setup">setup</h2>
 <ol>
 <li>Install <strong>Sonarium Mobile RPC</strong> (v0.2.0) from the plugin store on a
-compatible Sonarium 1.0.8+ build. The plugin lives at
+compatible Sonarium build; 1.0.8 is prepared but not tagged or published yet.
+The plugin lives at
 <a href="https://github.com/sonariumapp/sonarium-mobile-rpc">sonariumapp/sonarium-mobile-rpc</a>
 and its built zip is checked in under
 <code>dist/sonarium-plugin-mobile-rpc/0.2.0/</code>. On 1.0.7 or older it shows
@@ -255,11 +257,11 @@ pairing code and no Discord login in Sonarium.</li>
 <li>Turn the toggle off, disable the plugin or unload it to clear presence.</li>
 </ol>
 <h2 id="desktop">desktop</h2>
-<p>For Windows, Linux and macOS, use the separate
-<a href="/docs/desktop-rpc/">Sonarium Desktop RPC</a> plugin and host capability. Official
-Discord, Vesktop, Legcord, WebCord with arRPC and Dorion expose the local
-desktop Discord IPC socket or named pipe. The Android Binder bridge above is
-not used on desktop.</p>
+<p>Desktop builds are private and not published. The separate
+<a href="/docs/desktop-rpc/">Sonarium Desktop RPC</a> plugin and host capability remain
+unpublished research for Windows, Linux and macOS. Official Discord, Vesktop,
+Legcord, WebCord with arRPC and Dorion expose the local desktop Discord IPC
+socket or named pipe. The Android Binder bridge above is not used on desktop.</p>
 <h3 id="discord-status-values">Discord status values</h3>
 <ul>
 <li><code>Unavailable — host build does not include Discord RPC support.</code> — no host

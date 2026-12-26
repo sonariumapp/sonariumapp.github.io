@@ -74,9 +74,11 @@ local HTTP proxy on `127.0.0.1`. Its `/stream/`, `/local/` and `/media/` routes
 require the random 128-bit per-launch token query parameter returned by the
 `stream_server_token` command. The token is compared in constant time, and
 persisted local URLs are rebound to the current port and token after a restart.
-The local stream server rejects non-regular files. Release builds block
-cleartext HTTP for every host except `127.0.0.1` and `localhost`, exactly for
-this. Nothing else is allowed cleartext.
+The local stream server rejects non-regular files. Strict googlevideo Range
+responses are fetched in bounded 256 KiB chunks and the proxy validates the
+upstream range start offset and total length. Release builds block cleartext
+HTTP for every host except `127.0.0.1` and `localhost`, exactly for this.
+Nothing else is allowed cleartext.
 
 Since 1.0.3 the native engine streams Monochrome directly from the provider
 (HTTPS, no CORS) instead of through the proxy; that removed the extra hop behind
@@ -96,12 +98,12 @@ bass, loudness, ReplayGain and limiter are applied natively; **DSP bypass /
 external EQ** neutralises the native chain. Output is non-exclusive Android
 audio by default and the WebView DSP stays bypassed on this path.
 
-With `core.playback.nativeAudio` off (or on non-Android builds) audio plays in
-the WebView: one hidden HTML5 `<audio>` element with HLS through hls.js/MSE,
-proxied streams through the app's own fMP4 media source pipeline, and local
-files directly. The Android media service still owns the media session
-(notification, lock screen, widget, transport actions and the noisy pause
-mirrored from WebView state), and the WebView DSP is active.
+With `core.playback.nativeAudio` off audio plays in the WebView: one hidden
+HTML5 `<audio>` element with HLS through hls.js/MSE, proxied streams through
+the app's own fMP4 media source pipeline, and local files directly. The Android
+media service still owns the media session (notification, lock screen, widget,
+transport actions and the noisy pause mirrored from WebView state), and the
+WebView DSP is active.
 
 1.0.5 native engine behaviour:
 
@@ -131,6 +133,31 @@ mirrored from WebView state), and the WebView DSP is active.
   parameters, removing a pause/start delay when Bluetooth audio connects.
 - audio output changes re-evaluate USB routes; the diagnostics report output
   path, exclusive format, sample-rate match and fallback reason.
+
+1.0.8 additions:
+
+- the active provider's candidate lookup times out after 15 seconds and falls
+  back to other installed streaming providers; recovery keeps the current item
+  and pending re-invalidations instead of dropping them, and clears stale source
+  state on failure.
+- pausing while a stream resolves cancels the in-flight resolution and clears the
+  item's loading state. Clearing a source or stopping clears native PLAYING and
+  mirror state, the foreground notification and the wake lock instead of leaving
+  a phantom media session.
+- an already-loaded source is kept across queue re-renders, native window
+  resyncs do not reapply a saved start position, and explicit streaming provider
+  choices persist across restarts and metadata-provider pairing.
+- native Media3 validates playback URLs before queueing (loopback proxy routes
+  on ports 9100-9109 or public HTTPS), parses queues off the main looper, applies
+  a pending seek after startup, reports HTTP response details on native errors,
+  treats a user-stop focus loss as a user pause, and guards cleanup after
+  destroy.
+- YouTube probes request a range past 1 MiB with the client User-Agent and
+  reject redirects or capped URLs; InnerTube retries with a fresh visitor
+  session; the stream proxy fetches strict googlevideo responses in bounded
+  256 KiB chunks. Candidate matching prefers studio versions over remix, live,
+  cover and music video matches, and the Monochrome challenge timeout is 20
+  seconds with faster per-attempt timers.
 
 Upcoming tracks are prefetched (two by 1.0.5) so next, auto-advance and the
 native lookahead window can start without waiting for a provider round trip.
@@ -198,14 +225,10 @@ track pages returned instead of audio are rejected by URL. Signed URLs and
 queries are not written to logs. A failed lossless candidate falls through to
 the other installed streaming providers.
 
-## yt-dlp
+## youtube resolution
 
-On desktop, provider plugins can resolve through the yt-dlp host the app
-exposes. The binary is not shipped inside the app; on first need it is downloaded
-from the yt-dlp nightly releases into the app's private data directory and
-verified against yt-dlp's published checksums and signing key before use.
-
-Android does not download or update yt-dlp: the built-in YouTube resolver uses
-native InnerTube/NewPipe inside the app and `ytdlp_ensure_installed` returns
-early. The app still needs internet for streaming and first-run plugin seeding,
-and works fine over a VPN or proxy.
+Sonarium does not download, install or update a yt-dlp binary. The Kotlin
+NewPipe plugin is the primary YouTube path, with an in-process InnerTube and
+Piped fallback inside the Rust host when the plugin cannot handle a video (live
+streams, age restrictions, extractor regressions). The app still needs internet
+for streaming and first-run plugin seeding, and works fine over a VPN or proxy.

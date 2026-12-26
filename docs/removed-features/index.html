@@ -172,12 +172,15 @@ surface than a signed release the user installs.</p>
 History and stats stay on the device. The wrapped and vibe surfaces depended on
 that kind of profile and were not carried over.</p>
 <h2 id="mcp-and-lsp">MCP and LSP</h2>
-<p>Not ported. Desktop and LLM developer surfaces with no mobile listening value,
-and extra dependencies and code paths to maintain and secure.</p>
+<p>Not ported. LLM and developer surfaces with no mobile listening value, and
+extra dependencies and code paths to maintain and secure.</p>
 <h2 id="desktop-services">Desktop services</h2>
-<p>MPD, Discord Rich Presence, the Windows mixer and desktop media controls remain
-in the inherited tree, but they compile for desktop and are never initialized on
-Android. They are not hidden mobile dependencies.</p>
+<p>MPD, desktop Discord IPC, the Windows mixer, desktop media controls, desktop
+window management, Flatpak/AppImage desktop packaging and desktop yt-dlp binary
+setup are removed from this tree. Android does not carry desktop cfg branches
+or desktop-only dependencies. The optional mobile Discord Rich Presence host is
+separate: it talks to the installed official Discord Android app over its local
+Binder RPC and cannot run without that app.</p>
 <h2 id="what-this-is-not">What this is not</h2>
 <p>This is not a claim that upstream is bad. Nuclear is the engine and the upstream
 we sync from; playback, resolver, plugin and security fixes still flow in
