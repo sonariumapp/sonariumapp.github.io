@@ -26,9 +26,11 @@ areas where help is especially useful:
 
 rules, in short: small reviewable changes, one logical change per pull
 request, [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
-with a sign-off, tests or checks for your change, and no drive-by or
-AI-generated contributions from new contributors. open an issue or discuss
-first if a change is large.
+with a sign-off, tests or checks for your change, and no drive-by, autonomous
+AI-agent or vibecoded contributions from new contributors. AI-assisted changes
+are welcome when you personally review, understand and test them and disclose
+the assistance in every commit with an `Assisted-by: <tool or model>` trailer
+alongside your sign-off. open an issue or discuss first if a change is large.
 
 ## translators
 
