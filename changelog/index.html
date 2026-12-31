@@ -86,7 +86,33 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.8</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-25</span></div>
+      <div class="release-head"><h2>1.0.9</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-31</span></div>
+      <div class="group fixed"><h3>Fixed</h3><ul>
+        <li>Memory use reduced: bounded SQLite/history caches, low-memory cache trimming, local import blob URL leak fix and widget bitmap retention fix.</li>
+        <li>Call and focus handling fixed: videos/calls pause Sonarium, call/SCO-aware resume polling and focus notification retained through long calls; Bluetooth audio effects disabled on remote routes to prevent earbud interference.</li>
+        <li>Android audio focus, Bluetooth routing and MediaService reliability: fixed focus state transitions, delayed/refused focus, ducking recovery, stale callbacks, remote-route noisy handling, media button and session lifecycle updates, stall watchdog and native auto-advance metadata.</li>
+        <li>Native audio engine stability: persistent queue sync, no play request on lookahead updates while focus-paused, deduped state and track events, repeat-one/repeat-all restart, finite seek/volume/DSP validation and safer USB exclusive fallback.</li>
+        <li>Monochrome no longer falls back to YouTube on Cloudflare challenges, slow searches or lookup timeouts; challenge query executor separation and longer interactive timeout.</li>
+        <li>Discord Rich Presence permission registration and native bridge fixes: acknowledgement waiting, update rate limiting, application id validation, millisecond timestamps, error/status parsing and clean clear/unbind.</li>
+        <li>Focus and navigation fixes: topmost modal trap, nested sheet Escape behavior, Android back blurs inputs first, search autofocus guards and D-pad reachable queue rows.</li>
+      </ul></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>Android Auto and car support through a MediaLibraryService session with browse, search and transport controls over Sonarium's queue and metadata.</li>
+        <li>PonyDroidOS R and Kyocera GRATINA KYF42 support: keypad navigation, compact layout, outer-screen MediaSession metadata and low-RAM adaptive behavior.</li>
+      </ul></div>
+      <div class="group improved"><h3>Improved</h3><ul>
+        <li>Low-end and older phone optimizations: automatic device-tier performance mode, reduced motion, smaller artwork/cache budgets and API 27+ compatibility.</li>
+        <li>Faster mobile-network playback with DNS caching, pooled HTTP/2 keepalive clients, larger pipelined stream chunks, request coalescing and prefetch after local playback.</li>
+        <li>Performance: changed-key batched persistence, parallel queue and position loads, deferred startup background work, selector-based re-renders and shuffle order memoization; removed remaining desktop-only UI, dependencies and copy.</li>
+      </ul></div>
+      <div class="group security"><h3>Security</h3><ul>
+        <li>Plugin isolation and capability hardening: worker prototype-chain and dynamic import blocking, bootstrap cleanup, load/hook timeouts, view cleanup, guarded host domains, scoped provider ownership and restricted global settings.</li>
+        <li>Rust archive/directory/download hardening and privacy log redaction for URL paths, credentials, fragments and signed query parameters.</li>
+      </ul></div>
+    </section>
+
+    <section class="release">
+      <div class="release-head"><h2>1.0.8</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-25</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>YouTube stream resolution is more resilient: probes request a playback-sized range past 1 MiB with the client User-Agent and reject redirects or capped URLs, InnerTube retries with a fresh visitor session when a stream URL is capped, and the loopback proxy fetches bounded 256 KiB chunks around strict googlevideo Range responses; native HTTP 403 errors trigger provider recovery instead of repeated source errors.</li>
         <li>Active provider candidate lookups time out after 15 seconds and fall back to other installed streaming providers; stream recovery keeps the current item and pending re-invalidations instead of dropping them and clears stale source state on failure.</li>
