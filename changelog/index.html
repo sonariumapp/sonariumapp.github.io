@@ -45,10 +45,12 @@
     li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--line)}
     strong{color:var(--text)}
     code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--bg-soft);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
-    footer{padding:32px 0 48px;color:var(--muted);font-size:.86rem}
-    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    footer{padding:32px 0 48px;border-top:2px solid var(--line);background:var(--bg-soft);color:var(--muted);font-size:.86rem}
+    .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
     .footer-brand{font-family:var(--font-heading);font-weight:800;color:var(--text);margin-bottom:4px}
+    .footer-tagline{max-width:42ch;color:var(--muted)}
     .footer-links{display:flex;gap:16px;flex-wrap:wrap}.footer-links a{color:var(--muted);font-weight:700}.footer-links a:hover{color:var(--text)}
+    .footer-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
     @media(max-width:760px){.nav-inner{flex-wrap:wrap;gap:8px}.brand{flex:1}.nav-links{width:100%;justify-content:space-between;gap:10px;font-size:.82rem}.theme-btn{padding:6px 9px}.hide-mobile{display:none}}
     @media(max-width:640px){.wrap,.nav-inner{width:calc(100% - 32px)}section.release{padding:18px}h1{font-size:2.3rem;font-size:clamp(2.3rem,9vw,3rem)}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.theme-btn{transition:none}}
@@ -527,13 +529,24 @@
 <!-- AUTO-CHANGELOG:END -->
   </main>
 
-  <footer><div class="wrap footer-inner">
-    <div class="footer-brand">Sonarium</div>
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/docs/">Docs</a>
-      <a href="/changelog/">Changelog</a>
-      <a href="https://git.cafe/sonariumapp/sonarium/releases">Releases</a>
+  <footer><div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Sonarium</div>
+        <div class="footer-tagline">private, android-only music player.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://git.cafe/sonariumapp/sonarium/releases">Releases</a>
+        <a href="https://git.cafe/sonariumapp/sonarium">Source</a>
+        <a href="https://github.com/sonariumapp/sonarium/blob/dev/LICENSE">License</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>2026 - 2027 Sonarium</span>
+      <span>AGPL-3.0-only · not affiliated with NuclearPlayer</span>
     </div>
   </div></footer>
 

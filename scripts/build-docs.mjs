@@ -187,9 +187,26 @@ ${wide ? '' : `${mobileNav(active, headings)}\n${sidebar(active, headings)}`}
     <div class="docs-main">
 ${body}
       <footer class="docs-footer">
-        <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
-        <a href="https://github.com/sonariumapp/sonariumapp.github.io/tree/main/wiki-src">GitHub mirror</a>
-        <a href="/changelog/">Changelog</a>
+        <div class="docs-footer-inner">
+          <div>
+            <div class="docs-footer-brand">Sonarium</div>
+            <div class="docs-footer-tagline">private, android-only music player.</div>
+          </div>
+          <div class="docs-footer-links">
+            <a href="https://git.cafe/sonariumapp/sonarium">GitCafe</a>
+            <a href="https://github.com/sonariumapp/sonarium">GitHub</a>
+            <a href="https://git.cafe/sonariumapp/sonarium/releases">Releases</a>
+            <a href="/docs/contributing/">Contributing</a>
+            <a href="/changelog/">Changelog</a>
+            <a href="https://github.com/sonariumapp/sonarium/blob/dev/LICENSE">License</a>
+            <a href="https://git.cafe/sonariumapp/sonariumapp.github.io/blob/HEAD/wiki-src">Edit these docs</a>
+            <a href="https://github.com/sonariumapp/sonariumapp.github.io/tree/main/wiki-src">GitHub mirror</a>
+          </div>
+        </div>
+        <div class="docs-footer-meta">
+          <span>2026 - 2027 Sonarium</span>
+          <span>AGPL-3.0-only · not affiliated with NuclearPlayer</span>
+        </div>
       </footer>
     </div>
   </main>

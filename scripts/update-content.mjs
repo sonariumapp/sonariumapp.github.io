@@ -181,6 +181,7 @@ const renderDownloadPage = (data, mirrors) => `<!doctype html>
   small{color:var(--muted);font-size:.78rem;line-height:1.6;display:block}
   a{color:var(--accent)}
   .footer{margin-top:20px;font-size:.82rem;color:var(--muted)}
+  .footer-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
   @media(max-width:520px){.card{padding:24px}.mirrors{grid-template-columns:1fr}}
 </style>
 </head>
@@ -201,7 +202,7 @@ ${mirrors
     data.github.releaseUrl
       ? ` · <a href="${escape(data.github.releaseUrl)}">GitHub mirror</a>`
       : ''
-  } · <a href="/">Home</a></div>
+  } · <a href="/">Home</a><div class="footer-meta"><span>2026 - 2027 Sonarium</span><span>AGPL-3.0-only · private, android-only music player</span></div></div>
 </main></body></html>
 `;
 
