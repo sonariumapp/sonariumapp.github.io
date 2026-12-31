@@ -6,7 +6,7 @@
   <title>FAQ — Sonarium Docs</title>
   <meta name="description" content="Short answers to common questions.">
   <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs/docs.css?v=d40221bf92">
+  <link rel="stylesheet" href="/docs/docs.css?v=1b17877e49">
 </head>
 <body>
 
@@ -391,8 +391,14 @@ LineageOS, is not subject to the certified-device requirement.</p>
       var key = 'sonarium-theme';
       var root = document.documentElement;
       var btn = document.getElementById('theme-toggle');
-      var saved = localStorage.getItem(key);
+      var storage = null;
+      try { storage = window.localStorage; } catch (error) { storage = null; }
+      var saved = null;
+      if (storage) {
+        try { saved = storage.getItem(key); } catch (error) { saved = null; }
+      }
       if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      if (!btn) return;
       function update() {
         var t = root.dataset.theme === 'light' ? 'light' : 'dark';
         btn.textContent = t === 'light' ? 'Dark' : 'Light';
@@ -400,7 +406,9 @@ LineageOS, is not subject to the certified-device requirement.</p>
       }
       btn.addEventListener('click', function () {
         root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-        localStorage.setItem(key, root.dataset.theme);
+        if (storage) {
+          try { storage.setItem(key, root.dataset.theme); } catch (error) {}
+        }
         update();
       });
       update();
@@ -412,18 +420,22 @@ LineageOS, is not subject to the certified-device requirement.</p>
       input.addEventListener('input', function () {
         var query = input.value.trim().toLowerCase();
         var visible = 0;
-        document.querySelectorAll('.docs-group').forEach(function (group) {
+        var groups = document.querySelectorAll('.docs-group');
+        for (var i = 0; i < groups.length; i++) {
+          var group = groups[i];
           var groupVisible = false;
-          group.querySelectorAll('.docs-card').forEach(function (card) {
+          var cards = group.querySelectorAll('.docs-card');
+          for (var j = 0; j < cards.length; j++) {
+            var card = cards[j];
             var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
             card.hidden = !match;
             if (match) {
               groupVisible = true;
               visible += 1;
             }
-          });
+          }
           group.hidden = !groupVisible;
-        });
+        }
         if (empty) empty.hidden = visible !== 0;
       });
     })();

@@ -16,9 +16,9 @@
     [data-theme="light"]{color-scheme:light}
     body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
     a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
-    .wrap{width:min(980px,calc(100% - 48px));margin:0 auto}
+    .wrap{width:calc(100% - 48px);width:min(980px,calc(100% - 48px));margin:0 auto}
     .nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--line)}
-    .nav-inner{width:min(1120px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .nav-inner{width:calc(100% - 48px);width:min(1120px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
     .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:var(--text)}
     .brand:hover{text-decoration:none}.brand img{width:30px;height:30px}
     .nav-links{display:flex;align-items:center;gap:18px;font-size:.9rem;font-weight:700;flex-wrap:wrap}
@@ -26,7 +26,7 @@
     .theme-btn{border:2px solid var(--line);border-radius:var(--radius);background:var(--bg-card);color:var(--text);padding:7px 11px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--edge);transition:transform .12s ease,box-shadow .12s ease}
     .theme-btn:hover,.theme-btn:active{transform:translate(3px,3px);box-shadow:none}
     main{padding:56px 0 80px}
-    h1{font-family:var(--font-heading);font-size:clamp(2.8rem,6vw,4rem);line-height:.98;letter-spacing:-.04em;margin-bottom:10px}
+    h1{font-family:var(--font-heading);font-size:2.8rem;font-size:clamp(2.8rem,6vw,4rem);line-height:.98;letter-spacing:-.04em;margin-bottom:10px}
     .lede{color:var(--muted);max-width:640px;margin-bottom:36px}
     section.release{background:var(--bg-card);border:2px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:4px 4px 0 var(--edge)}
     .release-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -50,7 +50,8 @@
     .footer-brand{font-family:var(--font-heading);font-weight:800;color:var(--text);margin-bottom:4px}
     .footer-links{display:flex;gap:16px;flex-wrap:wrap}.footer-links a{color:var(--muted);font-weight:700}.footer-links a:hover{color:var(--text)}
     @media(max-width:760px){.nav-inner{flex-wrap:wrap;gap:8px}.brand{flex:1}.nav-links{width:100%;justify-content:space-between;gap:10px;font-size:.82rem}.theme-btn{padding:6px 9px}.hide-mobile{display:none}}
-    @media(max-width:640px){.wrap,.nav-inner{width:calc(100% - 32px)}section.release{padding:18px}h1{font-size:clamp(2.3rem,9vw,3rem)}}
+    @media(max-width:640px){.wrap,.nav-inner{width:calc(100% - 32px)}section.release{padding:18px}h1{font-size:2.3rem;font-size:clamp(2.3rem,9vw,3rem)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.theme-btn{transition:none}}
   </style>
 </head>
 <body>
@@ -513,8 +514,12 @@
       var key='sonarium-theme';
       var root=document.documentElement;
       var btn=document.getElementById('theme-toggle');
-      var saved=localStorage.getItem(key);
+      var storage=null;
+      try{storage=window.localStorage;}catch(error){storage=null;}
+      var saved=null;
+      if(storage){try{saved=storage.getItem(key);}catch(error){saved=null;}}
       if(saved==='light'||saved==='dark')root.dataset.theme=saved;
+      if(!btn)return;
       function update(){
         var t=root.dataset.theme==='light'?'light':'dark';
         btn.textContent=t==='light'?'Dark':'Light';
@@ -522,7 +527,7 @@
       }
       btn.addEventListener('click',function(){
         root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
-        localStorage.setItem(key,root.dataset.theme);
+        if(storage){try{storage.setItem(key,root.dataset.theme);}catch(error){}}
         update();
       });
       update();

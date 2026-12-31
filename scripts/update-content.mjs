@@ -166,11 +166,11 @@ const renderDownloadPage = (data, mirrors) => `<!doctype html>
   @font-face{font-family:'DM Sans';src:url('/assets/fonts/dm-sans-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
   :root{--bg:#0b111b;--bg-card:#141f2f;--text:#eef4fc;--muted:#9fb0c4;--line:#2a3a52;--edge:#05080d;--accent:#d7263d;--radius:8px}
   *{box-sizing:border-box;margin:0}
-  body{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--text);display:grid;place-items:center;min-height:100vh;padding:24px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .card{width:min(560px,100%);background:var(--bg-card);border:2px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:8px 8px 0 var(--edge)}
+  body{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .card{width:560px;max-width:100%;width:min(560px,100%);margin:auto;background:var(--bg-card);border:2px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:8px 8px 0 var(--edge)}
   .brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:22px;color:var(--text);text-decoration:none}
   .brand img{width:30px;height:30px}
-  h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1;letter-spacing:-.035em;margin-bottom:10px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1;letter-spacing:-.035em;margin-bottom:10px}
   p{color:var(--muted);font-size:.95rem;margin-bottom:18px}
   .mirrors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
   .mirrors a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:2px solid var(--line);border-radius:var(--radius);font-weight:700;font-size:.9rem;text-decoration:none;color:var(--text);background:transparent}
