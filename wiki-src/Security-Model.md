@@ -12,7 +12,8 @@ list.
   and you install it yourself.
 - **Desktop servers.** MPD and Discord rich presence are compiled out of the
   Android build. The library code is behind cfg gates and never initialized on
-  Android.
+  Android. Sonarium Desktop 1.0.0-beta.1 is a separate native GPUI app in
+  `sonarium-desktop` and is not part of the Android app tree.
 - **P2P and Spotify sync.** Both are removed. The LAN sync server is gone too.
 
 ## Stream proxy

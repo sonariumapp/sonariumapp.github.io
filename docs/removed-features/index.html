@@ -153,13 +153,16 @@ History and stats stay on the device.</p>
 and extra dependencies and code paths to maintain and secure.</p>
 <h2 id="desktop-services">Desktop services</h2>
 <p>MPD, Discord Rich Presence, the Windows mixer and desktop media controls remain
-in the inherited tree, but they compile for desktop and are never initialized on
-Android.</p>
+in the inherited Android tree, but they compile for desktop and are never
+initialized on Android. Sonarium Desktop 1.0.0-beta.1 is a separate native GPUI
+app in
+<a href="https://github.com/sonariumapp/sonarium-desktop">sonariumapp/sonarium-desktop</a>
+with its own Linux packages, MPRIS, MPD and Discord Rich Presence.</p>
 <h2 id="what-this-is-not">What this is not</h2>
 <p>This is not a claim that upstream is bad. Nuclear is the engine and the upstream
 we sync from; playback, resolver, plugin and security fixes still flow in
 selectively. The removals are product and threat-model decisions for a private,
-account-free Android player.</p>
+account-free player.</p>
       <nav class="docs-pager" aria-label="Pages">
         <a class="docs-pager-link docs-pager-prev" href="/docs/security-model/">
           <span>Previous</span>

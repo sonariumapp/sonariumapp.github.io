@@ -25,14 +25,17 @@ new feature), update the bullets here in the same commit.
 
 ## platforms
 
-the site covers the android app. the desktop port has a status page at
-`/docs/desktop/`, generated from `wiki-src/Desktop.md`. it is private, not
-packaged and not released, and the page carries no download link or screenshot.
-
+the site covers the android app and Sonarium Desktop. Android remains the stable
+mobile release. Sonarium Desktop 1.0.0-beta.1 is the first public beta of the
+separate native GPUI app in `sonarium-desktop`, packaged for Linux x86_64. The
+desktop page at `/docs/desktop/` is generated from `wiki-src/Desktop.md`.
 
 ## content updates
 
 `node scripts/update-content.mjs` regenerates the changelog from the app's
 `sonarium-changelog.json` and points the direct download at the newest GitHub
-release APK. The `Update site content` workflow runs it every six hours and can
-be dispatched manually. `download/index.html` is the clean direct-download page.
+release APK. The `desktop` block in `releases.json` is preserved across runs and
+rendered on `download/index.html` next to the Android release. `node
+scripts/build-docs.mjs` regenerates the rendered docs. The `Update site content`
+workflow runs it every six hours and can be dispatched manually.
+`download/index.html` is the download page.

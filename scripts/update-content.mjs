@@ -168,57 +168,110 @@ ${groupHtml}
   return sections.join('\n\n');
 };
 
-const renderDownloadPage = (data, mirrors) => `<!doctype html>
+const renderDesktopSection = (desktop) => {
+  if (!desktop) return '';
+  const checksumsUrl =
+    desktop.checksumsUrl ??
+    desktop.assets?.find((asset) => asset.kind === 'checksums')?.url;
+  const assets = (desktop.assets ?? [])
+    .map(
+      (asset) => `      <div class="asset">
+        <a href="${escape(asset.url)}">${escape(asset.name)}</a>
+        <span class="asset-kind">${escape(asset.kind)}</span>
+${asset.sha256 ? `        <code class="sha">${escape(asset.sha256)}</code>` : ''}
+      </div>`,
+    )
+    .join('\n');
+
+  return `  <section class="release-block">
+    <div class="release-head"><h2>Sonarium Desktop ${escape(desktop.version)}</h2><span class="tag desktop">desktop beta</span></div>
+    <p>First public beta of the native GPUI desktop player, packaged for Linux x86_64. macOS has a build script and Homebrew formula but is not hardware-verified here; Windows is not built yet.</p>
+    <div class="assets">
+${assets}
+    </div>
+    <h3>Install</h3>
+    <p>The install script installs the AppImage to <code>~/.local/bin/sonarium</code>, verifies <code>SHA256SUMS.txt</code> when present and writes the desktop entry and icon:</p>
+    <pre><code>${escape(desktop.installScript)}</code></pre>
+    <p>Or download a package above and verify it against <a href="${escape(checksumsUrl ?? desktop.releaseUrl)}">SHA256SUMS.txt</a>; see the <a href="/docs/installation/#desktop-beta">desktop install notes</a>. Arch/AUR recipes are <code>sonarium-desktop-bin</code> and <code>sonarium-desktop</code> (VAUR works as a drop-in when AUR is unreachable). Homebrew on Linux and macOS: <code>brew tap sonariumapp/tap &amp;&amp; brew install sonarium</code>. Gentoo, Void and Nix recipes live in the desktop repo; macOS builds <code>Sonarium.app</code>, <code>.zip</code> and <code>.dmg</code> with <code>packaging/macos/build-macos.sh</code>.</p>
+    <p><strong>snap is not supported.</strong> Migrating off snap? Use <a href="https://github.com/popey/unsnap">unsnap</a> or an active fork (<a href="https://github.com/ptrlow1/unsnap">ptrlow1</a>, <a href="https://github.com/robje/unsnap">robje</a>) to move to Flatpak.</p>
+    <div class="links"><a href="${escape(desktop.releaseUrl)}">GitHub release</a> · <a href="${escape(desktop.releaseNotesUrl)}">Release notes</a> · <a href="https://github.com/sonariumapp/sonarium-desktop/issues">Report an issue</a> · <a href="/changelog/">Changelog</a></div>
+  </section>`;
+};
+
+const renderDownloadPage = (data, mirrors, desktop = null) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0;url=${escape(data.apkUrl)}">
-<title>Download Sonarium ${escape(data.version)}</title>
-<link rel="canonical" href="${escape(data.apkUrl)}">
+<title>Download Sonarium</title>
+<link rel="canonical" href="https://sonariumapp.github.io/download/">
 <link rel="icon" href="/sonarium.svg" type="image/svg+xml">
 <style>
   @font-face{font-family:'Bricolage Grotesque';src:url('/assets/fonts/bricolage-grotesque-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
   @font-face{font-family:'DM Sans';src:url('/assets/fonts/dm-sans-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'DM Sans';src:url('/assets/fonts/dm-sans-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-  :root{--bg:#0b111b;--bg-card:#141f2f;--text:#eef4fc;--muted:#9fb0c4;--line:#2a3a52;--edge:#05080d;--accent:#d7263d;--radius:8px}
+  :root{--bg:#0b111b;--bg-soft:#101827;--bg-card:#141f2f;--text:#eef4fc;--muted:#9fb0c4;--line:#2a3a52;--edge:#05080d;--accent:#d7263d;--radius:8px;--font-body:'DM Sans',ui-sans-serif,system-ui,sans-serif;--font-heading:'Bricolage Grotesque',sans-serif}
   *{box-sizing:border-box;margin:0}
-  body{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--text);display:grid;place-items:center;min-height:100vh;padding:24px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .card{width:min(560px,100%);background:var(--bg-card);border:2px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:8px 8px 0 var(--edge)}
-  .brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:22px;color:var(--text);text-decoration:none}
+  body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;padding:24px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .card{width:820px;max-width:100%;margin:32px auto;background:var(--bg-card);border:2px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:8px 8px 0 var(--edge)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:800;font-size:1.1rem;margin-bottom:22px;color:var(--text);text-decoration:none}
   .brand img{width:30px;height:30px}
-  h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1;letter-spacing:-.035em;margin-bottom:10px}
-  p{color:var(--muted);font-size:.95rem;margin-bottom:18px}
-  .mirrors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  h1{font-family:var(--font-heading);font-size:clamp(1.9rem,6vw,2.6rem);line-height:1;letter-spacing:-.035em;margin-bottom:10px}
+  h2{font-family:var(--font-heading);font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+  h3{font-family:var(--font-heading);font-size:1.15rem;letter-spacing:-.02em;margin:22px 0 8px}
+  p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+  .release-block + .release-block{margin-top:28px;padding-top:28px;border-top:2px solid var(--line)}
+  .release-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
+  .tag.latest{border-color:var(--accent);background:var(--accent);color:#fff}
+  .tag.desktop{border-style:dashed;color:var(--text)}
+  .mirrors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
   .mirrors a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:2px solid var(--line);border-radius:var(--radius);font-weight:700;font-size:.9rem;text-decoration:none;color:var(--text);background:transparent}
   .mirrors a:first-child{background:var(--accent);border-color:var(--edge);color:#fff;box-shadow:4px 4px 0 var(--edge)}
   .mirrors a:hover{transform:translate(2px,2px)}
   .mirrors a:first-child:hover{box-shadow:none}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em;background:var(--bg);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--text)}
+  .assets{display:grid;gap:8px;margin-bottom:16px}
+  .asset{background:var(--bg-soft);border:2px solid var(--line);border-radius:var(--radius);padding:10px 12px}
+  .asset a{font-weight:700;font-size:.88rem;color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+  .asset a:hover{text-decoration:underline;text-underline-offset:3px}
+  .asset-kind{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em;background:var(--bg);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--text);overflow-wrap:anywhere}
+  .sha{display:block;margin-top:6px;font-size:.7rem;line-height:1.5}
+  pre{background:var(--bg);border:2px solid var(--line);border-radius:var(--radius);padding:10px 12px;overflow-x:auto;margin-bottom:14px}
+  pre code{background:none;border:0;padding:0;font-size:.78rem;line-height:1.5}
   small{color:var(--muted);font-size:.78rem;line-height:1.6;display:block}
-  a{color:var(--accent)}
-  .footer{margin-top:20px;font-size:.82rem;color:var(--muted)}
-  @media(max-width:520px){.card{padding:24px}.mirrors{grid-template-columns:1fr}}
+  .links{margin-top:10px;font-size:.85rem;color:var(--muted)}
+  .links a{font-weight:700}
+  .footer{margin-top:24px;padding-top:14px;border-top:2px solid var(--line);font-size:.82rem;color:var(--muted)}
+  @media(max-width:560px){.card{padding:24px}.mirrors{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main class="card">
   <a class="brand" href="/"><img src="/sonarium.svg" alt="" width="30" height="30"><span>Sonarium</span></a>
   <h1>Download Sonarium</h1>
-  <p>Your download should start automatically. If it does not, use a direct link.</p>
-  <div class="mirrors">
+  <p>Sonarium for Android and the Sonarium Desktop beta. Pick a direct link below and verify checksums before installing.</p>
+
+  <section class="release-block">
+    <div class="release-head"><h2>Sonarium ${escape(data.version)}</h2><span class="tag latest">Android release</span></div>
+    <p>Signed APK for Android, universal <code>arm64-v8a</code> and <code>armeabi-v7a</code>.</p>
+    <div class="mirrors">
 ${mirrors
   .map(
     (mirror) =>
-      `    <a href="${escape(mirror.url)}">Download from ${escape(mirror.name)}</a>`,
+      `      <a href="${escape(mirror.url)}">Download from ${escape(mirror.name)}</a>`,
   )
   .join('\n')}
-  </div>
-  <small>${escape(data.apkName)} · ${Math.round(data.size / 1024 / 1024)} MB${data.sha256 ? ` · sha256 <code>${escape(data.sha256.slice(0, 16))}…</code>` : ''}</small>
-  <div class="footer"><a href="${escape(data.gitcafe.releaseUrl ?? data.pageUrl)}">Release notes on GitCafe</a>${
-    data.github.releaseUrl
-      ? ` · <a href="${escape(data.github.releaseUrl)}">GitHub mirror</a>`
-      : ''
-  } · <a href="/">Home</a></div>
+    </div>
+    <small>${escape(data.apkName)} · ${Math.round(data.size / 1024 / 1024)} MB${data.sha256 ? ` · sha256 <code>${escape(data.sha256)}</code>` : ''}</small>
+    <div class="links"><a href="${escape(data.gitcafe.releaseUrl ?? data.pageUrl)}">Release notes on GitCafe</a>${
+      data.github.releaseUrl
+        ? ` · <a href="${escape(data.github.releaseUrl)}">GitHub mirror</a>`
+        : ''
+    } · <a href="/docs/installation/">Android install guide</a></div>
+  </section>
+${renderDesktopSection(desktop)}
+  <div class="footer"><a href="/">Home</a> · <a href="/docs/">Docs</a> · <a href="/changelog/">Changelog</a></div>
 </main></body></html>
 `;
 
@@ -383,6 +436,15 @@ const pickRelease = (releases) => {
   return null;
 };
 
+const readDesktopRelease = () => {
+  try {
+    const current = JSON.parse(readFileSync(join(ROOT, 'releases.json'), 'utf8'));
+    return current.desktop ?? null;
+  } catch {
+    return null;
+  }
+};
+
 const updateDownload = async () => {
   const releases = await collectReleases();
   const picked = pickRelease(releases);
@@ -391,6 +453,7 @@ const updateDownload = async () => {
     return;
   }
 
+  const desktop = readDesktopRelease();
   const { release, primary } = picked;
   const mirrors = [];
   for (const asset of release.assets) {
@@ -420,10 +483,14 @@ const updateDownload = async () => {
       apkUrl: release.assets.find((asset) => asset.source === 'github')?.url ?? null,
     },
     mirrors,
+    ...(desktop ? { desktop } : {}),
   };
 
   writeFileSync(join(ROOT, 'releases.json'), JSON.stringify(data, null, 2) + '\n');
-  writeFileSync(join(ROOT, 'download/index.html'), renderDownloadPage(data, mirrors));
+  writeFileSync(
+    join(ROOT, 'download/index.html'),
+    renderDownloadPage(data, mirrors, desktop),
+  );
   console.log(
     `download points at ${data.tag} (${primary.name}, ${primary.source})`,
   );

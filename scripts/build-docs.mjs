@@ -13,7 +13,7 @@ const CSS_HREF = `/docs/docs.css?v=${createHash('sha1')
 const pages = [
   { file: 'Installation.md', slug: 'installation', title: 'Installation', group: 'start', description: 'Get the APK or update with Obtainium.' },
   { file: 'Building.md', slug: 'building', title: 'Building', group: 'start', description: 'Build Sonarium from source.' },
-  { file: 'Desktop.md', slug: 'desktop', title: 'Desktop', group: 'start', description: 'The desktop port, still private and unreleased.' },
+  { file: 'Desktop.md', slug: 'desktop', title: 'Desktop', group: 'start', description: 'Sonarium Desktop 1.0.0-beta.1, Linux packages, install script and beta caveats.' },
   { file: 'Playback.md', slug: 'playback', title: 'Playback', group: 'using', description: 'How a track gets from a search result to sound on Android.' },
   { file: 'Plugins.md', slug: 'plugins', title: 'Plugins', group: 'using', description: 'Install plugins and write your own.' },
   { file: 'Themes.md', slug: 'themes', title: 'Themes', group: 'using', description: 'Curated themes and the community route.' },
@@ -279,13 +279,17 @@ writeFileSync(
     description: 'Install, use and build Sonarium.',
     body: `      <header class="docs-landing-head">
         <h1>Documentation</h1>
-        <p class="docs-lede">Sonarium is a mobile and desktop first music player. Local files, downloads, playlists, lyrics, plugins. A desktop port is in progress. Install it, use it, and build it yourself.</p>
+        <p class="docs-lede">Sonarium is a private music player for Android and desktop. Local files, downloads, playlists, lyrics, plugins. Sonarium Desktop 1.0.0-beta.1 is the first public desktop beta for Linux x86_64.</p>
       </header>
 
       <div class="docs-quick">
         <a class="docs-quick-card" href="/docs/installation/">
           <strong>Install the APK</strong>
           <span>Download the signed release, or update with Obtainium.</span>
+        </a>
+        <a class="docs-quick-card" href="/docs/desktop/">
+          <strong>Desktop beta</strong>
+          <span>Linux packages, install script and 1.0.0-beta.1 caveats.</span>
         </a>
         <a class="docs-quick-card" href="/docs/building/">
           <strong>Build from source</strong>
