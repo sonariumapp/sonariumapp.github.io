@@ -52,9 +52,8 @@ The plugin lives at
   Discord app is quit or reopened, so it shows up as the latest Discord activity.
 - Optional artwork comes from a public http(s) track artwork URL; local-file
   artwork is not uploaded. Up to two link buttons can be configured.
-- Paused tracks are sent as a paused activity with no start or end timestamp.
-  The host renders a fixed elapsed/remaining readout in the Discord state line
-  so Discord does not run a timer while paused.
+- Paused tracks are sent without start or end timestamps. The Discord card
+  keeps the artist line only; it does not show "Paused" or a timer while paused.
 - Stopping playback, clearing the current item, turning the setting off,
   disabling the plugin or unloading it clears presence when this plugin owns
   it.
@@ -108,7 +107,7 @@ The plugin lives at
    pairing code and no Discord login in Sonarium.
 5. Play something in Sonarium. While playing, the status reads
    `Active — sharing playback on Discord.`; pause gives
-   `Paused — showing a fixed elapsed/remaining time.`; stop clears presence.
+   `Paused — presence kept without timers.`; stop clears presence.
 6. Turn the toggle off, disable the plugin or unload it to clear presence.
 
 ## desktop
@@ -127,7 +126,7 @@ socket or named pipe. The Android Binder bridge above is not used on desktop.
   supports it and the toggle is off.
 - `Ready — waiting for playback.` — enabled, nothing shared yet.
 - `Active — sharing playback on Discord.` — a playing snapshot was accepted.
-- `Paused — showing a fixed elapsed/remaining time.` — a paused snapshot was
+- `Paused — presence kept without timers.` — a paused snapshot was
   accepted.
 - `Error — <message>` — the host rejected a call; retried on the next change
   or after at least 15 seconds.

@@ -198,9 +198,8 @@ configured. Reconnects and republishes the current playback state when the
 Discord app is quit or reopened, so it shows up as the latest Discord activity.</li>
 <li>Optional artwork comes from a public http(s) track artwork URL; local-file
 artwork is not uploaded. Up to two link buttons can be configured.</li>
-<li>Paused tracks are sent as a paused activity with no start or end timestamp.
-The host renders a fixed elapsed/remaining readout in the Discord state line
-so Discord does not run a timer while paused.</li>
+<li>Paused tracks are sent without start or end timestamps. The Discord card
+keeps the artist line only; it does not show &quot;Paused&quot; or a timer while paused.</li>
 <li>Stopping playback, clearing the current item, turning the setting off,
 disabling the plugin or unloading it clears presence when this plugin owns
 it.</li>
@@ -254,7 +253,7 @@ activity sharing enabled for the host&#39;s Discord application. There is no
 pairing code and no Discord login in Sonarium.</li>
 <li>Play something in Sonarium. While playing, the status reads
 <code>Active — sharing playback on Discord.</code>; pause gives
-<code>Paused — showing a fixed elapsed/remaining time.</code>; stop clears presence.</li>
+<code>Paused — presence kept without timers.</code>; stop clears presence.</li>
 <li>Turn the toggle off, disable the plugin or unload it to clear presence.</li>
 </ol>
 <h2 id="desktop">desktop</h2>
@@ -271,7 +270,7 @@ capability, or the host reports <code>available: false</code>.</li>
 supports it and the toggle is off.</li>
 <li><code>Ready — waiting for playback.</code> — enabled, nothing shared yet.</li>
 <li><code>Active — sharing playback on Discord.</code> — a playing snapshot was accepted.</li>
-<li><code>Paused — showing a fixed elapsed/remaining time.</code> — a paused snapshot was
+<li><code>Paused — presence kept without timers.</code> — a paused snapshot was
 accepted.</li>
 <li><code>Error — &lt;message&gt;</code> — the host rejected a call; retried on the next change
 or after at least 15 seconds.</li>
