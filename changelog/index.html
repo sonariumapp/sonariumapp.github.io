@@ -110,16 +110,21 @@
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>Community fixes from codebam (https://github.com/codebam): performance mode/device tier fixes, test flake fixes, Jam auth and local-file/redaction/bridge hardening, Android native playback/Auto/USB/keypad fixes, release/helper script fixes, reduced-work refactor and documentation accuracy updates.</li>
         <li>Mobile streaming service fixes: provider-scoped candidate resolution, studio-version preference in multi-provider fallback, explicit candidate selection preserved through retries, and HTTP 204/205/304 handling for plugin Http.</li>
+        <li>Monochrome/Spectrima source and rate-limit fixes: search/play/report use the current Spectrima catalog and v2 API, root-relative media paths resolve under /api once, Turnstile verification is requested only after 401, and picker 429s use Retry-After with bounded backoff/failover instead of failing the whole track.</li>
+        <li>Stream fallback hardening: truncated preview streams are rejected before and during playback, wrong-duration candidates are filtered, and explicit stream selections persist through recovery instead of switching to a ~40s SoundCloud version.</li>
+        <li>Media privacy shield defaults to off and the toggle applies immediately; missing/non-boolean values no longer keep it on, so Discord presence works when disabled.</li>
         <li>Audio integrity fixes: bit-perfect webview bypass now routes around the limiter, DSP values are clamped consistently, and ReplayGain matches native 4x cap; audio paths audited for injected noise/jitter.</li>
       </ul></div>
       <div class="group added"><h3>Added</h3><ul>
         <li>Discord Rich Presence links and reconnect: clickable song/album/artist links (MusicBrainz or Discogs search URLs), listening stats removed, and Android/desktop hosts retry and republish current playback when Discord quits or reopens.</li>
-        <li>Media privacy shield (on by default): blocks app audio capture, rejects untrusted media session/library controllers, hides track details and lyrics from media session/notification/lock screen/widget/Bluetooth/Android Auto metadata and Auto library browsing, and blocks Discord presence while on with a Privacy toggle to show track details.</li>
+        <li>Media privacy shield: blocks app audio capture, rejects untrusted media session/library controllers, hides track details and lyrics from media session/notification/lock screen/widget/Bluetooth/Android Auto metadata and Auto library browsing, and blocks Discord presence while on with a Privacy toggle to show track details.</li>
         <li>Android 14-17 support: 16 KB ELF/zip alignment checks, pinned NDK 28, edge-to-edge/cutout handling, API 27-37 permission policy and support docs.</li>
         <li>Android Auto/car completion: native MediaLibraryService browse/search for queue, favorites, playlists and library plus JS library push and auto-play handling.</li>
         <li>Full process-death restore: playback snapshot preserves current item, queue order, position, repeat/shuffle, active provider and paused state with legacy migration.</li>
         <li>MIUI 14 and Android 13 support: separate notification and local-audio runtime permission flows, MIUI/HyperOS detection, autostart and battery settings shortcuts, and offline Xiaomi battery guide.</li>
         <li>Favorites and library preservation: legacy favorites/playlist/queue format migration, rolling local snapshots with validated automatic restore, and portable library export/import with secret redaction and old backup compatibility.</li>
+        <li>Artist pages: Similar Artists moved below Popular tracks with a Play button above the songs.</li>
+        <li>Playlist duplicate prompt: when adding tracks already in a playlist, choose Add Anyway, Skip duplicates or Cancel.</li>
       </ul></div>
       <div class="group improved"><h3>Improved</h3><ul>
         <li>Accessibility and UI polish: accessible labels, 44px touch targets, contrast, wrapping/font scaling and reduced-motion fixes across player, queue, dialogs, settings, plugins, themes, Jam and history.</li>
