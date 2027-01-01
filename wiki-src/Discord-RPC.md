@@ -259,8 +259,7 @@ Discord app path above is the supported one.
   updates stop and Discord can keep the last activity until the native session
   ends or presence is cleared. Presence resumes when Sonarium runs again with
   the plugin enabled.
-- Paused Discord presence shows a fixed elapsed/remaining readout; it does not
-  advance while paused.
+- Paused Discord presence keeps the artist line without a Paused label or timer.
 - Host errors appear in the status field as `Error — <message>`. The plugin
   retries the same snapshot after at least 15 seconds and catches every
   lifecycle and host call, so failures never crash playback or the plugin
