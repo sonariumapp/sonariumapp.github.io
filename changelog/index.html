@@ -221,7 +221,7 @@
         <li>history retention can keep plays forever or prune after 30/90/180/365 days, applied at startup and when changed.</li>
       </ul></div>
       <div class="group improved"><h3>Improved</h3><ul>
-        <li>Sonarium is now the default theme, with legacy nuclear:default falling back to it; the Discovery variety slider was removed and recommendation providers use a fixed variety.</li>
+        <li>Sonarium is now the default theme, with legacy default theme id falling back to it; the Discovery variety slider was removed and recommendation providers use a fixed variety.</li>
         <li>lyrics UI strings are localized across supported locales including Hebrew, and the shared lyrics engine adds a LibreTranslate translation engine with backend API translation support.</li>
         <li>Bluetooth/LDAC awareness: diagnostics use the routed AudioTrack to report the active Bluetooth profile and device-supported sample rates such as 96 kHz, while Android keeps LDAC/codec negotiation and the non-exclusive mixer path.</li>
         <li>Android baseline profiles are packaged and checked in CI and release verification; release builds use R8 minification and resource shrinking, APK size budgets and trimming checks run in CI, and perf-benchmark adds repeatable cold/warm start and PSS benchmarking.</li>
@@ -509,7 +509,7 @@
         <li>log messages use the full width of a phone screen instead of a narrow column</li>
       </ul></div>
       <div class="group added"><h3>Added</h3><ul>
-        <li>lyrics get a segmented control and a new engine that tries nuclear plugins, lrclib, netease and kugou in order with cooldowns and race guards</li>
+        <li>lyrics get a segmented control and a new engine that tries Sonarium plugins, lrclib, netease and kugou in order with cooldowns and race guards</li>
         <li>the player adds 10 second skip back and forward buttons around the seek bar</li>
         <li>the equalizer gains a preamp, an output limiter and a clip light</li>
       </ul></div>
