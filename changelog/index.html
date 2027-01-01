@@ -106,7 +106,7 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.10</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2027-01-02</span></div>
+      <div class="release-head"><h2>1.0.10</h2><span class="tag platform mobile">mobile</span><span class="tag">unreleased</span><span class="date">2027-01-02</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>Media privacy shield defaults to off and the toggle now applies immediately: non-boolean/missing values no longer keep the shield on, so Discord presence updates work when the shield is disabled.</li>
         <li>Monochrome/Spectrima rate limits handled: picker 429 respects Retry-After with bounded backoff, rate-limited candidates do not hammer the same endpoint or fail the whole track when alternatives exist, and a recoverable rate-limit message is shown when needed.</li>
@@ -119,7 +119,7 @@
       <div class="group added"><h3>Added</h3><ul>
         <li>Artist pages now place Similar Artists below Popular tracks and add a Play button above the songs that queues and plays the artist's tracks.</li>
         <li>Discord Rich Presence links and reconnect: clickable song/album/artist links (MusicBrainz or Discogs search URLs), listening stats removed, and Android/desktop hosts retry and republish current playback when Discord quits or reopens.</li>
-        <li>Media privacy shield (on by default): blocks app audio capture, rejects untrusted media session/library controllers, hides track details and lyrics from media session/notification/lock screen/widget/Bluetooth/Android Auto metadata and Auto library browsing, and blocks Discord presence while on with a Privacy toggle to show track details.</li>
+        <li>Media privacy shield (off by default): blocks app audio capture, rejects untrusted media session/library controllers, hides track details and lyrics from media session/notification/lock screen/widget/Bluetooth/Android Auto metadata and Auto library browsing, and blocks Discord presence while on with a Privacy toggle to show track details.</li>
         <li>Android 14-17 support: 16 KB ELF/zip alignment checks, pinned NDK 28, edge-to-edge/cutout handling, API 27-37 permission policy and support docs.</li>
         <li>Android Auto/car completion: native MediaLibraryService browse/search for queue, favorites, playlists and library plus JS library push and auto-play handling.</li>
         <li>Full process-death restore: playback snapshot preserves current item, queue order, position, repeat/shuffle, active provider and paused state with legacy migration.</li>
@@ -136,7 +136,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.9</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-31</span></div>
+      <div class="release-head"><h2>1.0.9</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-31</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>Sonarium Mobile RPC now shows listening activity in the official Discord Android client: SET_ACTIVITY frames settle after a successful local Binder transaction instead of waiting for a nonexistent acknowledgement.</li>
         <li>Memory use reduced: bounded SQLite/history caches, low-memory cache trimming, local import blob URL leak fix and widget bitmap retention fix.</li>
