@@ -15,7 +15,7 @@ The plugin lives at
 
 - The plugin watches Sonarium playback and the queue and calls the host's
   `api.DiscordPresence` capability.
-- On Android 1.0.8, the host binds directly to the official Discord app's
+- On Android 1.0.9+, the host binds directly to the official Discord app's
   exported local RPC service (`com.discord.socialsdk.rpc.IDiscordRpcService`)
   and sends standard `SET_ACTIVITY` frames. The host probes for the official
   app (`com.discord`) at startup instead of waiting for playback.
@@ -26,9 +26,8 @@ The plugin lives at
   until you enable it.
 - A Sonarium Android build must include the local Discord host bridge
   (`api.DiscordPresence`) and declare the explicit `discord-presence`
-  permission. It is included in the 1.0.8 build (prepared, not yet tagged) from
-  commit `0b7bce8b0`; 1.0.7 and older do not have it. On a build without the
-  capability, the plugin still loads safely and shows
+  permission. It ships in 1.0.9+; older builds do not have it. On a build
+  without the capability, the plugin still loads safely and shows
   `Unavailable — host build does not include Discord RPC support.`
 - The official Discord app (`com.discord`) must be installed and signed in on
   the same device. If it is missing, the host reports that clearly and retries
@@ -48,8 +47,9 @@ The plugin lives at
 ## what it shares on Discord
 
 - Updates presence from playback: track changes, play/pause, seeks, duration
-  becoming known, and optional artwork, buttons or listening summary when those
-  settings are configured.
+  becoming known, and optional artwork, links or buttons when those settings are
+  configured. Reconnects and republishes the current playback state when the
+  Discord app is quit or reopened, so it shows up as the latest Discord activity.
 - Optional artwork comes from a public http(s) track artwork URL; local-file
   artwork is not uploaded. Up to two link buttons can be configured.
 - Paused tracks are sent as a paused activity with no start or end timestamp.
@@ -63,22 +63,23 @@ The plugin lives at
   `owned by <pluginId>` informationally.
 - What leaves the plugin for Discord: title, artist, optional album,
   `isPlaying`, position and duration in seconds, `startedAt` while playing,
-  optional public artwork URL, up to two button labels and URLs, and an
-  optional compact listening summary (max 64 characters) from History when
-  **Share listening stats** is on. Track URLs are not sent.
+  optional public artwork URL, optional song/album/artist link URLs built
+  locally from track metadata, and up to two button labels and URLs. Listening
+  stats are not shared; the plugin no longer requests History.
 - No scrobbling and no Discord login or token. For the Discord path the plugin
   makes no network calls: it does not use `fetch`, `XMLHttpRequest`,
   `WebSocket`, `api.Http` or native bridges. It only calls the host's
-  `api.DiscordPresence`, `api.Playback`, `api.Queue`, `api.History` (when
-  listening stats are on) and plugin-scoped `api.Settings` RPC shims.
+  `api.DiscordPresence`, `api.Playback`, `api.Queue` and plugin-scoped
+  `api.Settings` RPC shims. The song title and album artwork/text link to the
+  same album search page and the artist line links to the artist search page
+  on MusicBrainz (default), Discogs or Off.
 
 ## requirements
 
 - Android. The plugin is Android-only.
-- A Sonarium 1.0.8+ Android build with the local Discord Rich Presence host
+- A Sonarium 1.0.9+ Android build with the local Discord Rich Presence host
   capability for the Discord path, plus the `discord-presence` permission. The
-  plugin also declares `playback`, `queue` and `history` for its state reads
-  and optional summary.
+  plugin also declares `playback` and `queue` for its state reads.
 - The official Discord app installed and signed in on the same device, with
   activity sharing / Rich Presence enabled for the host's application.
 - A store entry for the plugin for a normal Android install; the plugin is
@@ -88,20 +89,20 @@ The plugin lives at
 
 ## setup
 
-1. Install **Sonarium Mobile RPC** (v0.2.0) from the plugin store on a
-   compatible Sonarium build; 1.0.8 is prepared but not tagged or published yet.
-   The plugin lives at
+1. Install **Sonarium Mobile RPC** (v0.2.2) from the plugin store on a
+   compatible Sonarium build (1.0.9+). The plugin lives at
    [sonariumapp/sonarium-mobile-rpc](https://github.com/sonariumapp/sonarium-mobile-rpc)
    and its built zip is checked in under
-   `dist/sonarium-plugin-mobile-rpc/0.2.0/`. On 1.0.7 or older it shows
-   `Unavailable` and does nothing else for Discord.
+   `dist/sonarium-plugin-mobile-rpc/0.2.2/`. On older builds without the host
+   capability it shows `Unavailable` and does nothing else for Discord.
 2. Open **Preferences → Plugins → Sonarium Mobile RPC** and turn on **Share
    listening activity on Discord**. It is off by default.
-3. Optional Discord settings: **Share listening stats** (adds a compact History
-   summary), and button label/URL fields for up to two link buttons. Empty URLs
-   hide a button; invalid URLs are dropped. **Discord Rich Presence status**
-   and **Discord Rich Presence endpoint** are read-only diagnostics. Fluxer
-   and Stoat custom status are separate opt-in modes described below.
+3. Optional Discord settings: **Link track pages on Discord** (MusicBrainz
+   default, Discogs or Off), and button label/URL fields for up to two link
+   buttons. Empty URLs hide a button; invalid URLs are dropped. Listening stats
+   are not shared. **Discord Rich Presence status** and **Discord Rich Presence
+   endpoint** are read-only diagnostics. Fluxer and Stoat custom status are
+   separate opt-in modes described below.
 4. Keep the official Discord app installed and signed in on the phone, with
    activity sharing enabled for the host's Discord application. There is no
    pairing code and no Discord login in Sonarium.
