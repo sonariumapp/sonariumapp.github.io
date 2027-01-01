@@ -9,9 +9,11 @@ The plugin lives at
 [sonariumapp/sonarium-desktop-rpc](https://github.com/sonariumapp/sonarium-desktop-rpc)
 (AGPL-3.0-only, package `sonarium-plugin-desktop-rpc`, version `0.1.0`). Its
 tests pass (50/50), but desktop host wiring and hardware verification are still
-pending. It is not in the plugin registry yet. Sonarium desktop builds are
-private and not published; this plugin is not part of the Android app, and
-desktop-only Discord IPC code was removed from the Android app tree in 1.0.8.
+pending. It is not in the plugin registry yet. Sonarium Desktop 1.0.0-beta.1 is
+a public native GPUI beta for Linux x86_64; this plugin is not part of the
+Android app, and desktop-only Discord IPC code was removed from the Android app
+tree in 1.0.8. The desktop app has its own built-in Discord RPC toggle, separate
+from this plugin.
 
 ## status
 

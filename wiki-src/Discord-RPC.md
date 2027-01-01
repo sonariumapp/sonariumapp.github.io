@@ -112,11 +112,13 @@ The plugin lives at
 
 ## desktop
 
-Desktop builds are private and not published. The separate
+Sonarium Desktop 1.0.0-beta.1 is a separate native GPUI beta for Linux x86_64
+with its own built-in Discord Rich Presence toggle. The separate
 [Sonarium Desktop RPC](/docs/desktop-rpc/) plugin and host capability remain
-unpublished research for Windows, Linux and macOS. Official Discord, Vesktop,
-Legcord, WebCord with arRPC and Dorion expose the local desktop Discord IPC
-socket or named pipe. The Android Binder bridge above is not used on desktop.
+research for Windows, Linux and macOS and are not in the plugin registry yet.
+Official Discord, Vesktop, Legcord, WebCord with arRPC and Dorion expose the
+local desktop Discord IPC socket or named pipe. The Android Binder bridge above
+is not used on desktop.
 
 ### Discord status values
 

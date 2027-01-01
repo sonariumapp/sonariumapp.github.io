@@ -30,6 +30,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/installation/">Installation</a></li>
             <li><a href="/docs/building/">Building</a></li>
+            <li><a href="/docs/desktop/">Desktop</a></li>
           </ul>
         </div>
         <div class="docs-nav-group">
@@ -60,6 +61,7 @@
               <li><a href="#1-0-5-hardening-and-native-playback-polish-released-2026-12-16">1.0.5 - hardening and native playback polish (released 2026-12-16)</a></li>
               <li><a href="#1-0-4-playback-reliability">1.0.4 - playback reliability</a></li>
               <li><a href="#native-app">native app</a></li>
+              <li><a href="#desktop">desktop</a></li>
               <li><a href="#one-distribution">one distribution</a></li>
               <li><a href="#stable-releases">stable releases</a></li>
               <li><a href="#hifi-audio">hifi audio</a></li>
@@ -85,6 +87,7 @@
           <ul class="docs-nav">
             <li><a href="/docs/installation/">Installation</a></li>
             <li><a href="/docs/building/">Building</a></li>
+            <li><a href="/docs/desktop/">Desktop</a></li>
           </ul>
         </div>
         <div class="docs-nav-group">
@@ -115,6 +118,7 @@
               <li><a href="#1-0-5-hardening-and-native-playback-polish-released-2026-12-16">1.0.5 - hardening and native playback polish (released 2026-12-16)</a></li>
               <li><a href="#1-0-4-playback-reliability">1.0.4 - playback reliability</a></li>
               <li><a href="#native-app">native app</a></li>
+              <li><a href="#desktop">desktop</a></li>
               <li><a href="#one-distribution">one distribution</a></li>
               <li><a href="#stable-releases">stable releases</a></li>
               <li><a href="#hifi-audio">hifi audio</a></li>
@@ -269,6 +273,20 @@ working baseline that defines what the native app has to beat.</p>
 take playback, resolver, plugin, and security fixes from nuclear and skip
 desktop-only work in the Android app. see
 <a href="https://git.cafe/sonariumapp/sonarium/blob/HEAD/docs/upstream-sync-policy.md">the upstream sync policy</a>.</p>
+<h2 id="desktop">desktop</h2>
+<p>Sonarium Desktop 1.0.0-beta.1 is the first public beta (2027-01-01) of the
+separate native GPUI desktop app in <code>sonarium-desktop</code>, packaged for Linux
+x86_64. It brings the native Wayland/X11 shell with automatic fallback, local
+library and artwork, favorites, playlists, queue, history and lyrics,
+YouTube/archive.org/Monochrome streaming, downloads and offline mode, 5-band EQ,
+preamp, ReplayGain, limiter, crossfade and DSP bypass, plugins and themes, Jam,
+MPRIS, Discord Rich Presence and MPD. Packages include AppImage, tarball, deb,
+rpm, Flatpak bundle and source, plus the install script, Arch/AUR (VAUR)
+recipes, Gentoo/Void/Nix recipes, Homebrew for Linux and macOS, and a macOS app
+bundle script. snap is not supported; use unsnap to move to Flatpak.</p>
+<p>Still pending on desktop: stable release and stable update channel, signed
+desktop artifact, Windows build, Linux/Windows/macOS hardware verification, and
+theme/layout polish. See <a href="/docs/desktop/">Desktop</a>.</p>
 <h2 id="one-distribution">one distribution</h2>
 <p>there is no in-app updater. updates happen through your app source, ideally
 F-Droid, or a manual APK install. the app never downloads and installs an APK by
@@ -320,12 +338,13 @@ Android tree in 1.0.8, Android only</li>
         <div class="docs-footer-inner">
           <div>
             <div class="docs-footer-brand">Sonarium</div>
-            <div class="docs-footer-tagline">private, android-only music player.</div>
+            <div class="docs-footer-tagline">private music player for Android and desktop.</div>
           </div>
           <div class="docs-footer-links">
             <a href="https://git.cafe/sonariumapp/sonarium">GitCafe</a>
             <a href="https://github.com/sonariumapp/sonarium">GitHub</a>
             <a href="https://git.cafe/sonariumapp/sonarium/releases">Releases</a>
+            <a href="/docs/desktop/">Desktop</a>
             <a href="/docs/contributing/">Contributing</a>
             <a href="/changelog/">Changelog</a>
             <a href="https://github.com/sonariumapp/sonarium/blob/dev/LICENSE">License</a>

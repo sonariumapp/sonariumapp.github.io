@@ -37,10 +37,12 @@
               <li><a href="#komi-store">Komi Store</a></li>
               <li><a href="#holomarket">HoloMarket</a></li>
               <li><a href="#f-droid">F-Droid</a></li>
+              <li><a href="#desktop-beta">Desktop beta</a></li>
               <li><a href="#platforms">platforms</a></li>
               <li><a href="#first-run">first run</a></li>
             </ul></li>
             <li><a href="/docs/building/">Building</a></li>
+            <li><a href="/docs/desktop/">Desktop</a></li>
           </ul>
         </div>
         <div class="docs-nav-group">
@@ -90,10 +92,12 @@
               <li><a href="#komi-store">Komi Store</a></li>
               <li><a href="#holomarket">HoloMarket</a></li>
               <li><a href="#f-droid">F-Droid</a></li>
+              <li><a href="#desktop-beta">Desktop beta</a></li>
               <li><a href="#platforms">platforms</a></li>
               <li><a href="#first-run">first run</a></li>
             </ul></li>
             <li><a href="/docs/building/">Building</a></li>
+            <li><a href="/docs/desktop/">Desktop</a></li>
           </ul>
         </div>
         <div class="docs-nav-group">
@@ -138,15 +142,20 @@
         <h1>Installation</h1>
         <p class="docs-lede">Get the APK or update with Obtainium.</p>
       </header>
-<p>Sonarium ships as a signed APK for Android. There is no Play Store listing and
-no account to sign into.</p>
+<p>Sonarium ships as a signed APK for Android and, in beta, as native packages for
+Linux x86_64 in the separate Sonarium Desktop app. There is no Play Store
+listing and no account to sign into.</p>
 <h2 id="direct-download">direct download</h2>
-<p>The newest signed APK is always at <a href="/download/">/download/</a>. That page points
-at the current release and falls back between GitCafe and GitHub, so it does not
-go stale between builds.</p>
+<p>The newest signed APK and the Sonarium Desktop beta assets are always at
+<a href="/download/">/download/</a>. That page points at the current Android release,
+falls back between GitCafe and GitHub, and lists the desktop packages with their
+SHA-256 hashes.</p>
 <p>You can also browse
 <a href="https://git.cafe/sonariumapp/sonarium/releases">GitCafe Releases</a> or the
-<a href="https://github.com/sonariumapp/sonarium/releases">GitHub mirror</a> directly.</p>
+<a href="https://github.com/sonariumapp/sonarium/releases">GitHub mirror</a> directly for
+Android, and
+<a href="https://github.com/sonariumapp/sonarium-desktop/releases">sonarium-desktop releases</a>
+for desktop.</p>
 <ol>
 <li>Download the APK.</li>
 <li>Open it. Android asks once whether your browser or file manager may install
@@ -205,6 +214,48 @@ package from source and signs with its own key, so its APK would be a separate
 install lineage from the release APK; switching would require uninstalling and
 reinstalling. Byte-identical reproducible builds are not achieved or verified
 yet.</p>
+<h2 id="desktop-beta">Desktop beta</h2>
+<p>Sonarium Desktop 1.0.0-beta.1 is the first public beta of the native GPUI
+player. It is a separate app from the Android player in
+<a href="https://github.com/sonariumapp/sonarium-desktop">sonariumapp/sonarium-desktop</a>.
+Linux x86_64 is the packaged target. See the <a href="/docs/desktop/">desktop page</a> for
+the full package and caveat list.</p>
+<p>The release page is
+<a href="https://github.com/sonariumapp/sonarium-desktop/releases/tag/v1.0.0-beta.1">sonarium-desktop v1.0.0-beta.1</a>
+with checksums in <code>SHA256SUMS.txt</code>.</p>
+<h3 id="install-script">install script</h3>
+<pre><code class="language-sh">SONARIUM_VERSION=1.0.0-beta.1 sh -c &#39;curl -fsSL https://raw.githubusercontent.com/sonariumapp/sonarium-desktop/main/install.sh | sh&#39;
+</code></pre>
+<p>The script installs the AppImage to <code>~/.local/bin/sonarium</code>, verifies
+<code>SHA256SUMS.txt</code> when present and writes the desktop entry and icon. Without
+<code>SONARIUM_VERSION</code>, it follows the latest release.</p>
+<h3 id="packages">packages</h3>
+<ul>
+<li><strong>AppImage, tarball, deb, rpm, Flatpak:</strong> direct assets on the release page,
+also listed at <a href="/download/">/download/</a>. The Flatpak bundle can be installed
+directly, or use <code>flatpak install flathub com.sonarium.desktop</code> once the
+Flathub update is merged.</li>
+<li><strong>Arch/AUR:</strong> <code>sonarium-desktop-bin</code> (prebuilt tarball) and
+<code>sonarium-desktop</code> (built from source); recipes are in <code>aur/</code>. If AUR is
+unreachable, <a href="https://github.com/bflycomputer/vaur">VAUR</a> works as a verified
+drop-in.</li>
+<li><strong>Gentoo, Void, Nix:</strong> recipes in <code>packaging/gentoo/</code>, <code>packaging/void/</code>,
+<code>packaging/nix/</code> and the <code>flake.nix</code> output <code>sonarium-desktop</code>.</li>
+<li><strong>Homebrew (Linux and macOS):</strong>
+<code>brew tap sonariumapp/tap &amp;&amp; brew install sonarium</code>. Linux uses the prebuilt
+tarball; macOS builds from source with Rust.</li>
+<li><strong>macOS:</strong> <code>packaging/macos/build-macos.sh</code> builds <code>Sonarium.app</code>, <code>.zip</code> and
+<code>.dmg</code> on macOS (requires Xcode CLT and Rust); not hardware-verified in this
+release.</li>
+<li><strong>Windows:</strong> not built yet.</li>
+<li><strong>snap:</strong> not supported. To migrate off snap to Flatpak, use
+<a href="https://github.com/popey/unsnap">unsnap</a> or an active fork
+(<a href="https://github.com/ptrlow1/unsnap">ptrlow1/unsnap</a>,
+<a href="https://github.com/robje/unsnap">robje/unsnap</a>).</li>
+</ul>
+<p>Beta caveats: this is a beta with no stable update channel or signed desktop
+artifact yet; Monochrome streaming may need a configured session and falls back
+to YouTube once; some theme and layout polish issues remain.</p>
 <h2 id="platforms">platforms</h2>
 <ul>
 <li><strong>GrapheneOS:</strong> works. Use the usual &quot;install unknown apps&quot; permission per
@@ -213,9 +264,9 @@ app. No accessibility service or exotic permissions needed.</li>
 Sonarium uses no Google services.</li>
 <li><strong>Waydroid:</strong> expected to work, but treat it as untested and unsupported
 until someone reports otherwise.</li>
-<li><strong>Desktop:</strong> not available or published. Desktop builds stay private and
-there is no release date; desktop-only services, packaging and window code
-were removed from the Android tree in 1.0.8.</li>
+<li><strong>Desktop:</strong> Sonarium Desktop 1.0.0-beta.1 is a public beta for Linux x86_64
+in the separate <code>sonarium-desktop</code> app. Desktop-only services, packaging and
+window code were removed from the Android tree in 1.0.8.</li>
 </ul>
 <h2 id="first-run">first run</h2>
 <p>Internet is only needed for streaming, lyrics, artwork, plugin and theme
@@ -235,12 +286,13 @@ See <a href="/docs/playback/">Playback</a>.</p>
         <div class="docs-footer-inner">
           <div>
             <div class="docs-footer-brand">Sonarium</div>
-            <div class="docs-footer-tagline">private, android-only music player.</div>
+            <div class="docs-footer-tagline">private music player for Android and desktop.</div>
           </div>
           <div class="docs-footer-links">
             <a href="https://git.cafe/sonariumapp/sonarium">GitCafe</a>
             <a href="https://github.com/sonariumapp/sonarium">GitHub</a>
             <a href="https://git.cafe/sonariumapp/sonarium/releases">Releases</a>
+            <a href="/docs/desktop/">Desktop</a>
             <a href="/docs/contributing/">Contributing</a>
             <a href="/changelog/">Changelog</a>
             <a href="https://github.com/sonariumapp/sonarium/blob/dev/LICENSE">License</a>

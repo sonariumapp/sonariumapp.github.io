@@ -73,15 +73,33 @@
 
   <main class="wrap">
     <h1>Changelog</h1>
-
+    <p class="lede">Android releases are generated below. Sonarium Desktop 1.0.0-beta.1 is the first public desktop beta.</p>
 
     <!-- DESKTOP-CHANGELOG:START (kept outside AUTO-CHANGELOG: the feed is mobile-only) -->
     <section class="release desktop">
-      <div class="release-head"><h2>Desktop</h2><span class="tag platform desktop">desktop</span><span class="tag">unreleased</span></div>
-      <div class="group"><h3>Status</h3><ul>
-        <li>the desktop port is in private development and is not released</li>
-        <li>there is no desktop download, package, version tag or release date yet</li>
-        <li>public desktop notes land here when the port is ready</li>
+      <div class="release-head"><h2>Desktop 1.0.0-beta.1</h2><span class="tag platform desktop">desktop</span><span class="tag">beta</span><span class="date">2027-01-01</span></div>
+      <div class="group added"><h3>Added</h3><ul>
+        <li>first public beta of the native GPUI Sonarium desktop player for Linux (Wayland, X11 and XWayland with automatic fallback); there is no stable desktop release yet.</li>
+        <li>native desktop shell with local library and artwork, favorites, playlists, queue, history and lyrics.</li>
+        <li>streaming providers (YouTube, archive.org, Monochrome), downloads and offline mode.</li>
+        <li>5-band EQ, preamp, ReplayGain, limiter, crossfade and DSP bypass.</li>
+        <li>Sonarium plugins and themes, Jam remote control, MPRIS, Discord Rich Presence and MPD.</li>
+        <li>no telemetry, no accounts, no tracking; adblock hosts in the HTTP layer and stream proxy.</li>
+      </ul></div>
+      <div class="group packages"><h3>Packages</h3><ul>
+        <li>Linux x86_64: <code>Sonarium-1.0.0-beta.1-linux-x86_64.AppImage</code>, <code>Sonarium-1.0.0-beta.1-linux-x86_64.tar.gz</code>, <code>sonarium_1.0.0.beta.1_amd64.deb</code>, <code>sonarium-1.0.0.beta.1-1.x86_64.rpm</code>, <code>Sonarium-1.0.0-beta.1-linux-x86_64.flatpak</code> (or <code>flatpak install flathub com.sonarium.desktop</code> once the Flathub update is merged) and source tarball <code>sonarium-desktop-1.0.0-beta.1.tar.gz</code>.</li>
+        <li>install script installs the AppImage to <code>~/.local/bin/sonarium</code>, verifies <code>SHA256SUMS.txt</code> when present and writes the desktop entry and icon; pin this beta with <code>SONARIUM_VERSION=1.0.0-beta.1</code>.</li>
+        <li>Arch/AUR recipes <code>sonarium-desktop-bin</code> and <code>sonarium-desktop</code> (VAUR is a verified drop-in when AUR is unreachable), Gentoo/Void/Nix recipes and the <code>sonarium-desktop</code> Nix flake output.</li>
+        <li>Homebrew on Linux and macOS: <code>brew tap sonariumapp/tap &amp;&amp; brew install sonarium</code>; Linux uses the prebuilt tarball and macOS builds from source with Rust.</li>
+        <li>macOS: <code>packaging/macos/build-macos.sh</code> builds <code>Sonarium.app</code>, <code>.zip</code> and <code>.dmg</code> with Xcode CLT and Rust; not hardware-verified in this release.</li>
+        <li>snap is not supported. To migrate off snap to Flatpak, use <a href="https://github.com/popey/unsnap">unsnap</a> or its active forks <a href="https://github.com/ptrlow1/unsnap">ptrlow1/unsnap</a> and <a href="https://github.com/robje/unsnap">robje/unsnap</a>.</li>
+      </ul></div>
+      <div class="group notes"><h3>Beta notes</h3><ul>
+        <li>Linux x86_64 is the packaged target; macOS build script and Homebrew formula are included but not hardware-verified here, and Windows is not built yet.</li>
+        <li>this is a beta, not a stable release: there is no stable update channel or signed desktop artifact yet.</li>
+        <li>Monochrome streaming can require a configured session and falls back to YouTube once when it fails; session and fallback settings are still rough.</li>
+        <li>some theme and layout polish issues remain in the native shell.</li>
+        <li>report installer, packaging and player issues with distro, session (Wayland/X11), package type and version at <a href="https://github.com/sonariumapp/sonarium-desktop/issues">sonarium-desktop/issues</a>; release notes and checksums are on the <a href="https://github.com/sonariumapp/sonarium-desktop/releases/tag/v1.0.0-beta.1">GitHub release</a>.</li>
       </ul></div>
     </section>
     <!-- DESKTOP-CHANGELOG:END -->
@@ -533,7 +551,7 @@
     <div class="footer-inner">
       <div>
         <div class="footer-brand">Sonarium</div>
-        <div class="footer-tagline">private, android-only music player.</div>
+        <div class="footer-tagline">private music player for Android and desktop.</div>
       </div>
       <div class="footer-links">
         <a href="/">Home</a>

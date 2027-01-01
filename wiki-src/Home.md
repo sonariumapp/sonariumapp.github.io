@@ -7,6 +7,9 @@ nuclear-mobile fork. Same idea, rebuilt for phones.
   notification, lock screen and widget. The native Media3 engine is the default
   player on Android; the WebView player remains available when
   `playback.nativeAudio` is off. See [Playback](/docs/playback/).
+- **desktop beta.** Sonarium Desktop 1.0.0-beta.1 is the first public beta of
+  the separate native GPUI desktop app, packaged for Linux x86_64. snap is not
+  supported; use unsnap to migrate to Flatpak.
 - **1.0.8 (prepared, not yet tagged).** Discord Rich Presence host for the
   official Android Discord app and public Sonarium Mobile RPC plugin, lyrics
   translation button backed by a LibreTranslate-compatible server, more
@@ -45,11 +48,14 @@ nuclear-mobile fork. Same idea, rebuilt for phones.
   scoped file access, token-protected local stream proxy, Jam pairing with
   revocable tokens, worker-hosted logic plugins, fail-closed registry signing
   and CSP without `unsafe-eval`.
-- **android only.** Desktop-only services, packaging and window code were
-  removed from the app tree in 1.0.8; there is no desktop download or release.
-  The optional Discord presence host only binds the installed official Android
+- **android + desktop beta.** Desktop-only services, packaging and window code
+  were removed from the Android app tree in 1.0.8. Sonarium Desktop
+  1.0.0-beta.1 is a separate native GPUI app for Linux x86_64 with its own
+  packages and MPRIS, MPD and Discord Rich Presence. The optional Discord
+  presence host in the Android app only binds the installed official Android
   Discord app.
-- **AGPL-3.0-only.** Package `com.sonarium.app`.
+- **AGPL-3.0-only.** Android package `com.sonarium.app`; desktop package
+  `com.sonarium.desktop`.
 - **honest audio limits.** Android output remains non-exclusive and mixed by
   Android by default. Opt-in exclusive USB output on Android 14+ requests
   `BIT_PERFECT` mixer attributes when the DAC supports the format, has not
@@ -58,14 +64,15 @@ nuclear-mobile fork. Same idea, rebuilt for phones.
 
 ## start here
 
-- [[installation]] get the APK
+- [[installation]] get the APK or install the desktop beta
+- [[desktop]] Sonarium Desktop 1.0.0-beta.1 packages, caveats and links
 - [[building]] build it yourself
 - [[contributing]] help with code, testing, translations and docs
 - [[plugins]] install plugins or write your own
 - [[themes]] curated themes and the community route
 - [[sonarium-jam]] control the player from a browser
 - [[Discord-RPC]] show what is playing on Discord, Fluxer or Stoat (Android plugin)
-- [[Desktop-RPC]] private desktop Discord/Vesktop Rich Presence plugin research
+- [[Desktop-RPC]] desktop Discord/Vesktop Rich Presence plugin research
 - [[api]] the Jam HTTP API
 - [[playback]] stream resolution and native audio
 - [[security-model]] what was removed, hardened and why
@@ -100,8 +107,16 @@ metadata with Apple artwork, and the Deezer dashboard. APK releases are on
 [GitHub](https://github.com/sonariumapp/sonarium/releases), indexed on
 [Komi Store](https://komistore.app/), and submitted to
 [HoloMarket](https://neotica.id/holomarket) after verification (pending owner
-moderation). No F-Droid yet. Desktop builds stay private and are not published;
-desktop-only code was removed from the Android app tree in 1.0.8.
+moderation). No F-Droid yet. Desktop builds are no longer part of the Android
+app tree since 1.0.8.
+
+Sonarium Desktop 1.0.0-beta.1 is the first public desktop beta (2027-01-01), a
+separate native GPUI app for Linux x86_64 with AppImage, tarball, deb, rpm,
+Flatpak and source packages, plus Arch/AUR, Gentoo/Void/Nix recipes, Homebrew
+and an install script. macOS has a build script and Homebrew formula but is not
+hardware-verified here; Windows is not built yet. snap is not supported; use
+[unsnap](https://github.com/popey/unsnap) or an active fork to migrate to
+Flatpak. see [[desktop]].
 
 ## known limits
 

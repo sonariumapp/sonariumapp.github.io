@@ -243,13 +243,20 @@ Yes. See [Building](/docs/building/).
 
 ## is there a desktop version?
 
-Not available. Desktop builds stay private and are not published; desktop-only
-services, packaging and window code were removed from the Android app tree in
-1.0.8. There is no download and no release date.
+Yes, as a public beta. Sonarium Desktop 1.0.0-beta.1 is the first public beta of
+the separate native GPUI desktop app in
+[sonariumapp/sonarium-desktop](https://github.com/sonariumapp/sonarium-desktop),
+packaged for Linux x86_64 as AppImage, tar.gz, deb, rpm and Flatpak, with Arch/AUR,
+Gentoo/Void/Nix recipes, Homebrew and an install script. macOS has a build
+script and Homebrew formula but is not hardware-verified here; Windows is not
+built yet. snap is not supported; use
+[unsnap](https://github.com/popey/unsnap) to move to Flatpak. There is no stable
+desktop release or signed desktop artifact yet. See the [desktop notes](/docs/desktop/)
+and [installation](/docs/installation/#desktop-beta).
 
 ## is there an iOS version?
 
-No. Android only.
+No. The mobile app is Android only.
 
 ## what is the Google developer verification warning?
 

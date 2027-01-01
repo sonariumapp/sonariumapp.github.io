@@ -8,7 +8,9 @@ list.
 Sonarium is not a remote access tool. It has no accessibility service, device
 admin, overlay windows, screen capture, SMS or contacts access, no remote shell
 and no self-updater. The antivirus / Play Protect question, the permission
-table and the APK verification steps are in [Trust](/docs/trust/).
+table and the APK verification steps are in [Trust](/docs/trust/). Sonarium
+Desktop 1.0.0-beta.1 is a separate native GPUI app in `sonarium-desktop` and is
+not part of the Android app tree.
 
 ## removed
 

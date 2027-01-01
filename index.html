@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sonarium</title>
-  <meta name="description" content="Sonarium is a private, lossless music player for Android with local files, downloads, playlists, lyrics and plugins.">
+  <meta name="description" content="Sonarium is a private music player for Android and desktop. Local files, downloads, playlists, lyrics, plugins. Sonarium Desktop 1.0.0-beta.1 is out for Linux x86_64.">
   <meta property="og:title" content="Sonarium">
-  <meta property="og:description" content="Private, lossless music player for Android. Local files, downloads, playlists, lyrics and plugins.">
+  <meta property="og:description" content="A private music player for Android and desktop. Local files, downloads, playlists, lyrics and plugins. Desktop beta 1.0.0-beta.1 for Linux x86_64.">
   <meta property="og:image" content="https://sonariumapp.github.io/og-card.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -185,6 +185,15 @@
     .what-list strong { color: var(--text); font-weight: 700; }
     .what-list code { font-size: 0.9em; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
     [data-theme="light"] .what-list code { background: #fff; }
+    .desktop-note { background: var(--bg-soft); border-bottom: 2px solid var(--line); }
+    .desktop-note .wrap { padding: 9px 0; font-size: 0.88rem; line-height: 1.45; }
+    .desktop-note strong { font-weight: 800; }
+    .desktop-note a { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+    .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .desktop-grid .what-list { margin-top: 12px; }
+    .desktop-panel h3 { font-size: 1.15rem; }
+    .desktop-panel .platform-note { margin-top: 22px; }
 
     .panel {
       background: var(--bg-card); border: 2px solid var(--line); border-radius: var(--radius);
@@ -260,6 +269,7 @@
       .brand { flex: 1; }
       .nav-links { width: 100%; justify-content: space-between; gap: 10px; font-size: 0.82rem; }
       .theme-btn { padding: 6px 9px; }
+      .desktop-grid { grid-template-columns: 1fr; gap: 24px; }
     }
     @media (max-width: 640px) {
       .nav-links a.hide-mobile { display: none; }
@@ -283,6 +293,12 @@
   </style>
 </head>
 <body>
+  <div class="desktop-note">
+    <div class="wrap">
+      <strong>New:</strong> Sonarium Desktop 1.0.0-beta.1 is out for Linux x86_64 as a public beta, with AppImage, tarball, deb, rpm, Flatpak and source packages.
+      <a href="/docs/desktop/">Desktop beta notes</a> · <a href="https://github.com/sonariumapp/sonarium-desktop/releases/tag/v1.0.0-beta.1">Release</a>.
+    </div>
+  </div>
   <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="#">
@@ -292,6 +308,7 @@
       <div class="nav-links">
         <a href="#features" class="hide-mobile">Features</a>
         <a href="#screenshots" class="hide-mobile">Screenshots</a>
+        <a href="/docs/desktop/" class="hide-mobile">Desktop</a>
         <a href="#download" class="hide-mobile">Download</a>
         <a href="/docs/">Docs</a>
         <a href="/docs/contributing/" class="hide-mobile">Contributing</a>
@@ -314,9 +331,10 @@
     <div class="wrap hero-grid">
       <div>
         <h1>Sonarium</h1>
-        <p class="lede">Private music for Android. Lossless streaming, local files, downloads, playlists, lyrics and plugins.</p>
+        <p class="lede">Private music for Android and desktop. Lossless streaming, local files, downloads, playlists, lyrics and plugins. Sonarium Desktop 1.0.0-beta.1 is the first public desktop beta for Linux x86_64.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="/download/">Download Sonarium</a>
+          <a class="btn btn-primary" href="/download/">Download Android APK</a>
+          <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium-desktop/releases/tag/v1.0.0-beta.1">Desktop beta</a>
           <a class="btn btn-secondary" href="https://git.cafe/sonariumapp/sonarium">Source</a>
         </div>
       </div>
@@ -351,10 +369,11 @@
     <div class="wrap">
       <div class="section-head">
         <h2>What it is</h2>
-        <p>Private, lossless, and built for phones.</p>
+        <p>Private, lossless, and built for Android and desktop.</p>
       </div>
       <ul class="what-list">
         <li><strong>native android audio:</strong> Media3 playback with gapless queues, lock screen, notification and bluetooth controls.</li>
+        <li><strong>desktop beta:</strong> native GPUI Linux player on Wayland, X11 and XWayland with local library, queue, history, lyrics, DSP, plugins, themes, Jam, MPRIS, Discord Rich Presence and MPD. 1.0.0-beta.1 is the first public beta, packaged for Linux x86_64.</li>
         <li><strong>lossless streaming:</strong> Monochrome FLAC up to 24-bit/96 kHz, plus YouTube, SoundCloud and archive.org.</li>
         <li><strong>your music:</strong> local files, offline downloads, playlists, synced lyrics and plugins.</li>
         <li><strong>lyrics translation:</strong> translate lyrics in the player with a configured LibreTranslate-compatible server; cached, synced timing preserved, and blocked in strict offline mode.</li>
@@ -366,14 +385,48 @@
     </div>
   </section>
 
+  <section id="desktop">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Desktop</h2>
+        <p>Sonarium Desktop 1.0.0-beta.1 is the first public beta of the native GPUI desktop player, packaged for Linux x86_64.</p>
+      </div>
+      <div class="panel desktop-panel">
+        <div class="desktop-grid">
+          <div>
+            <h3>In this beta</h3>
+            <ul class="what-list">
+              <li><strong>native shell:</strong> GPUI on Linux with Wayland, X11 and XWayland and automatic fallback.</li>
+              <li><strong>your library:</strong> local library and artwork, favorites, playlists, queue, history and lyrics.</li>
+              <li><strong>playback and streaming:</strong> YouTube, archive.org and Monochrome, downloads and offline mode.</li>
+              <li><strong>desktop audio:</strong> 5-band EQ, preamp, ReplayGain, limiter, crossfade and DSP bypass.</li>
+              <li><strong>the same ecosystem:</strong> Sonarium plugins and themes, Jam, MPRIS, Discord Rich Presence and MPD.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Packages and status</h3>
+            <ul class="what-list">
+              <li><strong>Linux x86_64:</strong> AppImage, tarball, deb, rpm, Flatpak bundle and source tarball.</li>
+              <li><strong>installers:</strong> install script, Arch/AUR (VAUR) recipes, Gentoo/Void/Nix recipes, Homebrew on Linux and macOS, and a macOS app bundle script.</li>
+              <li><strong>beta:</strong> no stable desktop release, signed desktop artifact or stable update channel yet. macOS build script and Homebrew formula are not hardware-verified here; Windows is not built yet.</li>
+              <li><strong>snap:</strong> not supported. Use unsnap or an active fork to migrate to Flatpak.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="platform-note">Read the <a href="/docs/desktop/">desktop notes</a> for packages, checksums and caveats, or get the assets at <a href="/download/">/download/</a>. Release notes are on the <a href="https://github.com/sonariumapp/sonarium-desktop/releases/tag/v1.0.0-beta.1">GitHub release</a>, and the Android app is still the stable release.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="download">
     <div class="wrap">
       <div class="panel download-panel">
         <h3>Download</h3>
-        <p>Get the APK from GitCafe Releases, mirrored on GitHub.</p>
+        <p>Get the signed Android APK from GitCafe Releases, mirrored on GitHub. Sonarium Desktop 1.0.0-beta.1 is the first public desktop beta for Linux x86_64.</p>
         <div class="actions" style="margin-top:18px; margin-bottom:0;">
-          <a id="download-apk" class="btn btn-primary" href="/download/">Download Sonarium</a>
-          <a class="btn btn-secondary" href="https://git.cafe/sonariumapp/sonarium/releases">Latest Release</a>
+          <a id="download-apk" class="btn btn-primary" href="/download/">Download Android APK</a>
+          <a class="btn btn-secondary" href="https://github.com/sonariumapp/sonarium-desktop/releases/tag/v1.0.0-beta.1">Desktop beta 1.0.0-beta.1</a>
+          <a class="btn btn-secondary" href="/download/">All downloads</a>
         </div>
       </div>
       <div class="platforms">
@@ -383,12 +436,12 @@
             <span class="platform-name">Android</span>
             <span class="platform-state">available now</span>
           </div>
-          <div class="platform is-unavailable">
+          <div class="platform">
             <span class="platform-name">Desktop</span>
-            <span class="platform-state">private build</span>
+            <span class="platform-state">1.0.0-beta.1 beta · Linux x86_64</span>
           </div>
         </div>
-        <p class="platform-note">android is the supported platform; desktop-only services, packaging and window code were removed from the app tree in 1.0.8. desktop builds stay private and are not published. see the <a href="/docs/roadmap/">roadmap</a>.</p>
+        <p class="platform-note">android is the stable release. Sonarium Desktop 1.0.0-beta.1 is the first public beta of the separate native GPUI app in <a href="https://github.com/sonariumapp/sonarium-desktop">sonarium-desktop</a>, packaged for Linux x86_64 with AppImage, tar.gz, deb, rpm, Flatpak, Arch/AUR, Gentoo/Void/Nix recipes, Homebrew and an install script. macOS has a build script and Homebrew formula but is not hardware-verified here; Windows is not built yet. snap is not supported; use <a href="https://github.com/popey/unsnap">unsnap</a> to migrate to Flatpak. see the <a href="/docs/desktop/">desktop notes</a>, <a href="/docs/installation/#desktop-beta">install instructions</a> and <a href="/docs/roadmap/">roadmap</a>.</p>
       </div>
     </div>
   </section>
@@ -410,7 +463,7 @@
         </details>
         <details>
           <summary>Is there a desktop version?</summary>
-          <p>No public desktop release. Desktop-only services and packaging were removed from the Android app tree in 1.0.8; desktop builds stay private.</p>
+          <p>Yes, as a public beta. Sonarium Desktop 1.0.0-beta.1 is the first public beta of the separate native GPUI desktop app, packaged for Linux x86_64 (AppImage, tar.gz, deb, rpm, Flatpak and source). macOS has a build script and Homebrew formula but is not hardware-verified yet; Windows is not built yet. snap is not supported; use unsnap to move to Flatpak. See the <a href="/docs/desktop/">desktop notes</a>.</p>
         </details>
         <details>
           <summary>Does it track me?</summary>
@@ -442,13 +495,14 @@
       <div class="footer-inner">
         <div>
           <div class="footer-brand">Sonarium</div>
-          <div class="footer-tagline">private, android-only music player.</div>
+          <div class="footer-tagline">private music player for Android and desktop.</div>
         </div>
         <div class="footer-links">
           <a href="https://git.cafe/sonariumapp/sonarium">GitCafe</a>
           <a href="https://github.com/sonariumapp/sonarium">GitHub</a>
           <a href="https://git.cafe/sonariumapp/sonarium/releases">Releases</a>
           <a href="/docs/">Docs</a>
+          <a href="/docs/desktop/">Desktop</a>
           <a href="/docs/contributing/">Contributing</a>
           <a href="/changelog/">Changelog</a>
           <a href="https://github.com/sonariumapp/sonarium/blob/dev/LICENSE">License</a>
@@ -518,7 +572,7 @@
         .then(function(release) {
           if (release && release.apkUrl && release.tag) {
             btn.href = release.apkUrl;
-            btn.textContent = 'Download APK (' + release.tag + ')';
+            btn.textContent = 'Download Android APK (' + release.tag + ')';
           }
         })
         .catch(function() {

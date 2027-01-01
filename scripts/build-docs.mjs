@@ -13,13 +13,14 @@ const CSS_HREF = `/docs/docs.css?v=${createHash('sha1')
 const pages = [
   { file: 'Installation.md', slug: 'installation', title: 'Installation', group: 'start', description: 'Get the APK or update with Obtainium.' },
   { file: 'Building.md', slug: 'building', title: 'Building', group: 'start', description: 'Build Sonarium from source.' },
+  { file: 'Desktop.md', slug: 'desktop', title: 'Desktop', group: 'start', description: 'Sonarium Desktop 1.0.0-beta.1, Linux packages, install script and beta caveats.' },
   { file: 'Playback.md', slug: 'playback', title: 'Playback', group: 'using', description: 'How a track gets from a search result to sound on Android.' },
   { file: 'Performance-Testing.md', slug: 'performance-testing', title: 'Performance testing', group: 'using', description: 'Measure startup, memory, and performance mode behavior on Android.' },
   { file: 'Plugins.md', slug: 'plugins', title: 'Plugins', group: 'using', description: 'Install plugins and write your own.' },
   { file: 'Themes.md', slug: 'themes', title: 'Themes', group: 'using', description: 'Curated themes and the community route.' },
   { file: 'Sonarium-Jam.md', slug: 'sonarium-jam', title: 'Sonarium Jam', group: 'using', description: 'Control playback from another device.' },
   { file: 'Discord-RPC.md', slug: 'discord-rpc', title: 'Sonarium Mobile RPC', group: 'using', description: 'Android-only now-playing plugin for Discord Rich Presence and Fluxer/Stoat custom status.' },
-  { file: 'Desktop-RPC.md', slug: 'desktop-rpc', title: 'Sonarium Desktop RPC', group: 'using', description: 'Private, unpublished desktop now-playing plugin research for Discord, Vesktop and compatible clients.' },
+  { file: 'Desktop-RPC.md', slug: 'desktop-rpc', title: 'Sonarium Desktop RPC', group: 'using', description: 'Desktop now-playing Discord Rich Presence notes for the native app and compatible clients.' },
   { file: 'API.md', slug: 'api', title: 'HTTP API', group: 'using', description: 'The Jam API, pairing and endpoints.' },
   { file: 'FAQ.md', slug: 'faq', title: 'FAQ', group: 'reference', description: 'Short answers to common questions.' },
   { file: 'Security-Model.md', slug: 'security-model', title: 'Security model', group: 'reference', description: 'The trust boundary and what it enforces.' },
@@ -190,12 +191,13 @@ ${body}
         <div class="docs-footer-inner">
           <div>
             <div class="docs-footer-brand">Sonarium</div>
-            <div class="docs-footer-tagline">private, android-only music player.</div>
+            <div class="docs-footer-tagline">private music player for Android and desktop.</div>
           </div>
           <div class="docs-footer-links">
             <a href="https://git.cafe/sonariumapp/sonarium">GitCafe</a>
             <a href="https://github.com/sonariumapp/sonarium">GitHub</a>
             <a href="https://git.cafe/sonariumapp/sonarium/releases">Releases</a>
+            <a href="/docs/desktop/">Desktop</a>
             <a href="/docs/contributing/">Contributing</a>
             <a href="/changelog/">Changelog</a>
             <a href="https://github.com/sonariumapp/sonarium/blob/dev/LICENSE">License</a>
@@ -314,13 +316,17 @@ writeFileSync(
     description: 'Install, use and build Sonarium.',
     body: `      <header class="docs-landing-head">
         <h1>Documentation</h1>
-        <p class="docs-lede">Sonarium is a private, Android-first music player. Local files, downloads, playlists, lyrics, plugins and native Media3 playback. Desktop-only code was removed in 1.0.8; there is no public desktop release.</p>
+        <p class="docs-lede">Sonarium is a private music player for Android and desktop. Local files, downloads, playlists, lyrics, plugins and native Media3 playback. Sonarium Desktop 1.0.0-beta.1 is the first public desktop beta for Linux x86_64.</p>
       </header>
 
       <div class="docs-quick">
         <a class="docs-quick-card" href="/docs/installation/">
           <strong>Install the APK</strong>
           <span>Download the signed release, or update with Obtainium.</span>
+        </a>
+        <a class="docs-quick-card" href="/docs/desktop/">
+          <strong>Desktop beta</strong>
+          <span>Linux packages, install script and 1.0.0-beta.1 caveats.</span>
         </a>
         <a class="docs-quick-card" href="/docs/building/">
           <strong>Build from source</strong>

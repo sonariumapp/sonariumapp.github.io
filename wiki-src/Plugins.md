@@ -131,8 +131,9 @@ Test on a phone, not only in a desktop window.
 See [the security model](/docs/security-model/),
 [the HTTP API](/docs/api/) and
 [Sonarium Mobile RPC](/docs/discord-rpc/) for the now-playing plugins and the
-host boundaries. [Sonarium Desktop RPC](/docs/desktop-rpc/) documents separate
-private desktop research; desktop builds are not published.
+host boundaries. [Sonarium Desktop RPC](/docs/desktop-rpc/) documents the
+separate desktop plugin research; Sonarium Desktop itself is a separate native
+GPUI beta for Linux x86_64 with its own built-in Discord RPC toggle.
 
 ## updates
 

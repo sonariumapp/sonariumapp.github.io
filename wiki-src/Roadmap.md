@@ -140,6 +140,23 @@ take playback, resolver, plugin, and security fixes from nuclear and skip
 desktop-only work in the Android app. see
 [the upstream sync policy](https://git.cafe/sonariumapp/sonarium/blob/HEAD/docs/upstream-sync-policy.md).
 
+## desktop
+
+Sonarium Desktop 1.0.0-beta.1 is the first public beta (2027-01-01) of the
+separate native GPUI desktop app in `sonarium-desktop`, packaged for Linux
+x86_64. It brings the native Wayland/X11 shell with automatic fallback, local
+library and artwork, favorites, playlists, queue, history and lyrics,
+YouTube/archive.org/Monochrome streaming, downloads and offline mode, 5-band EQ,
+preamp, ReplayGain, limiter, crossfade and DSP bypass, plugins and themes, Jam,
+MPRIS, Discord Rich Presence and MPD. Packages include AppImage, tarball, deb,
+rpm, Flatpak bundle and source, plus the install script, Arch/AUR (VAUR)
+recipes, Gentoo/Void/Nix recipes, Homebrew for Linux and macOS, and a macOS app
+bundle script. snap is not supported; use unsnap to move to Flatpak.
+
+Still pending on desktop: stable release and stable update channel, signed
+desktop artifact, Windows build, Linux/Windows/macOS hardware verification, and
+theme/layout polish. See [Desktop](/docs/desktop/).
+
 ## one distribution
 
 there is no in-app updater. updates happen through your app source, ideally

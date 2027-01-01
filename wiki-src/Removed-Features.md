@@ -58,11 +58,14 @@ window management, Flatpak/AppImage desktop packaging and desktop yt-dlp binary
 setup are removed from this tree. Android does not carry desktop cfg branches
 or desktop-only dependencies. The optional mobile Discord Rich Presence host is
 separate: it talks to the installed official Discord Android app over its local
-Binder RPC and cannot run without that app.
+Binder RPC and cannot run without that app. Sonarium Desktop 1.0.0-beta.1 is a
+separate native GPUI app in
+[sonariumapp/sonarium-desktop](https://github.com/sonariumapp/sonarium-desktop)
+with its own Linux packages, MPRIS, MPD and Discord Rich Presence.
 
 ## What this is not
 
 This is not a claim that upstream is bad. Nuclear is the engine and the upstream
 we sync from; playback, resolver, plugin and security fixes still flow in
 selectively. The removals are product and threat-model decisions for a private,
-account-free Android player.
+account-free player.
