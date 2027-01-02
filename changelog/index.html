@@ -106,7 +106,7 @@
 
     <!-- AUTO-CHANGELOG:START -->
     <section class="release">
-      <div class="release-head"><h2>1.0.10</h2><span class="tag platform mobile">mobile</span><span class="tag">unreleased</span><span class="date">2027-01-02</span></div>
+      <div class="release-head"><h2>1.0.10</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2027-01-02</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>Media privacy shield defaults to off and the toggle now applies immediately: non-boolean/missing values no longer keep the shield on, so Discord presence updates work when the shield is disabled.</li>
         <li>Monochrome/Spectrima rate limits handled: picker 429 respects Retry-After with bounded backoff, rate-limited candidates do not hammer the same endpoint or fail the whole track when alternatives exist, and a recoverable rate-limit message is shown when needed.</li>
@@ -136,7 +136,7 @@
     </section>
 
     <section class="release">
-      <div class="release-head"><h2>1.0.9</h2><span class="tag platform mobile">mobile</span><span class="tag">latest</span><span class="date">2026-12-31</span></div>
+      <div class="release-head"><h2>1.0.9</h2><span class="tag platform mobile">mobile</span><span class="date">2026-12-31</span></div>
       <div class="group fixed"><h3>Fixed</h3><ul>
         <li>Sonarium Mobile RPC now shows listening activity in the official Discord Android client: SET_ACTIVITY frames settle after a successful local Binder transaction instead of waiting for a nonexistent acknowledgement.</li>
         <li>Memory use reduced: bounded SQLite/history caches, low-memory cache trimming, local import blob URL leak fix and widget bitmap retention fix.</li>
