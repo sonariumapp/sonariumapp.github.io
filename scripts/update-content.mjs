@@ -431,10 +431,11 @@ const readDesktopRelease = () => {
 
 const updateDownload = async () => {
   const releases = await collectReleases();
+  const latest = releases[0] ?? null;
   const picked = pickRelease(releases);
-  if (!picked) {
-    console.warn('no published release with an APK found; keeping the old download');
-    return;
+  if (!picked || picked.release.tag !== latest?.tag) {
+    console.warn('latest published release has no APK asset; keeping the old download');
+    return latest?.tag.replace(/^v/, '') ?? null;
   }
 
   const desktop = readDesktopRelease();
